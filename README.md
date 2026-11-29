@@ -41,16 +41,23 @@ To contribute, fork the repository, make your changes, and open a
 
 ### Installing dependencies
 
-Create a Python virtual environment (with `venv`, `uv`, or another tool of your
-choice) and run the commands below within it. Before installation, make sure your
-working directory is the repository root containing `requirements.txt`.
+From the repository root, create a virtual environment with
+`python -m venv .venv`. Use `python3` if that is your Python 3 command.
+Activate the environment for your shell.
+
+- In Bash on Linux or macOS, run `source .venv/bin/activate`.
+- In PowerShell on Windows, run `.\.venv\Scripts\Activate.ps1`.
+- In Command Prompt on Windows, run `.venv\Scripts\activate.bat`.
+
+If PowerShell blocks the activation script, run the commands below using
+`.\.venv\Scripts\python.exe` and `.\.venv\Scripts\properdocs.exe` directly.
 
 #### Install dependencies
 
     python -m pip install --upgrade pip
     python -m pip install -r requirements.txt
 
-#### Verify the ProPerdocs installation
+#### Verify the ProperDocs installation
 
     properdocs --version
 
@@ -63,8 +70,9 @@ working directory is the repository root containing `requirements.txt`.
 Example output:
 
     INFO    -  Building documentation...
+    INFO    -  Manual PDF generation: disabled (set GENERATE_PDF=1 to enable)
     INFO    -  Cleaning site directory
-    API doc generation takes some time. It can be disabled by setting the 'DO_NOT_GENERATE_API_DOCS' environment variable to a non-empty value.
+    INFO    -  API documentation generation: disabled (set GENERATE_API_DOCS=1 to enable)
     INFO    -  Documentation built in 11.84 seconds
     INFO    -  [22:03:18] Watching paths for changes: 'doc/manual/docs', 'properdocs.yml', 'INSTALL.md', 'src/robot',
             'doc/manual/overrides'
@@ -73,23 +81,66 @@ Example output:
 Open the [local preview](http://127.0.0.1:8000/manual/) in your browser.
 The preview updates as you modify the pages.
 
-#### Optional: speed up builds
+#### Optional generated content
 
-To speed up builds, disable API document generation:
+API and PDF generation are both disabled by default to keep local builds fast.
+Each build logs whether they are enabled and how to turn them on. You can
+enable both variables in the same build, as the publishing workflows do.
 
-Linux (Bash)
+Replace `properdocs serve` with `properdocs build` to build without starting the
+preview server. Restart the server after changing these variables. Unset them
+to return to fast local builds.
 
-    DO_NOT_GENERATE_API_DOCS=True properdocs serve
+##### Generate the Python API documentation
+
+Linux/macOS (Bash)
+
+    GENERATE_API_DOCS=1 properdocs serve
+
+Windows (PowerShell)
+
+    $env:GENERATE_API_DOCS = '1'
+    properdocs serve
 
 Windows (Command Prompt)
 
-    set "DO_NOT_GENERATE_API_DOCS=True" && properdocs serve
+    set "GENERATE_API_DOCS=1" && properdocs serve
+
+Any non-empty value for the older `DO_NOT_GENERATE_API_DOCS` variable overrides
+`GENERATE_API_DOCS` and disables API generation.
+
+##### Generate the manual PDF
+
+Install Chromium once in your development environment. On Linux, add
+`--with-deps` if you also need Chromium's system libraries.
+
+    python -m playwright install --only-shell chromium
+
+Linux/macOS (Bash)
+
+    GENERATE_PDF=1 properdocs serve
+
+Windows (PowerShell)
+
+    $env:GENERATE_PDF = '1'
+    properdocs serve
+
+Windows (Command Prompt)
+
+    set "GENERATE_PDF=1" && properdocs serve
+
+Open the PDF from the download link in the manual's navigation. PDF export
+works independently of API generation and links to the online library keyword
+documentation and Python API reference.
 
 ### Stopping the preview server
 
 To stop the development server, use the key combination:
 
     Ctrl + C
+
+See the [manual maintenance notes](doc/manual/README.md) for generated content,
+theme and PDF changes, and accessibility checks to run on the local preview.
 
 ## Getting help
 
