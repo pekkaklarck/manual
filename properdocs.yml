@@ -2,13 +2,16 @@ site_name: Robot Framework
 site_description: >-
   Robot Framework is a generic open source automation framework.
   This reference manual covers all its features in detail.
-site_url: https://pekkaklarck.github.io/manual/    # The mike plugin requires the trailing slash.
+site_url: &manual_site_url https://pekkaklarck.github.io/manual/    # mike requires the trailing slash.
 repo_url: https://github.com/robotframework/robotframework
 edit_uri: https://github.com/pekkaklarck/manual/blob/main/doc/manual/docs
 copyright: |
   &copy; 2026- <a href="https://robotframework.org/foundation" target="_blank"
   rel="noopener">Robot Framework Foundation</a>
 docs_dir: doc/manual/docs
+# API/PDF generation is opt-in; see README.md for the environment toggles.
+hooks:
+  - doc/manual/pdf.py
 watch:
   - INSTALL.md
   - src/robot/
@@ -171,6 +174,7 @@ plugins:
       canonical_version: latest
 
 extra:
+  manual_site_url: *manual_site_url    # ProperDocs serve rewrites site_url to the preview address.
   homepage: https://robotframework.org/
   social:
     - icon: fontawesome/brands/github
