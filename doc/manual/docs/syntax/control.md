@@ -871,7 +871,6 @@ Notice that this example uses the `${rc}` variable in the special `$rc` format t
 avoid evaluation failures if it is not a number. See the aforementioned
 [Evaluating expressions](../appendix/expressions.md#evaluating-expressions) appendix for more information about this syntax.
 
-<a id="inline-if"></a>
 ### Inline `IF`
 
 Normal `IF/ELSE` structure is a bit verbose if there is a need to execute only

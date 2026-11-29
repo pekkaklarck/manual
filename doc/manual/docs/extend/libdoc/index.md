@@ -686,7 +686,6 @@ def my_keyword():
     """Nothing more to see here."""
 ```
 
-<a id="internal-linking"></a>
 ## Internal linking
 
 Libdoc supports internal linking to keywords, to used types and to different

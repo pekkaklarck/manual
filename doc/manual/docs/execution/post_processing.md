@@ -11,7 +11,6 @@ separately allows creating custom reports and logs as well as combining
 and merging results.
 
 
-<a id="rebot"></a>
 <a id="Post-processingoutputs"></a>
 <a id="post-process outputs"></a>
 ## Using Rebot
