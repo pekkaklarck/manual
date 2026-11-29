@@ -31,6 +31,8 @@ jobs:
           path: .cache
 
       - name: Deploy
+        env:
+          GENERATE_API_DOCS: '1'
         run: |
           git config user.name Documentation Bot
           git config user.email doc-bot@robotframework.org
