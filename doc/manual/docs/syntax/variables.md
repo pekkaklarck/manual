@@ -1847,8 +1847,6 @@ Example
     Do X    ${${name} HOME}
 ```
 
-<a id="inline-python-evaluation"></a>
-
 <a id="inline Python evaluation"></a>
 <a id="InlinePythonevaluation"></a>
 ### Inline Python evaluation
