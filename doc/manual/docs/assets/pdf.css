@@ -1,0 +1,141 @@
+/* PDF-only document. Design references:
+   robotframework/robotframework-RFCP-syllabus: website/src/css/custom.css,
+   tools/gen_pdf.robot and tools/pdf_postprocess.py.
+   A4, light colors, teal rules, OCR-A headings and unobtrusive page footers.
+   Loaded only by the exporter; it does not change the website. */
+:root {
+  font-size: 12px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #222;
+  background: white;
+  font: 10pt/1.5 "IBM Plex Sans", sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-cover {
+  min-height: 250mm;
+  padding-top: 65mm;
+  text-align: center;
+  break-after: page;
+}
+.pdf-brand { font: 28pt "OCR-A", monospace; color: #008682; }
+.pdf-cover h1 { font-size: 24pt; }
+.pdf-version { color: #008682; font-size: 15pt; }
+.pdf-rule { width: 65mm; margin: 10mm auto; border-top: 2px solid #008682; }
+.pdf-copyright { margin-top: 45mm; color: #555; }
+.pdf-cover > p:not([class]) { max-width: 135mm; margin-inline: auto; }
+.pdf-online-reference { margin-top: 1.2em; font-size: 9pt; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "OCR-A", monospace;
+  font-weight: 400;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  break-after: avoid;
+  margin: 1.4em 0 0.5em;
+}
+h1 { font-size: 22pt; color: #222; margin-top: 0; }
+h2 { font-size: 16pt; color: #008682; border-bottom: 1px solid #cbdedd; padding-bottom: 3mm; }
+h3 { font-size: 12pt; color: #006461; }
+h4, h5, h6 { font-size: 10pt; }
+p, ul, ol, dl { margin: 0 0 0.8em; }
+p, li, dd { orphans: 3; widows: 3; }
+a { color: #006461; text-decoration: underline; overflow-wrap: anywhere; }
+img, svg { max-width: 100%; height: auto; break-inside: avoid; }
+.rf-external-link {
+  width: 0.75em;
+  height: 0.75em;
+  margin-inline-start: 0.2em;
+  fill: currentColor;
+}
+figure { margin: 1em 0; }
+dt { font-weight: 600; }
+dd { margin: 0.2em 0 0.8em 1.5em; }
+blockquote { margin: 1em 0; padding: 0.6em 1em; border-left: 3px solid #008682; }
+
+.pdf-contents { break-after: page; }
+.pdf-contents ol { list-style: none; padding: 0; }
+.pdf-contents li { margin: 0; }
+.pdf-contents a { text-decoration: none; }
+.pdf-toc-section { break-inside: auto; }
+.pdf-toc-section + .pdf-toc-section { margin-top: 0.7em; }
+.pdf-toc-section > a {
+  display: block;
+  font: 11pt/1.4 "OCR-A", monospace;
+  color: #006461;
+  break-after: avoid;
+}
+.pdf-contents ol ol { margin: 0.25em 0 0 6mm; }
+.pdf-toc-chapter { break-inside: avoid; }
+.pdf-toc-chapter > a { color: #263238; }
+.pdf-chapter { break-before: page; }
+
+/* Preserve source indentation while wrapping lines that exceed the paper.
+   Suppress the separate gutter, which cannot follow wrapped source lines. */
+pre, code, kbd, samp { font-family: "IBM Plex Mono", monospace; }
+code { font-size: 8pt; background: #f4f7f7; }
+h1 code, h2 code, h3 code, h4 code, h5 code, h6 code {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+pre {
+  margin: 0.8em 0;
+  padding: 0.7em;
+  background: #f4f7f7;
+  border: 1px solid #d4e0df;
+  border-radius: 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 8pt;
+  line-height: 1.5;
+  break-inside: avoid;
+}
+pre code { padding: 0; white-space: inherit; }
+.highlighttable { border: 0; table-layout: fixed; }
+.highlighttable > tbody > tr > td { border: 0; padding: 0; }
+.highlighttable pre { margin: 0; }
+.highlight { margin: 0.8em 0; }
+.highlight pre { margin: 0; }
+
+/* Content determines column widths: short labels leave space for descriptions.
+   Long rows can continue across pages instead of leaving a large blank area. */
+table { width: 100%; border-collapse: collapse; font-size: 8pt; table-layout: auto; }
+thead { display: table-header-group; }
+th, td {
+  border-bottom: 1px solid #d4e0df;
+  padding: 0.45em;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  min-width: var(--pdf-column-min, 0px);
+}
+.highlighttable td { min-width: 0; }
+th { color: #006461; text-align: left; background: #edf5f4; font-weight: 600; }
+tr { break-inside: auto; }
+thead tr, tr.pdf-short-row { break-inside: avoid; }
+td pre { border: 0; padding: 0; break-inside: auto; }
+td p { orphans: 2; widows: 2; }
+.md-typeset__scrollwrap, .md-typeset__table { margin: 0.8em 0; overflow: visible; }
+.md-typeset__table table { margin: 0; }
+
+/* Every tab and disclosure must be readable on paper. Oversized blocks may
+   still split: Chromium relaxes break-inside when an item exceeds a page. */
+.admonition, details {
+  margin: 1em 0;
+  padding: 0.6em 0.9em;
+  border-left: 3px solid #008682;
+  background: #f4f9f8;
+  break-inside: avoid;
+}
+.admonition-title, summary, .pdf-tab-title { font-weight: 600; color: #006461; }
+.admonition:has(table), details:has(table) { break-inside: auto; }
+summary { display: block; margin-bottom: 0.5em; }
+summary::marker { content: ""; }
+.tabbed-block { display: block; margin: 1em 0; }
+.pdf-tab-title { border-bottom: 1px solid #d4e0df; padding-bottom: 0.3em; }
