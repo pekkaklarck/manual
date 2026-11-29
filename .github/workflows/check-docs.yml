@@ -1,0 +1,44 @@
+name: Check manual builds
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check documentation generators
+        run: python -m unittest discover -s doc/manual/tests -v
+
+      - name: Build the local preview
+        run: properdocs build --strict
+
+      - name: Install PDF browser
+        run: python -m playwright install --with-deps --only-shell chromium
+
+      - name: Build with the Python API and manual PDF
+        env:
+          GENERATE_API_DOCS: '1'
+          GENERATE_PDF: '1'
+          MIKE_DOCS_VERSION: dev
+        run: |
+          properdocs build --strict
+          test -s site/downloads/robot-framework-manual-dev.pdf
+          test -s site/api/robot/api/index.html
+          grep -Fq 'href="/manual/dev/downloads/robot-framework-manual-dev.pdf"' site/404.html
