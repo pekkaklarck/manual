@@ -96,17 +96,17 @@ files are created. Unless the special value `NONE` is used,
 log files are always created. The default value is `log.html`{.file}
 and paths are relative to the [output directory](#output-directory).
 
-[![An example of beginning of a log file](log_passed.png){ width="500" }](log_passed.html)
+![An example of beginning of a log file](log_passed.png){ width="500" }
 
-*An example of beginning of a log file*
+[Open the example log for a passing test](log_passed.html){data-rf-standalone="interactive-example"}
 
-[![An example of a log file with keyword details visible](log_failed.png){ width="500" }](log_failed.html)
+![An example of a log file with keyword details visible](log_failed.png){ width="500" }
 
-*An example of a log file with keyword details visible*
+[Open the example log with keyword details](log_failed.html){data-rf-standalone="interactive-example"}
 
-[![An example of a log file with skipped and passed tests](log_skipped.png){ width="500" }](log_skipped.html)
+![An example of a log file with skipped and passed tests](log_skipped.png){ width="500" }
 
-*An example of a log file with skipped and passed tests*
+[Open the example log with skipped and passed tests](log_skipped.html){data-rf-standalone="interactive-example"}
 
 <a id="report"></a>
 ### Report file
@@ -125,13 +125,13 @@ report files are created. Similarly as with log files, reports files are
 automatically created unless `NONE` is used as a value, the default value is
 `report.html`{.file} and values are relative to the [output directory](#output-directory).
 
-[![An example report file of successful test execution](report_passed.png){ width="500" }](report_passed.html)
+![An example report file of successful test execution](report_passed.png){ width="500" }
 
-*An example report file of successful test execution*
+[Open the example report for a successful run](report_passed.html){data-rf-standalone="interactive-example"}
 
-[![An example report file of failed test execution](report_failed.png){ width="500" }](report_failed.html)
+![An example report file of failed test execution](report_failed.png){ width="500" }
 
-*An example report file of failed test execution*
+[Open the example report for a failed run](report_failed.html){data-rf-standalone="interactive-example"}
 
 <a id="xunit"></a>
 <a id="xunit-file"></a>
@@ -296,9 +296,9 @@ in the upper right corner. This allows users to remove messages below chosen
 level from the view. This can be useful especially when running test at
 `TRACE` level.
 
-[![An example log showing the visible log level drop down](visible_log_level.png){ width="500" }](visible_log_level.html)
+![An example log showing the visible log level drop down](visible_log_level.png){ width="500" }
 
-*An example log showing the visible log level drop down*
+[Open the example log with the log level selector](visible_log_level.html){data-rf-standalone="interactive-example"}
 
 By default the drop down will be set at the lowest level in the log file, so
 that all messages are shown. The default visible log level can be changed using

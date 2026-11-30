@@ -75,8 +75,12 @@ and `tabindex="0"` on the scroll wrapper. Leave a blank line after HTML blocks.
 ## Example page bundles
 
 Keep example HTML, images, and source files beside their page's `index.md`.
-Screenshots with interactive HTML examples use Markdown image links to open
-the examples. Preserve the source's display widths with image attributes such as
+Use a descriptive text link below a screenshot to open the example. Set
+`data-rf-standalone` on links to bundled files that open outside the manual's
+layout. Use `keyword-reference` for Libdoc HTML, `json-spec` for library spec
+files, and `interactive-example` for logs and reports. The website uses the
+attribute to add the external-link icon and describe the destination.
+Preserve the source's display widths with image attributes such as
 `{ width="500" }`; the theme scales images down on smaller screens. Keep log/report
 companion links relative to the same bundle.
 
