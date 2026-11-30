@@ -82,6 +82,12 @@ page's `index.md`. Preserve image widths and relative log/report links. The
 bundled examples are snapshots from the
 [User Guide source at `7c1c9fb04`](https://github.com/robotframework/robotframework/tree/7c1c9fb04/doc/userguide/src).
 
+Use a descriptive text link below a screenshot to open the example. Set
+`data-rf-standalone` on links to bundled files that open outside the manual's
+layout. Use `keyword-reference` for Libdoc HTML, `json-spec` for library spec
+files, and `interactive-example` for logs and reports. The website uses the
+attribute to add the external-link icon and describe the destination.
+
 For inline log tables, follow the markup in [Basic usage](docs/execution/basics.md).
 Keep both Material table wrappers, give the scroll region a name and
 `tabindex="0"`, and leave a blank line after the HTML block.
