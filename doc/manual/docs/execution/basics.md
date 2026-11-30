@@ -150,7 +150,6 @@ normal status rc.
 
 <a id="simple-pattern"></a>
 
-<a id="wildcards"></a>
 <a id="Simplepatterns"></a>
 <a id="simple pattern"></a>
 ### Simple patterns

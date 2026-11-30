@@ -1,115 +1,93 @@
-# Manual theme maintenance
+# Manual maintenance
 
-The manual uses Material for MkDocs through ProperDocs. Styles and scripts live
-in `docs/assets/`; template overrides live in `overrides/`.
+Start with the [main README](../../README.md#setting-up-development-environment)
+to install dependencies and run the manual locally.
 
 ## Generated content
 
-`properdocs build` and `properdocs serve` generate the translations appendix
-and built-in language list from `src/robot/conf/languages.py`. To export the
-populated Markdown separately, run
-`python doc/manual/docs/appendix/update_translations.py --output-dir OUTPUT`
-from the project root.
+Edit the [language definitions](../../src/robot/conf/languages.py) to update
+translations. `properdocs build` and `properdocs serve` use the
+[translation generator](docs/appendix/update_translations.py) to populate the
+translations appendix and built-in language list. Run the script with Python
+and `--output-dir OUTPUT` to export the Markdown to a directory outside `docs/`.
 
-The build also copies the installation page from `INSTALL.md`, generates
-standard library documentation with Libdoc, and generates the API reference
-and its navigation from `src/robot`.
+The build copies the installation page from [INSTALL.md](../../INSTALL.md) and
+generates [standard library references](docs/libraries/generate.py) with Libdoc.
+The [API generator](docs/api/generate.py) creates the Python API reference and
+its navigation from `src/robot` when `GENERATE_API_DOCS=1` is set.
+`GENERATE_PDF=1` exports the [manual PDF](#manual-pdf).
+Both options are off by default and enabled by the publishing workflows.
 
-## Stylesheets
+## Manual PDF
 
-`properdocs.yml` loads the stylesheets in this order:
+Follow the [local PDF setup](../../README.md#generate-the-manual-pdf)
+to install Chromium and enable the export.
 
-1. `fonts.css`: self-hosted fonts.
-2. `theme.css`: color ramp and Material palette variables.
-3. `highlight-light.css` and `highlight-dark.css`: syntax colors.
-4. `navigation.css`: header, tabs, sidebars, drawer and search.
-5. `extra.css`: article layout, typography, examples and footer.
-6. `page-toc.css`: mobile page TOC.
+Set `MANUAL_PDF_BROWSER_CHANNEL` to `chrome` or `msedge` to use an installed
+browser. Restart `properdocs serve` after changing environment variables or
+editing the [PDF hook](pdf.py).
 
-Keep `page-toc.css` after `extra.css` to override shared disclosure styles.
+The hook writes `downloads/robot-framework-manual-<version>.pdf` in the site
+directory, using `dev` for local builds. The left navigation shows the download
+and its size. Library keyword and Python API references are linked online.
+Print styles live in [pdf.css](docs/assets/pdf.css).
 
-## External links
+Run `python -m unittest discover -s doc/manual/tests -v` after changing the
+exporter. Use `properdocs build --strict` to check for broken links and anchors.
+The pull request workflow runs the tests and strict builds with the default
+settings and with both generators enabled. Check the generated PDF contents,
+bookmarks, links, tables, examples, and images.
 
-`external-links.js` adds Material's bundled Octicons external-link symbol to
-article text links outside this manual. It runs on `document$`, like the navigation
-adapter, and skips links already marked. The template and accessible description
-live in `overrides/main.html`; icon size and spacing live in `extra.css`.
+## Theme maintenance
 
-The boundary uses the current origin and the configured `site_url` path, with
-mike's canonical version suffix removed so all manual versions stay internal.
-Other projects on the same host are external. Email links, image links, code
-blocks and navigation controls are excluded. Link targets and existing styles
-stay unchanged. Without JavaScript, links keep their normal behavior.
+Styles and scripts live in `docs/assets/`, and template overrides live in
+`overrides/`. See [properdocs.yml](../../properdocs.yml) for stylesheet order.
+Keep `page-toc.css` after `extra.css` so the mobile TOC overrides the shared
+disclosure styles. Match Material's `60em` and `76.25em` breakpoints for the
+right TOC and primary sidebar. Use the
+[highlight generator](docs/assets/generate_highlight_css.py) to update the
+syntax highlighting stylesheets.
 
-## Navigation
-
-Match Material's breakpoints: `60em` for the right TOC and `76.25em` for the
-primary sidebar; use `59.9375em` and `76.1875em` for maximum-width queries.
-
-- Place the version selector between the tabs and theme toggle, following the
-  [RFCP syllabus](https://robotframework.org/robotframework-RFCP-syllabus/docs/overview).
-  Its host must be the first `.md-header__topic` for Material's mike integration.
-- Select the bundled Octicons theme icons in `properdocs.yml`. Material handles
-  system preference and saved choices. The toggle cycles through light, dark,
-  and system default. Keep palette indices stable to preserve saved choices.
-- Reinitialize page controls through `document$` after instant navigation.
-  Keep labels and the native mobile TOC usable without JavaScript.
-- Contain focus only in the open drawer, restore changed `inert` states, and use
-  `preventScroll` when focusing drawer panes.
-- Focus the destination heading or fragment after instant navigation, preserving
-  scroll position. Do not force focus on initial load. After a mobile TOC jump,
-  focus the heading before collapsing the TOC.
-- Keep `search.highlight` disabled; highlight result previews only. Support Tab
-  and arrows through results. Escape returns focus to the search opener or input;
-  Tab at either end closes search. Clearing collapsed desktop search must not
-  open results.
-- Hide closed search controls and results with `visibility`; opacity and size
-  alone leave them accessible.
-
-## Rendered log examples
-
-HTML log tables in `execution/basics.md` and `extend/libraries.md` need both
-Material wrappers (`md-typeset__scrollwrap` and `md-typeset__table`), a region name,
-and `tabindex="0"` on the scroll wrapper. Leave a blank line after HTML blocks.
-
-## Example page bundles
-
-Keep example HTML, images, and source files beside their page's `index.md`.
-Screenshots with interactive HTML examples use Markdown image links to open
-the examples. Preserve the source's display widths with image attributes such as
-`{ width="500" }`; the theme scales images down on smaller screens. Keep log/report
-companion links relative to the same bundle.
-
-The Libdoc and execution artifact examples come from the
-[User Guide source at `7c1c9fb04`](https://github.com/robotframework/robotframework/tree/7c1c9fb04/doc/userguide/src).
-They are snapshots illustrating the accompanying screenshots; their generated
-HTML does not need to be regenerated during ordinary documentation builds.
-
-## Upgrading Material
-
-Last compatibility review: Material **9.8.1**. See the
+Last Material compatibility review was for **9.8.1**. When upgrading, compare
+the `header.html`, `nav.html`, and `javascripts/outdated.html` partials with
+Material's templates and recheck the DOM assumptions in `navigation.js` and
+`navigation.css`. Build with API generation enabled. Use a mike preview with
+`versions.json` to test the version selector and outdated banner. See the
 [header layout decision](https://github.com/pekkaklarck/manual/issues/30).
 
-Compare `partials/header.html` and `partials/javascripts/outdated.html`
-with the installed templates. Preserve the
-outdated banner's URL base. Check DOM assumptions in `navigation.js` and selectors
-and offsets in `navigation.css`.
+## Accessibility checks
 
-Run `properdocs build` with API generation enabled. Use a mike preview with
-`versions.json` to check version controls and the outdated banner.
-Update the reviewed version above after completing these checks.
+- Use the keyboard to activate Skip to content and confirm it takes you to the
+  article. Check focus visibility and order in the drawer, search, and TOC.
+  Confirm focus returns to the opener on Escape and moves to the destination
+  heading after a TOC jump or instant navigation. Closed controls should be
+  absent from the tab order and screen reader navigation.
+- Check text and control contrast in both palettes. Zoom to 200% and verify
+  that content and controls remain usable on narrow and wide layouts. Check
+  that example tables scroll by keyboard and the mobile TOC works without
+  JavaScript.
+- With NVDA or VoiceOver, check landmarks, heading order, control names, expanded
+  states, and announcements for the current page. For changed content, check
+  descriptive link text, informative image alternatives, and table headers.
+- For PDF changes, use a PDF reader and screen reader to check reading order,
+  heading levels, image alternatives, and table headers.
 
-## Verification
+See [W3C WAI's accessibility checks](https://www.w3.org/WAI/test-evaluate/easy-checks/)
+for ways to test the web pages.
 
-Check both palettes at mobile, tablet and desktop widths, including long articles
-and nested API pages:
+## Interactive examples
 
-- Header controls, version menu, long titles and resizing across breakpoints.
-- Keyboard order, visible focus, drawer exits and search navigation.
-- Current-page markers, TOC jumps and focus after instant navigation.
-- Example scrolling and code/line-number alignment at larger text sizes.
-- With NVDA or VoiceOver: landmarks, control names, roles, expanded states and
-  reading order. Hidden controls must be unavailable; Skip to content must reach
-  the article. Material places the desktop right TOC before the article in the DOM.
+Keep screenshots, their linked HTML examples, and source files beside the
+page's `index.md`. Preserve image widths and relative log/report links. The
+bundled examples are snapshots from the
+[User Guide source at `7c1c9fb04`](https://github.com/robotframework/robotframework/tree/7c1c9fb04/doc/userguide/src).
 
-Lighthouse and browser checks do not replace screen reader testing.
+Use a descriptive text link below a screenshot to open the example. Set
+`data-rf-standalone` on links to bundled files that open outside the manual's
+layout. Use `keyword-reference` for Libdoc HTML, `json-spec` for library spec
+files, and `interactive-example` for logs and reports. The website uses the
+attribute to add the external-link icon and describe the destination.
+
+For inline log tables, follow the markup in [Basic usage](docs/execution/basics.md).
+Keep both Material table wrappers, give the scroll region a name and
+`tabindex="0"`, and leave a blank line after the HTML block.
