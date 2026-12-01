@@ -7,7 +7,7 @@ from pathlib import Path
 
 import mkdocs_gen_files
 
-root = Path(__file__).parent.parent.parent.parent.parent
+root = Path(__file__).parents[4]
 
 # Make sure `robot` is imported from right place and contains latest changes.
 sys.path.insert(0, str(root / "src"))
