@@ -810,9 +810,8 @@ globally with the `--language`{.option} option.
 The following languages are supported out-of-the-box. Click the language name
 to see the actual translations:
 
-<!-- START GENERATED BUILT-IN LANGUAGES -->
+<!-- GENERATED TRANSLATIONS -->
 
-<!-- END GENERATED BUILT-IN LANGUAGES -->
 All these translations have been provided by the awesome Robot Framework
 community. If a language you are interested in is not included, you can
 consider [contributing](#contributing-translations) it!
@@ -880,4 +879,3 @@ Teams and organizations using Robot Framework should have their own coding stand
 The community developed [Robot Framework Style Guide](https://docs.robotframework.org/docs/style_guide) is an excellent
 starting point that can be amended as needed. It is also possible to enforce these
 conventions by using the [Robocop](https://robocop.readthedocs.io/) linter and the [Robotidy](https://robotidy.readthedocs.io/) code formatter.
-
