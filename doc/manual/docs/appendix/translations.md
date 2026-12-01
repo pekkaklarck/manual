@@ -1,3 +1,7 @@
+---
+toc_depth: 2
+---
+
 # Translations
 
 Robot Framework supports translating [section headers](../syntax/data.md#test-data-sections), [settings](settings.md#available-settings),
