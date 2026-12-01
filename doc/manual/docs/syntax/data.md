@@ -667,20 +667,29 @@ the [extended variable syntax](variables.md#extended-variable-syntax) when more 
 
 #### Generating test data
 
-Test data that a tool writes from outside input is parsed like any other
-test data. When a suite or resource file is built from values such as API
-specifications, configuration files or the output of other tools, those
-values can do anything handwritten data can do: variables in them are
-resolved, `${{...}}` runs Python, and a newline, a separator or a `#`
-changes the structure of the file. This applies to every section, tests and
-keywords included, not only to variable values.
+Robot Framework parses generated test data in the same way as handwritten
+test data. When a tool generates a suite or resource file from an API
+specification, a configuration file, or the output of another tool, a
+newline in a value can start a new row, and a separator can split the
+value across cells. A `#` starts a comment when it is the first character
+of a cell.
 
-Generate test data only from sources you trust, and escape every value
-before writing it. `robot.utils.escape` adds a backslash before variable
-start characters such as `${` and `@{`, before `=` and before a backslash
-itself, as listed in [Escaping special characters](#escaping-special-characters).
-It does not handle newlines, separators or comments, so reject or replace
-those separately.
+Where Robot Framework resolves variable references, it also evaluates
+[inline Python expressions](variables.md#inline-python-evaluation) written
+as `${{...}}`. This applies, for example, to values in the Variables
+section and to keyword arguments in tests and user keywords.
+
+!!! warning
+    Generate test data only from sources you trust. Text copied into a
+    suite or resource file can change what Robot Framework executes.
+    When an external value should be treated as literal text, escape it
+    before writing it to the file.
+
+The `robot.utils.escape` function adds a backslash before variable prefixes
+such as `${` and `@{`, before `=`, and before a backslash itself. It leaves
+newlines, separators, and `#` characters unchanged. Handle these separately
+when they would start a new row, split a value across cells, or start a
+comment. See [Escaping special characters](#escaping-special-characters).
 
 ### Dividing data to several rows
 
