@@ -15,7 +15,6 @@ from pathlib import Path
 
 from pygments.formatters import HtmlFormatter
 
-
 try:
     mode, style_name = sys.argv[1:]
     if mode not in ["dark", "light"]:
