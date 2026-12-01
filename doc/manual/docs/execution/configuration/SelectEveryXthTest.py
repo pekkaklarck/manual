@@ -14,7 +14,7 @@ class SelectEveryXthTest(SuiteVisitor):
 
     def start_suite(self, suite):
         """Modify suite's tests to contain only every Xth."""
-        suite.tests = suite.tests[self.start::self.x]
+        suite.tests = suite.tests[self.start :: self.x]
 
     def end_suite(self, suite):
         """Remove suites that are empty after removing tests."""
