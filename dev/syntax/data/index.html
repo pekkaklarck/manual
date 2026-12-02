@@ -11329,6 +11329,29 @@ by using the <a href="../variables/#built-in-variable">built-in variable</a> <co
 <p>As the above examples show, using the <code>${SPACE}</code> variable often makes the
 test data easier to understand. It is especially handy in combination with
 the <a href="../variables/#extended-variable-syntax">extended variable syntax</a> when more than one space is needed.</p>
+<h4 id="generating-test-data">Generating test data<a class="headerlink" href="#generating-test-data" title="Permanent link">&para;</a></h4>
+<p>Robot Framework parses generated test data in the same way as handwritten
+test data. When a tool generates a suite or resource file from an API
+specification, a configuration file, or the output of another tool, a
+newline in a value can start a new row, and a separator can split the
+value across cells. A <code>#</code> starts a comment when it is the first character
+of a cell.</p>
+<p>Where Robot Framework resolves variable references, it also evaluates
+<a href="../variables/#inline-python-evaluation">inline Python expressions</a> written
+as <code>${{...}}</code>. This applies, for example, to values in the Variables
+section and to keyword arguments in tests and user keywords.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Generate test data only from sources you trust. Text copied into a
+suite or resource file can change what Robot Framework executes.
+When an external value should be treated as literal text, escape it
+before writing it to the file.</p>
+</div>
+<p>The <code>robot.utils.escape</code> function adds a backslash before variable prefixes
+such as <code>${</code> and <code>@{</code>, before <code>=</code>, and before a backslash itself. It leaves
+newlines, separators, and <code>#</code> characters unchanged. Handle these separately
+when they would start a new row, split a value across cells, or start a
+comment. See <a href="#escaping-special-characters">Escaping special characters</a>.</p>
 <h3 id="dividing-data-to-several-rows">Dividing data to several rows<a class="headerlink" href="#dividing-data-to-several-rows" title="Permanent link">&para;</a></h3>
 <p>If there is more data than readily fits a row, it is possible to split it
 and start continuing rows with ellipsis (<code>...</code>). Ellipses can be indented
