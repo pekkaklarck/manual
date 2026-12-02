@@ -847,7 +847,7 @@ Varargs
 ### Free keyword arguments (`**kwargs`)
 
 Robot Framework supports [Python's **kwargs syntax](https://docs.python.org/tutorial/controlflow.html#keyword-arguments).
-How to use use keywords that accept *free keyword arguments*,
+How to use keywords that accept *free keyword arguments*,
 also known as *free named arguments*, is [discussed under the Creating test
 cases section](../syntax/tests.md#free-named-arguments). In this section we take a look at how to create such keywords.
 
@@ -1200,7 +1200,7 @@ arguments to. These characteristics apply to all conversions:
 
 The type to use can be specified either using concrete types (e.g. [list](https://docs.python.org/library/stdtypes.html#list)),
 by using abstract base classes (ABC) (e.g. [Sequence](https://docs.python.org/library/collections.abc.html#collections.abc.Sequence)), or by using sub
-classes of these types (e.g. [MutableSequence](https://docs.python.org/library/collections.abc.html#collections.abc.MutableSequence)). Also types in in the [typing](https://docs.python.org/library/typing.html)
+classes of these types (e.g. [MutableSequence](https://docs.python.org/library/collections.abc.html#collections.abc.MutableSequence)). Also types in the [typing](https://docs.python.org/library/typing.html)
 module that map to the supported concrete types or ABCs (e.g. `List`) are
 supported. In all these cases the argument is converted to the concrete type.
 
