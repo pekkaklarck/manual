@@ -115,6 +115,14 @@
   padding-block: 0.25rem;
 }
 
+/* The compact padding makes a one-line block lower than Material's code
+   buttons, which then overflow and give the block a vertical scroll bar.
+   Reserve their height: the 0.25em offset above and below the button bar,
+   its 0.2rem padding and the 1.5em button (Material 9.8 `.md-code__nav`). */
+.md-typeset pre:has(> .md-code__nav) {
+  min-height: calc(2 * 0.25em + 2 * 0.2rem + 1.5em);
+}
+
 .md-typeset .highlighttable pre {
   /* Both columns must resolve the same height despite their different fonts. */
   line-height: max(1.2rem, 24px);
