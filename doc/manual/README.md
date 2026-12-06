@@ -20,7 +20,9 @@ and its navigation from `src/robot`.
 `properdocs build` fails on any warning, such as a broken link or anchor, so
 errors cannot be deployed. This includes `mike deploy`, which runs
 `properdocs build`. `properdocs serve` only shows the warnings and keeps the
-preview running. The [build checks hook](build_checks.py) implements this.
+preview running. The [build checks hook](build_checks.py) implements this and
+also rejects unknown `data-rf-standalone` kinds. Run
+`python -m unittest discover -s doc/manual/tests` after changing it.
 
 ## Stylesheets
 
@@ -99,7 +101,9 @@ An example of beginning of a log file.<br>
 
 Set `data-rf-standalone` on links to bundled files that open outside the manual's
 layout. Use `keyword-reference` for Libdoc HTML, `json-spec` for library spec
-files, and `interactive-example` for logs and reports. The website uses the
+files, and `interactive-example` for logs and reports. The kinds and their
+accessible descriptions are defined in `extra.standalone_links` in
+[properdocs.yml](../../properdocs.yml); the build fails on any other kind. The website uses the
 attribute to open the link in a new tab, add the external-link icon and
 describe the destination.
 Preserve the source's display widths with image attributes such as

@@ -8,14 +8,20 @@ the live preview keeps running while a page is being fixed.
 ProperDocs decides whether to count warnings before plugin events run, so
 enabling `config.strict` from a hook would be too late. This hook counts them
 itself instead.
+
+The hook also checks that every `data-rf-standalone` link uses a kind defined in
+`extra.standalone_links`.
 """
 
 import logging
+import re
 
 from properdocs.exceptions import Abort
 from properdocs.utils import CountHandler
 
+log = logging.getLogger("properdocs.build_checks")
 _warnings: CountHandler | None = None
+_standalone = re.compile(r'data-rf-standalone="([^"]*)"')
 
 
 def on_startup(command, dirty):
@@ -39,3 +45,17 @@ def on_post_build(config):
             f"Aborted with {found}. Fix them before deploying; "
             "'properdocs serve' shows them without stopping the preview."
         )
+
+
+def on_page_content(html, page, config, files):
+    """Warn about `data-rf-standalone` kinds missing from `extra.standalone_links`."""
+    known = config.extra.get("standalone_links", {})
+    for kind in sorted(set(_standalone.findall(html)) - set(known)):
+        log.warning(
+            "%s: unknown data-rf-standalone kind '%s'. Use one of %s or add it "
+            "to extra.standalone_links in properdocs.yml.",
+            page.file.src_uri,
+            kind,
+            ", ".join(known),
+        )
+    return html

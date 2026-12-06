@@ -12,9 +12,9 @@
     <span class="rf-external-link" aria-hidden="true">{% include ".icons/octicons/link-external-16.svg" %}</span>
   </template>
   <span id="rf-external-site" hidden>External site</span>
-  <span id="rf-standalone-keyword-reference" hidden>Opens standalone keyword reference in a new tab</span>
-  <span id="rf-standalone-json-spec" hidden>Opens JSON spec file in a new tab</span>
-  <span id="rf-standalone-interactive-example" hidden>Opens interactive example in a new tab</span>
+  {%- for kind, description in config.extra.standalone_links.items() %}
+  <span id="rf-standalone-{{ kind }}" hidden>{{ description }}</span>
+  {%- endfor %}
   {{ super() }}
 {% endblock %}
 
