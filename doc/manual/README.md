@@ -75,8 +75,22 @@ and `tabindex="0"` on the scroll wrapper. Leave a blank line after HTML blocks.
 ## Example page bundles
 
 Keep example HTML, images, and source files beside their page's `index.md`.
-Use a descriptive text link below a screenshot to open the example. Set
-`data-rf-standalone` on links to bundled files that open outside the manual's
+
+Give screenshots and diagrams a figure caption with a `/// caption` block
+directly below the image. The caption says what the figure shows; the alt text
+describes what is visible in the image, so the two don't repeat each other.
+Put a descriptive text link to an interactive example on its own line at the
+end of the caption, after a `<br>`:
+
+```markdown
+![QuickStart log with test statistics …](log_passed.png){ width="500" }
+/// caption
+An example of beginning of a log file.<br>
+[Open the example log for a passing test](log_passed.html){data-rf-standalone="interactive-example"}
+///
+```
+
+Set `data-rf-standalone` on links to bundled files that open outside the manual's
 layout. Use `keyword-reference` for Libdoc HTML, `json-spec` for library spec
 files, and `interactive-example` for logs and reports. The website uses the
 attribute to add the external-link icon and describe the destination.

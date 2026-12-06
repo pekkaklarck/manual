@@ -158,9 +158,11 @@ in HTML format. This format is thus familiar for most people who have used
 Robot Framework. A simple example can be seen below, and it has been generated
 based on the example found a [bit later in this section](#python-libraries).
 
-![Example library documentation](example_library.png){ width="581" }
-
+![ExampleLibrary documentation with a keyword list, the library introduction and the keywords My Keyword and Your Keyword](example_library.png){ width="581" }
+/// caption
+Example library documentation.<br>
 [Open the example library documentation](example_library.html){data-rf-standalone="keyword-reference"}
+///
 
 The HTML documentation starts with general library introduction, continues
 with a section about configuring the library when it is imported (when

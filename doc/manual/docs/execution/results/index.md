@@ -96,17 +96,23 @@ files are created. Unless the special value `NONE` is used,
 log files are always created. The default value is `log.html`{.file}
 and paths are relative to the [output directory](#output-directory).
 
-![An example of beginning of a log file](log_passed.png){ width="500" }
-
+![Log file with test statistics and a passing suite](log_passed.png){ width="500" }
+/// caption
+An example of beginning of a log file.<br>
 [Open the example log for a passing test](log_passed.html){data-rf-standalone="interactive-example"}
+///
 
-![An example of a log file with keyword details visible](log_failed.png){ width="500" }
+![Log file with the failed test "Invalid password" expanded to show its keywords and error messages](log_failed.png){ width="500" }
+/// caption
+An example of a log file with failed keyword details visible.<br>
+[Open the example log with failed keyword](log_failed.html){data-rf-standalone="interactive-example"}
+///
 
-[Open the example log with keyword details](log_failed.html){data-rf-standalone="interactive-example"}
-
-![An example of a log file with skipped and passed tests](log_skipped.png){ width="500" }
-
+![Log file in which one test passed and four tests were skipped](log_skipped.png){ width="500" }
+/// caption
+An example of a log file with skipped and passed tests.<br>
 [Open the example log with skipped and passed tests](log_skipped.html){data-rf-standalone="interactive-example"}
+///
 
 <a id="report"></a>
 ### Report file
@@ -125,13 +131,17 @@ report files are created. Similarly as with log files, reports files are
 automatically created unless `NONE` is used as a value, the default value is
 `report.html`{.file} and values are relative to the [output directory](#output-directory).
 
-![An example report file of successful test execution](report_passed.png){ width="500" }
+![Fully pass report file with a green background, summary information and test statistics](report_passed.png){ width="500" }
+/// caption
+An example report file of pass test execution.<br>
+[Open the example report for a pass run](report_passed.html){data-rf-standalone="interactive-example"}
+///
 
-[Open the example report for a successful run](report_passed.html){data-rf-standalone="interactive-example"}
-
-![An example report file of failed test execution](report_failed.png){ width="500" }
-
+![Failed report file with a red background showing that one test failed](report_failed.png){ width="500" }
+/// caption
+An example report file of failed test execution.<br>
 [Open the example report for a failed run](report_failed.html){data-rf-standalone="interactive-example"}
+///
 
 <a id="xunit"></a>
 <a id="xunit-file"></a>
@@ -296,9 +306,11 @@ in the upper right corner. This allows users to remove messages below chosen
 level from the view. This can be useful especially when running test at
 `TRACE` level.
 
-![An example log showing the visible log level drop down](visible_log_level.png){ width="500" }
-
+![Log file with the log level drop-down open, listing INFO, DEBUG and TRACE](visible_log_level.png){ width="500" }
+/// caption
+An example log showing the visible log level drop-down.<br>
 [Open the example log with the log level selector](visible_log_level.html){data-rf-standalone="interactive-example"}
+///
 
 By default the drop down will be set at the lowest level in the log file, so
 that all messages are shown. The default visible log level can be changed using
@@ -391,9 +403,10 @@ different patterns, and the figure below shows a snippet of the resulting
 --tagstatcombine smokeNOTowner-janne*
 ```
 
-![Examples of combined tag statistics](tagstatcombine.png){ width="550" }
-
-*Examples of combined tag statistics*
+![Tag statistics rows for owner-*, smoke & mytag and smoke NOT owner-janne*](tagstatcombine.png){ width="550" }
+/// caption
+Examples of combined tag statistics.
+///
 
 As the above example illustrates, the name of the added combined statistic
 is, by default, just the given pattern. If this is not good enough, it
@@ -432,9 +445,10 @@ figure below shows a snippet of the resulting `Statistics by Tag`{.name} table w
 --tagstatlink owner-*:mailto:%1@domain.com?subject=Acceptance_Tests:Send_Mail
 ```
 
-![Examples of links from tag names](tagstatlink.png){ width="550" }
-
-*Examples of links from tag names*
+![Tag statistics rows with links such as jython-bugs, Google and Send mail next to the tag names](tagstatlink.png){ width="550" }
+/// caption
+Examples of links from tag names.
+///
 
 ### Adding documentation to tags
 

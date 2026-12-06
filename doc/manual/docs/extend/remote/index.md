@@ -30,9 +30,10 @@ servers communicate using a simple [remote protocol](#remote-protocol) on top of
 XML-RPC channel.  The high level architecture of all this is
 illustrated in the picture below:
 
-![Robot Framework architecture with Remote library](remote.png)
-
-*Robot Framework architecture with Remote library*
+![Diagram: test data, Robot Framework and the Remote library connect over XML-RPC to a remote server, which runs the test library against the system under test](remote.png)
+/// caption
+Robot Framework architecture with Remote library.
+///
 
 !!! note
     The remote client uses Python's standard [XML-RPC module](https://docs.python.org/library/xmlrpc.client.html). It does
