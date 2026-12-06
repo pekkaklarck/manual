@@ -334,6 +334,12 @@
   border-radius: var(--rf-r-md);
 }
 
+/* Figure captions (`/// caption`) are italic; a link to the example inside
+   one is an action, not part of the description, so it stays upright. */
+.md-typeset figcaption a {
+  font-style: normal;
+}
+
 /* ============================================================================
    FOOTER — a dark island on a light page, as on the source site. The colours
    are fixed dark values in theme.css (no flip: the island is dark under both

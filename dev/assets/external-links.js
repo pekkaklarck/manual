@@ -11,7 +11,13 @@
   function setup() {
     for (const link of document.querySelectorAll('.md-content__inner a[href]')) {
       if (!['http:', 'https:'].includes(link.protocol)) continue;
-      if (link.origin === location.origin &&
+      const standalone = link.dataset.rfStandalone;
+      // Standalone resources replace the whole page; keep the manual open behind them.
+      if (standalone) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+      if (!standalone && link.origin === location.origin &&
           (link.pathname === site.pathname.slice(0, -1) ||
            link.pathname.startsWith(site.pathname))) continue;
       if (link.matches('.headerlink, .md-button, .md-content__button, .md-annotation__index') ||
@@ -20,7 +26,8 @@
 
       link.append(template.content.firstElementChild.cloneNode(true));
       const description = link.getAttribute('aria-describedby');
-      link.setAttribute('aria-describedby', [description, 'rf-external-site'].filter(Boolean).join(' '));
+      const destination = standalone ? `rf-standalone-${standalone}` : 'rf-external-site';
+      link.setAttribute('aria-describedby', [description, destination].filter(Boolean).join(' '));
     }
   }
 

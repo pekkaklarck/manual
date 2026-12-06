@@ -10880,12 +10880,27 @@ getting an higher-level overview.</p>
 files are created. Unless the special value <code>NONE</code> is used,
 log files are always created. The default value is <code class="file">log.html</code>
 and paths are relative to the <a href="#output-directory">output directory</a>.</p>
-<p><a href="log_passed.html"><img alt="An example of beginning of a log file" src="log_passed.png" width="500" /></a></p>
-<p><em>An example of beginning of a log file</em></p>
-<p><a href="log_failed.html"><img alt="An example of a log file with keyword details visible" src="log_failed.png" width="500" /></a></p>
-<p><em>An example of a log file with keyword details visible</em></p>
-<p><a href="log_skipped.html"><img alt="An example of a log file with skipped and passed tests" src="log_skipped.png" width="500" /></a></p>
-<p><em>An example of a log file with skipped and passed tests</em></p>
+<figure>
+<p><img alt="Log file with test statistics and a passing suite" src="log_passed.png" width="500" /></p>
+<figcaption>
+<p>An example of beginning of a log file.<br>
+<a data-rf-standalone="interactive-example" href="log_passed.html">Open the example log for a passing test</a></p>
+</figcaption>
+</figure>
+<figure>
+<p><img alt="Log file with the failed test &quot;Invalid password&quot; expanded to show its keywords and error messages" src="log_failed.png" width="500" /></p>
+<figcaption>
+<p>An example of a log file with failed keyword details visible.<br>
+<a data-rf-standalone="interactive-example" href="log_failed.html">Open the example log with failed keyword</a></p>
+</figcaption>
+</figure>
+<figure>
+<p><img alt="Log file in which one test passed and four tests were skipped" src="log_skipped.png" width="500" /></p>
+<figcaption>
+<p>An example of a log file with skipped and passed tests.<br>
+<a data-rf-standalone="interactive-example" href="log_skipped.html">Open the example log with skipped and passed tests</a></p>
+</figcaption>
+</figure>
 <p><a id="report"></a></p>
 <h3 id="report-file">Report file<a class="headerlink" href="#report-file" title="Permanent link">&para;</a></h3>
 <p>Report files contain an overview of the test execution results in HTML
@@ -10900,10 +10915,20 @@ Background can also be yellow, which means that all tests were <a href="../tests
 report files are created. Similarly as with log files, reports files are
 automatically created unless <code>NONE</code> is used as a value, the default value is
 <code class="file">report.html</code> and values are relative to the <a href="#output-directory">output directory</a>.</p>
-<p><a href="report_passed.html"><img alt="An example report file of successful test execution" src="report_passed.png" width="500" /></a></p>
-<p><em>An example report file of successful test execution</em></p>
-<p><a href="report_failed.html"><img alt="An example report file of failed test execution" src="report_failed.png" width="500" /></a></p>
-<p><em>An example report file of failed test execution</em></p>
+<figure>
+<p><img alt="Fully pass report file with a green background, summary information and test statistics" src="report_passed.png" width="500" /></p>
+<figcaption>
+<p>An example report file of pass test execution.<br>
+<a data-rf-standalone="interactive-example" href="report_passed.html">Open the example report for a pass run</a></p>
+</figcaption>
+</figure>
+<figure>
+<p><img alt="Failed report file with a red background showing that one test failed" src="report_failed.png" width="500" /></p>
+<figcaption>
+<p>An example report file of failed test execution.<br>
+<a data-rf-standalone="interactive-example" href="report_failed.html">Open the example report for a failed run</a></p>
+</figcaption>
+</figure>
 <p><a id="xunit"></a>
 <a id="xunit-file"></a></p>
 <h3 id="xunit-compatible-result-file">XUnit compatible result file<a class="headerlink" href="#xunit-compatible-result-file" title="Permanent link">&para;</a></h3>
@@ -11034,8 +11059,13 @@ teardown</a>.</p>
 in the upper right corner. This allows users to remove messages below chosen
 level from the view. This can be useful especially when running test at
 <code>TRACE</code> level.</p>
-<p><a href="visible_log_level.html"><img alt="An example log showing the visible log level drop down" src="visible_log_level.png" width="500" /></a></p>
-<p><em>An example log showing the visible log level drop down</em></p>
+<figure>
+<p><img alt="Log file with the log level drop-down open, listing INFO, DEBUG and TRACE" src="visible_log_level.png" width="500" /></p>
+<figcaption>
+<p>An example log showing the visible log level drop-down.<br>
+<a data-rf-standalone="interactive-example" href="visible_log_level.html">Open the example log with the log level selector</a></p>
+</figcaption>
+</figure>
 <p>By default the drop down will be set at the lowest level in the log file, so
 that all messages are shown. The default visible log level can be changed using
 <code class="option">--loglevel</code> option by giving the default after the normal log level
@@ -11108,8 +11138,12 @@ different patterns, and the figure below shows a snippet of the resulting
 </span><span id="line-7-2"><a id="example-7-2" name="example-7-2"></a>--tagstatcombine smokeANDmytag
 </span><span id="line-7-3"><a id="example-7-3" name="example-7-3"></a>--tagstatcombine smokeNOTowner-janne*
 </span></code></pre></div></td></tr></table></div>
-<p><img alt="Examples of combined tag statistics" src="tagstatcombine.png" width="550" /></p>
-<p><em>Examples of combined tag statistics</em></p>
+<figure>
+<p><img alt="Tag statistics rows for owner-*, smoke &amp; mytag and smoke NOT owner-janne*" src="tagstatcombine.png" width="550" /></p>
+<figcaption>
+<p>Examples of combined tag statistics.</p>
+</figcaption>
+</figure>
 <p>As the above example illustrates, the name of the added combined statistic
 is, by default, just the given pattern. If this is not good enough, it
 is possible to give a custom name after the pattern by separating them
@@ -11141,8 +11175,12 @@ figure below shows a snippet of the resulting <code class="name">Statistics by T
 </span><span id="line-9-2"><a id="example-9-2" name="example-9-2"></a>--tagstatlink example-bug-*:http://example.com
 </span><span id="line-9-3"><a id="example-9-3" name="example-9-3"></a>--tagstatlink owner-*:mailto:%1@domain.com?subject=Acceptance_Tests:Send_Mail
 </span></code></pre></div></td></tr></table></div>
-<p><img alt="Examples of links from tag names" src="tagstatlink.png" width="550" /></p>
-<p><em>Examples of links from tag names</em></p>
+<figure>
+<p><img alt="Tag statistics rows with links such as jython-bugs, Google and Send mail next to the tag names" src="tagstatlink.png" width="550" /></p>
+<figcaption>
+<p>Examples of links from tag names.</p>
+</figcaption>
+</figure>
 <h3 id="adding-documentation-to-tags">Adding documentation to tags<a class="headerlink" href="#adding-documentation-to-tags" title="Permanent link">&para;</a></h3>
 <p>Tags can be given a documentation with the command line option
 <code class="option">--tagdoc</code>, which takes an argument in the format
@@ -11582,6 +11620,9 @@ rel="noopener">Robot Framework Foundation</a>
     <span class="rf-external-link" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span>
   </template>
   <span id="rf-external-site" hidden>External site</span>
+  <span id="rf-standalone-keyword-reference" hidden>Opens standalone keyword reference in a new tab</span>
+  <span id="rf-standalone-json-spec" hidden>Opens JSON spec file in a new tab</span>
+  <span id="rf-standalone-interactive-example" hidden>Opens interactive example in a new tab</span>
   
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
