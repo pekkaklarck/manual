@@ -12,6 +12,11 @@
     for (const link of document.querySelectorAll('.md-content__inner a[href]')) {
       if (!['http:', 'https:'].includes(link.protocol)) continue;
       const standalone = link.dataset.rfStandalone;
+      // Standalone resources replace the whole page; keep the manual open behind them.
+      if (standalone) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
       if (!standalone && link.origin === location.origin &&
           (link.pathname === site.pathname.slice(0, -1) ||
            link.pathname.startsWith(site.pathname))) continue;
