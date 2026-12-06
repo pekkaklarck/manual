@@ -13,16 +13,20 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-import re
 import fnmatch
+import re
 from typing import Iterable, Iterator, Sequence
 
 from .normalizing import normalize
-from .robottypes import is_string
 
 
-def eq(str1: str, str2: str, ignore: Sequence[str] = (), caseless: bool = True,
-       spaceless: bool = True) -> bool:
+def eq(
+    str1: str,
+    str2: str,
+    ignore: Sequence[str] = (),
+    caseless: bool = True,
+    spaceless: bool = True,
+) -> bool:
     str1 = normalize(str1, ignore, caseless, spaceless)
     str2 = normalize(str2, ignore, caseless, spaceless)
     return str1 == str2
@@ -30,22 +34,40 @@ def eq(str1: str, str2: str, ignore: Sequence[str] = (), caseless: bool = True,
 
 class Matcher:
 
-    def __init__(self, pattern: str, ignore: Sequence[str] = (), caseless: bool = True,
-                 spaceless: bool = True, regexp: bool = False):
+    def __init__(
+        self,
+        pattern: str,
+        ignore: Sequence[str] = (),
+        caseless: bool = True,
+        spaceless: bool = True,
+        regexp: bool = False,
+    ):
         self.pattern = pattern
+        # Make normalizing a no-op if nothing needs to be normalized.
         if caseless or spaceless or ignore:
             self._normalize = lambda s: normalize(s, ignore, caseless, spaceless)
         else:
             self._normalize = lambda s: s
         self._regexp = self._compile(self._normalize(pattern), regexp=regexp)
 
-    def _compile(self, pattern, regexp=False):
+    def _compile(self, pattern: str, regexp: bool = False) -> "re.Pattern[str]":
         if not regexp:
             pattern = fnmatch.translate(pattern)
         return re.compile(pattern, re.DOTALL)
 
-    def match(self, string: str) -> bool:
-        return self._regexp.match(self._normalize(string)) is not None
+    def match(self, string: str, full: bool = False) -> bool:
+        """Match `string` against the pattern this matcher represents.
+
+        If `full` is true, uses `re.fullmatch` and otherwise uses `re.match`.
+        This only has an effect when using regular expressions. Glob patterns
+        must always match fully.
+
+        `full´ is new in Robot Framework 7.5. Its default value will be changed
+        to `True` in the future and the argument will eventually be removed.
+        """
+        if not full:
+            return self._regexp.match(self._normalize(string)) is not None
+        return self._regexp.fullmatch(self._normalize(string)) is not None
 
     def match_any(self, strings: Iterable[str]) -> bool:
         return any(self.match(s) for s in strings)
@@ -56,17 +78,25 @@ class Matcher:
 
 class MultiMatcher(Iterable[Matcher]):
 
-    def __init__(self, patterns: Iterable[str] = (), ignore: Sequence[str] = (),
-                 caseless: bool = True, spaceless: bool = True,
-                 match_if_no_patterns: bool = False, regexp: bool = False):
-        self.matchers = [Matcher(pattern, ignore, caseless, spaceless, regexp)
-                         for pattern in self._ensure_iterable(patterns)]
+    def __init__(
+        self,
+        patterns: Iterable[str] = (),
+        ignore: Sequence[str] = (),
+        caseless: bool = True,
+        spaceless: bool = True,
+        match_if_no_patterns: bool = False,
+        regexp: bool = False,
+    ):
+        self.matchers = [
+            Matcher(pattern, ignore, caseless, spaceless, regexp)
+            for pattern in self._ensure_iterable(patterns)
+        ]
         self.match_if_no_patterns = match_if_no_patterns
 
     def _ensure_iterable(self, patterns):
         if patterns is None:
             return ()
-        if is_string(patterns):
+        if isinstance(patterns, str):
             return (patterns,)
         return patterns
 
