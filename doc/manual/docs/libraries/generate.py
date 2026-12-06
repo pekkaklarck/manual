@@ -1,6 +1,11 @@
-"""Generate standard library documentation."""
+"""Generate standard library documentation.
 
-import os
+A library whose documentation cannot be generated is reported as a warning and
+left out. The build checks hook turns that warning into a failed build, so a
+deployment never lacks a library or publishes the wrong one.
+"""
+
+import logging
 import sys
 import tempfile
 from pathlib import Path
@@ -18,21 +23,27 @@ for name in sorted(sys.modules):
 
 from robot.libdoc import libdoc
 
-with tempfile.NamedTemporaryFile(suffix=".html", delete=False) as html_file:
-    html_temp = html_file.name
-with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as json_file:
-    json_temp = json_file.name
+log = logging.getLogger("properdocs.libraries")
 
 
 def generate(name):
-    html_target = Path(f"libraries/{name}.html")
-    json_target = Path(f"libraries/{name}.json")
-    libdoc(name, html_temp, quiet=True)
-    libdoc(name, json_temp, specdocformat="RAW", quiet=True)
-    with mkdocs_gen_files.open(html_target, "w") as file:
-        file.write(Path(html_temp).read_text(encoding="UTF-8"))
-    with mkdocs_gen_files.open(json_target, "w") as file:
-        file.write(Path(json_temp).read_text(encoding="UTF-8"))
+    # Separate outputs per library: a failed run must not leave another
+    # library's documentation behind to be published under this name.
+    with tempfile.TemporaryDirectory(prefix="manual-libdoc-") as directory:
+        html_temp = Path(directory, f"{name}.html")
+        json_temp = Path(directory, f"{name}.json")
+        if libdoc(name, str(html_temp), quiet=True) or libdoc(
+            name, str(json_temp), specdocformat="RAW", quiet=True
+        ):
+            log.warning(
+                "Generating documentation for the %s library failed; "
+                "see the Libdoc error above.",
+                name,
+            )
+            return
+        for temp in html_temp, json_temp:
+            with mkdocs_gen_files.open(f"libraries/{temp.name}", "w") as file:
+                file.write(temp.read_text(encoding="UTF-8"))
 
 
 for name in [
@@ -48,7 +59,3 @@ for name in [
     "XML",
 ]:
     generate(name)
-
-
-os.unlink(html_temp)
-os.unlink(json_temp)
