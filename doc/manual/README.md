@@ -15,6 +15,13 @@ The build also copies the installation page from `INSTALL.md`, generates
 standard library documentation with Libdoc, and generates the API reference
 and its navigation from `src/robot`.
 
+## Build checks
+
+`properdocs build` fails on any warning, such as a broken link or anchor, so
+errors cannot be deployed. This includes `mike deploy`, which runs
+`properdocs build`. `properdocs serve` only shows the warnings and keeps the
+preview running. The [build checks hook](build_checks.py) implements this.
+
 ## Stylesheets
 
 `properdocs.yml` loads the stylesheets in this order:

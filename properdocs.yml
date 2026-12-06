@@ -9,6 +9,9 @@ copyright: |
   &copy; 2026- <a href="https://robotframework.org/foundation" target="_blank"
   rel="noopener">Robot Framework Foundation</a>
 docs_dir: doc/manual/docs
+# Fails `properdocs build` on warnings; `serve` only shows them.
+hooks:
+  - doc/manual/build_checks.py
 watch:
   - INSTALL.md
   - src/robot/
