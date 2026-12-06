@@ -14,21 +14,45 @@
 #  limitations under the License.
 
 import copy
-import json
 from pathlib import Path
-from typing import Any, Dict, overload, TextIO, Type, TypeVar
+from typing import Any, Dict, Final, overload, TextIO, Type, TypeVar
 
 from robot.errors import DataError
-from robot.utils import get_error_message, SetterAwareType, type_name
+from robot.utils import JsonDumper, JsonLoader, SetterAwareType, type_name
 
-
-T = TypeVar('T', bound='ModelObject')
+T = TypeVar("T", bound="ModelObject")
 DataDict = Dict[str, Any]
 
 
 class ModelObject(metaclass=SetterAwareType):
+    SUITE: Final = "SUITE"
+    TEST: Final = "TEST"
+    TASK: Final = TEST
+    KEYWORD: Final = "KEYWORD"
+    SETUP: Final = "SETUP"
+    TEARDOWN: Final = "TEARDOWN"
+    FOR: Final = "FOR"
+    ITERATION: Final = "ITERATION"
+    IF_ELSE_ROOT: Final = "IF/ELSE ROOT"
+    IF: Final = "IF"
+    ELSE_IF: Final = "ELSE IF"
+    ELSE: Final = "ELSE"
+    TRY_EXCEPT_ROOT: Final = "TRY/EXCEPT ROOT"
+    TRY: Final = "TRY"
+    EXCEPT: Final = "EXCEPT"
+    FINALLY: Final = "FINALLY"
+    WHILE: Final = "WHILE"
+    GROUP: Final = "GROUP"
+    VAR: Final = "VAR"
+    RETURN: Final = "RETURN"
+    CONTINUE: Final = "CONTINUE"
+    BREAK: Final = "BREAK"
+    ERROR: Final = "ERROR"
+    MESSAGE: Final = "MESSAGE"
+    KEYWORD_TYPES: Final = (KEYWORD, SETUP, TEARDOWN)
+    type: str
     repr_args = ()
-    __slots__ = []
+    __slots__ = ()
 
     @classmethod
     def from_dict(cls: Type[T], data: DataDict) -> T:
@@ -42,11 +66,12 @@ class ModelObject(metaclass=SetterAwareType):
         try:
             return cls().config(**data)
         except (AttributeError, TypeError) as err:
-            raise DataError(f"Creating '{full_name(cls)}' object from dictionary "
-                            f"failed: {err}")
+            raise DataError(
+                f"Creating '{full_name(cls)}' object from dictionary failed: {err}"
+            )
 
     @classmethod
-    def from_json(cls: Type[T], source: 'str|bytes|TextIO|Path') -> T:
+    def from_json(cls: Type[T], source: "str | bytes | TextIO | Path") -> T:
         """Create this object based on JSON data.
 
         The data is given as the ``source`` parameter. It can be:
@@ -68,7 +93,7 @@ class ModelObject(metaclass=SetterAwareType):
         try:
             data = JsonLoader().load(source)
         except (TypeError, ValueError) as err:
-            raise DataError(f'Loading JSON data failed: {err}')
+            raise DataError(f"Loading JSON data failed: {err}")
         return cls.from_dict(data)
 
     def to_dict(self) -> DataDict:
@@ -82,18 +107,33 @@ class ModelObject(metaclass=SetterAwareType):
         raise NotImplementedError
 
     @overload
-    def to_json(self, file: None = None, *, ensure_ascii: bool = False,
-                indent: int = 0, separators: 'tuple[str, str]' = (',', ':')) -> str:
-        ...
+    def to_json(
+        self,
+        file: None = None,
+        *,
+        ensure_ascii: bool = False,
+        indent: int = 0,
+        separators: "tuple[str, str]" = (",", ":"),
+    ) -> str: ...
 
     @overload
-    def to_json(self, file: 'TextIO|Path|str', *, ensure_ascii: bool = False,
-                indent: int = 0, separators: 'tuple[str, str]' = (',', ':')) -> None:
-        ...
+    def to_json(
+        self,
+        file: "TextIO | Path | str",
+        *,
+        ensure_ascii: bool = False,
+        indent: int = 0,
+        separators: "tuple[str, str]" = (",", ":"),
+    ) -> None: ...
 
-    def to_json(self, file: 'None|TextIO|Path|str' = None, *,
-                ensure_ascii: bool = False, indent: int = 0,
-                separators: 'tuple[str, str]' = (',', ':')) -> 'str|None':
+    def to_json(
+        self,
+        file: "None | TextIO | Path | str" = None,
+        *,
+        ensure_ascii: bool = False,
+        indent: int = 0,
+        separators: "tuple[str, str]" = (",", ":"),
+    ) -> "str | None":
         """Serialize this object into JSON.
 
         The object is first converted to a Python dictionary using the
@@ -116,8 +156,11 @@ class ModelObject(metaclass=SetterAwareType):
 
         __ https://docs.python.org/3/library/json.html
         """
-        return JsonDumper(ensure_ascii=ensure_ascii, indent=indent,
-                          separators=separators).dump(self.to_dict(), file)
+        return JsonDumper(
+            ensure_ascii=ensure_ascii,
+            indent=indent,
+            separators=separators,
+        ).dump(self.to_dict(), file)
 
     def config(self: T, **attributes) -> T:
         """Configure model object with given attributes.
@@ -131,15 +174,18 @@ class ModelObject(metaclass=SetterAwareType):
             try:
                 orig = getattr(self, name)
             except AttributeError:
-                raise AttributeError(f"'{full_name(self)}' object does not have "
-                                     f"attribute '{name}'")
+                raise AttributeError(
+                    f"'{full_name(self)}' object does not have attribute '{name}'"
+                )
             # Preserve tuples. Main motivation is converting lists with `from_json`.
             if isinstance(orig, tuple) and not isinstance(value, tuple):
                 try:
                     value = tuple(value)
                 except TypeError:
-                    raise TypeError(f"'{full_name(self)}' object attribute '{name}' "
-                                    f"is 'tuple', got '{type_name(value)}'.")
+                    raise TypeError(
+                        f"'{full_name(self)}' object attribute '{name}' "
+                        f"is 'tuple', got '{type_name(value)}'."
+                    )
             try:
                 setattr(self, name, value)
             except AttributeError as err:
@@ -184,7 +230,7 @@ class ModelObject(metaclass=SetterAwareType):
             value = getattr(self, name)
             if self._include_in_repr(name, value):
                 value = self._repr_format(name, value)
-                args.append(f'{name}={value}')
+                args.append(f"{name}={value}")
         return f"{full_name(self)}({', '.join(args)})"
 
     def _include_in_repr(self, name: str, value: Any) -> bool:
@@ -195,59 +241,8 @@ class ModelObject(metaclass=SetterAwareType):
 
 
 def full_name(obj_or_cls):
-    cls = type(obj_or_cls) if not isinstance(obj_or_cls, type) else obj_or_cls
-    parts = cls.__module__.split('.') + [cls.__name__]
-    if len(parts) > 1 and parts[0] == 'robot':
+    cls = obj_or_cls if isinstance(obj_or_cls, type) else type(obj_or_cls)
+    parts = [*cls.__module__.split("."), cls.__name__]
+    if len(parts) > 1 and parts[0] == "robot":
         parts[2:-1] = []
-    return '.'.join(parts)
-
-
-class JsonLoader:
-
-    def load(self, source: 'str|bytes|TextIO|Path') -> DataDict:
-        try:
-            data = self._load(source)
-        except (json.JSONDecodeError, TypeError):
-            raise ValueError(f'Invalid JSON data: {get_error_message()}')
-        if not isinstance(data, dict):
-            raise TypeError(f"Expected dictionary, got {type_name(data)}.")
-        return data
-
-    def _load(self, source):
-        if self._is_path(source):
-            with open(source, encoding='UTF-8') as file:
-                return json.load(file)
-        if hasattr(source, 'read'):
-            return json.load(source)
-        return json.loads(source)
-
-    def _is_path(self, source):
-        if isinstance(source, Path):
-            return True
-        return isinstance(source, str) and '{' not in source
-
-
-class JsonDumper:
-
-    def __init__(self, **config):
-        self.config = config
-
-    @overload
-    def dump(self, data: DataDict, output: None = None) -> str:
-        ...
-
-    @overload
-    def dump(self, data: DataDict, output: 'TextIO|Path|str') -> None:
-        ...
-
-    def dump(self, data: DataDict, output: 'None|TextIO|Path|str' = None) -> 'None|str':
-        if not output:
-            return json.dumps(data, **self.config)
-        elif isinstance(output, (str, Path)):
-            with open(output, 'w', encoding='UTF-8') as file:
-                json.dump(data, file, **self.config)
-        elif hasattr(output, 'write'):
-            json.dump(data, output, **self.config)
-        else:
-            raise TypeError(f"Output should be None, path or open file, "
-                            f"got {type_name(output)}.")
+    return ".".join(parts)

@@ -24,25 +24,21 @@
 Attributes in this module are used only in type hints of the aforementioned decorators.
 """
 
-from typing import Any, Callable, Literal, Sequence, TypeVar, Union, overload
+from typing import Any, Callable, Literal, overload, Sequence, TypeVar, Union
 
 from .interfaces import TypeHints
 
-
-# Current annotations report `attr-defined` errors. This can be solved once Python 3.10
-# becomes the minimum version (error-free conditional typing proved too complex).
-# See: https://discuss.python.org/t/questions-related-to-typing-overload-style/38130
-F = TypeVar('F', bound=Callable[..., Any])
+F = TypeVar("F", bound=Callable[..., Any])
 """Type variable representing any function."""
-K = TypeVar('K', bound=Callable[..., Any])
+K = TypeVar("K", bound=Callable[..., Any])
 """Type variable representing a keyword function."""
-L = TypeVar('L', bound=type)
+L = TypeVar("L", bound=type)
 """Type variable representing a library class."""
 KeywordDecorator = Callable[[K], K]
 """Keyword decorator. Sets attributes to the given keyword function and returns it."""
 LibraryDecorator = Callable[[L], L]
 """Library decorator. Sets attributes to the given library class and returns it."""
-Scope = Literal['GLOBAL', 'SUITE', 'TEST', 'TASK']
+Scope = Literal["GLOBAL", "SUITE", "TEST", "TASK"]
 """Library scope.
 
 - `GLOBAL`: Library has a global scope.
@@ -61,11 +57,13 @@ conversion based on the library state.
 The converted value is returned. If the value is invalid, a [ValueError][]
 should be raised.
 """
-DocFormat = Literal['ROBOT', 'HTML', 'TEXT', 'REST']
+DocFormat = Literal["ROBOT", "MARKDOWN", "HTML", "TEXT", "REST"]
 """Library documentation format.
 
 - `ROBOT`: Use Robot Framework's own custom markup syntax. The default if format
   is not specified.
+- `MARKDOWN`: Use [Markdown](https://daringfireball.net/projects/markdown/)
+   markup language.
 - `HTML`: Use documentation as HTML directly.
 - `TEXT`: Consider documentation to be plain text.
 - `REST`: Use [reStructuredText](https://docutils.sourceforge.io/rst.html)
@@ -97,21 +95,23 @@ not_keyword.robot_not_keyword = True
 
 
 @overload
-def keyword(func: K, /) -> K:
-    ...
+def keyword(func: K, /) -> K: ...
 
 
 @overload
-def keyword(name: 'str | None' = None,
-            tags: Sequence[str] = (),
-            types: 'TypeHints | None' = ()) -> KeywordDecorator:
-    ...
+def keyword(
+    name: "str | None" = None,
+    tags: Sequence[str] = (),
+    types: "TypeHints | None" = (),
+) -> KeywordDecorator: ...
 
 
 @not_keyword
-def keyword(name: 'K | str | None' = None,
-            tags: Sequence[str] = (),
-            types: 'TypeHints | None' = ()) -> 'K | KeywordDecorator':
+def keyword(
+    name: "K | str | None" = None,
+    tags: Sequence[str] = (),
+    types: "TypeHints | None" = (),
+) -> "K | KeywordDecorator":
     """Decorator to set custom name, tags and argument types to keywords.
 
     Parameters:
@@ -177,27 +177,29 @@ def keyword(name: 'K | str | None' = None,
 
 
 @overload
-def library(cls: L, /) -> L:
-    ...
+def library(cls: L, /) -> L: ...
 
 
 @overload
-def library(scope: 'Scope | None' = None,
-            version: 'str | None' = None,
-            converters: 'dict[type, Converter] | None' = None,
-            doc_format: 'DocFormat | None' = None,
-            listener: 'Any | None' = None,
-            auto_keywords: bool = False) -> LibraryDecorator:
-    ...
+def library(
+    scope: "Scope | None" = None,
+    version: "str | None" = None,
+    converters: "dict[type, Converter] | None" = None,
+    doc_format: "DocFormat | None" = None,
+    listener: "Any | None" = None,
+    auto_keywords: bool = False,
+) -> LibraryDecorator: ...
 
 
 @not_keyword
-def library(scope: 'L | Scope | None' = None,
-            version: 'str | None' = None,
-            converters: 'dict[type, Converter] | None' = None,
-            doc_format: 'DocFormat | None' = None,
-            listener: 'Any | None' = None,
-            auto_keywords: bool = False) -> 'L | LibraryDecorator':
+def library(
+    scope: "L | Scope | None" = None,
+    version: "str | None" = None,
+    converters: "dict[type, Converter] | None" = None,
+    doc_format: "DocFormat | None" = None,
+    listener: "Any | None" = None,
+    auto_keywords: bool = False,
+) -> "L | LibraryDecorator":
     """Class decorator to control keyword discovery and other library settings.
 
     Parameters:
