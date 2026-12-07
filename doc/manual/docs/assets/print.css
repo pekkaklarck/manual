@@ -142,6 +142,69 @@
   }
 }
 
+/* Section index pages end with "In this section", links to the pages that
+   follow them on the print page anyway. Hidden, its heading also takes no
+   number that would clash with the first of those pages. */
+#print-site-page h2[id$="in-this-section"],
+#print-site-page h2[id$="in-this-section"] + ul {
+  display: none;
+}
+
+/* Chapter contents at the end of each chapter's first page
+   (`print/section_pages.py`), set like the print page's contents. In print
+   only, like those: on the screen, the sidebar shows the same. */
+#print-site-page .rf-chapter-toc {
+  display: none;
+}
+
+@media print {
+  #print-site-page .rf-chapter-toc {
+    display: block;
+    margin-top: 2em;
+  }
+
+  #print-site-page .rf-chapter-toc :is(ul, li) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #print-site-page .rf-chapter-toc li {
+    margin-top: 0.4em;
+  }
+
+  #print-site-page .rf-chapter-toc ul ul {
+    padding-inline-start: 1.5em;
+    font-size: 0.9em;
+  }
+
+  #print-site-page .rf-chapter-toc ul ul li {
+    margin-top: 0.15em;
+  }
+
+  #print-site-page .rf-chapter-toc a {
+    text-decoration: none;
+  }
+}
+
+/* The link back to the contents at the start of every page on the print
+   page (`print/section_pages.py`), on the line of the page's title. In print
+   only: on the screen, the print page hides its contents, and the sidebar
+   and Material's back-to-top button serve instead. */
+#print-site-page .rf-contents-link {
+  display: none;
+}
+
+@media print {
+  #print-site-page .rf-contents-link {
+    display: inline;
+    float: right;
+    margin-top: 0.4em;
+    font-size: 0.75em;
+    text-decoration: none;
+  }
+}
+
 /* ==========================================================================
    PAGES — A4 with a running footer: the title on the left, the page number
    on the right. Margin boxes do not inherit from the document, so they set
