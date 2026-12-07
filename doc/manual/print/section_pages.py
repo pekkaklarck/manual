@@ -24,12 +24,13 @@ contents. With some 450 pages, a reader following a link needs a way back.
 import re
 from html import escape
 
-from mkdocs.utils import get_relative_url
+from properdocs.utils import get_relative_url
 from mkdocs_print_site_plugin.renderer import Renderer
 from mkdocs_print_site_plugin.urls import get_page_key
 
-_printable = Renderer._printable
-_render_items = Renderer._render_items
+# The plugin's methods that the hook wraps.
+_original_printable = Renderer._printable
+_original_render_items = Renderer._render_items
 
 # The id of the plugin's table of contents, and the id given here to a
 # chapter's contents, which the plugin prefixes with the chapter's page key.
@@ -59,20 +60,20 @@ def _chapter_contents(section, number):
     pages = [child for child in section.children if child.is_page]
     if pages:
         items = "".join(
-            _item(f"{number}.{i}", page.title, get_relative_url(page.url, section.url), _sections(page))
+            _item(f"{number}.{i}", page.title, get_relative_url(page.url, section.url), _second_level_headings(page))
             for i, page in enumerate(pages, start=1)
         )
     else:
         items = "".join(
             _item(f"{number}.{i}", heading.title, f"#{heading.id}")
-            for i, heading in enumerate(_sections(section), start=1)
+            for i, heading in enumerate(_second_level_headings(section), start=1)
         )
     if not items:
         return ""
     return f'<nav class="rf-chapter-toc" id="{_CHAPTER_CONTENTS}" aria-label="Chapter contents"><ul>{items}</ul></nav>'
 
 
-def _sections(page):
+def _second_level_headings(page):
     """The second level headings of a page, which the print page numbers."""
     top = list(page.toc)
     if len(top) == 1 and top[0].level == 1:
@@ -80,9 +81,9 @@ def _sections(page):
     return [heading for heading in top if heading.level == 2]
 
 
-def _item(number, title, url, sections=()):
+def _item(number, title, url, headings=()):
     children = "".join(
-        _item(f"{number}.{i}", heading.title, f"{url}#{heading.id}") for i, heading in enumerate(sections, start=1)
+        _item(f"{number}.{i}", heading.title, f"{url}#{heading.id}") for i, heading in enumerate(headings, start=1)
     )
     children = f"<ul>{children}</ul>" if children else ""
     # Titles from the navigation and table of contents are HTML already.
@@ -94,7 +95,7 @@ def _printable_with_section_pages(self, items):
     for item in items:
         if isinstance(item, _SectionAsPage):
             self.page_children[id(item)] = item.children
-    return _printable(self, items)
+    return _original_printable(self, items)
 
 
 def _render_items_with_section_pages(self, items, heading_styles, level=0, prefix=""):
@@ -102,7 +103,7 @@ def _render_items_with_section_pages(self, items, heading_styles, level=0, prefi
     for i, (item, _) in enumerate(items, start=1):
         if isinstance(item, _SectionAsPage):
             item.number = f"{prefix}{i}"
-    items_html, anchor_links = _render_items(self, items, heading_styles, level, prefix)
+    items_html, anchor_links = _original_render_items(self, items, heading_styles, level, prefix)
     # Added after the plugin rewrote the page's links, which it would prefix.
     if level == 0:
         items_html = _add_contents_links(items_html, _contents_targets(items))

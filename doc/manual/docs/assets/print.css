@@ -1,90 +1,61 @@
-/* Print styles for every page and for the print page (`print_page/`), which
-   the manual PDF is exported from. Printing is light in either scheme:
-   theme.css and highlight-dark.css apply the dark scheme on the screen only.
+/* Print styles for every page and for the print page (`print_page/`).
+   Colours come from theme.css, whose print block makes printing light in
+   either scheme; this file only lays out what gets printed.
 
    mkdocs-print-site-plugin loads its own print rules (page size, margins,
-   page breaks, numbering) before this file; the rules here override them. */
+   page breaks, numbering) before this file; the rules here override them.
+
+   Sections: ARTICLE (any printed page), PAGES (@page), then the parts of the
+   print page: SECTION PAGES, PRINT HINT, COVER. */
+
+/* ==========================================================================
+   ARTICLE — how any page prints. Spacing that serves the screen goes: the
+   page margins frame the printout, and code lines and lists need no room
+   for touch targets.
+   ========================================================================== */
 @media print {
-  /* Material's palette sets these for the dark scheme on any medium, and
-     theme.css does not map them, so they get Material's light values. */
-  [data-md-color-scheme="slate"] {
-    color-scheme: light;
-    --md-default-bg-color--light: rgb(var(--rf-0) / 0.7);
-    --md-default-bg-color--lighter: rgb(var(--rf-0) / 0.3);
-    --md-default-bg-color--lightest: rgb(var(--rf-0) / 0.12);
-    --md-code-hl-number-color: #d52a2a;
-    --md-code-hl-special-color: #db1457;
-    --md-code-hl-function-color: #a846b9;
-    --md-code-hl-constant-color: #6e59d9;
-    --md-code-hl-keyword-color: #3f6ec6;
-    --md-code-hl-string-color: #1c7d4d;
+  .md-main__inner,
+  .md-content__inner {
+    margin: 0;
+    padding: 0;
+    max-width: none;
   }
 
-  /* Print on white paper: the screen ground is a light grey. The page
-     margins show the browser canvas, which stays dark when the system
-     prefers dark. */
-  :root,
-  [data-md-color-scheme] {
-    --md-default-bg-color: rgb(var(--rf-0));
+  .md-content__inner::before {
+    display: none;
   }
 
-  :root {
-    color-scheme: light;
-    background: rgb(var(--rf-0));
+  /* The interactive page TOC: the print page has its own contents, and a
+     single printed page needs no navigation. */
+  .md-typeset .rf-page-toc {
+    display: none;
   }
 
-  /* Code blocks and callouts on paper: white with a firmer outline instead of
-     a tinted plate. Browsers drop backgrounds when printing unless asked to,
-     so the structure has to come from lines. */
-  :root,
-  [data-md-color-scheme] {
-    --md-code-bg-color: rgb(var(--rf-0));
-    --md-admonition-bg-color: rgb(var(--rf-0));
-    --rf-tip-bg: rgb(var(--rf-0));
+  .md-typeset {
+    line-height: 1.5;
   }
 
-  .md-typeset .highlight {
-    border-color: rgb(var(--rf-700) / 0.55);
+  .md-typeset :is(ul, ol) li {
+    margin-bottom: 0.25em;
   }
 
-  .md-typeset .highlighttable .linenos {
-    background: none;
-    border-right-color: rgb(var(--rf-700) / 0.35);
-    color: rgb(var(--rf-text) / 0.6);
+  .md-typeset :is(ul, ol) li > :is(p, ul, ol) {
+    margin-block: 0.25em;
   }
 
   .md-typeset blockquote {
     background: none;
   }
 
-  /* Callouts keep their accent rail and gain a hairline outline in a lighter
-     shade of it; a rule sets off the title instead of a tint. */
-  .md-typeset :is(.admonition, details) {
-    --rf-callout-accent: rgb(var(--rf-accent-indicator));
-  }
-
-  /* As specific as extra.css's typed callouts, which set the whole border. */
-  .md-typeset :is(.admonition, details):is(*, .note) {
-    border: 0.75pt solid color-mix(in srgb, var(--rf-callout-accent) 45%, transparent);
-    border-left: 3px solid var(--rf-callout-accent);
-  }
-
-  .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
-    background: none;
-    border-bottom: 0.75pt solid color-mix(in srgb, var(--rf-callout-accent) 30%, transparent);
-  }
-
   .md-typeset :is(.admonition, details, .highlight) {
     break-inside: avoid;
   }
 
-  /* Tighter spacing on paper. On the screen, code lines and lists leave
-     room for 24px touch targets; a printout needs none. */
-  .md-typeset {
-    line-height: 1.5;
+  /* Code blocks: white with a firmer outline, tight lines, a narrow inset. */
+  .md-typeset .highlight {
+    border-color: rgb(var(--rf-700) / 0.55);
   }
 
-  /* Compact code blocks: tight lines and a narrow inset. */
   .md-typeset .highlighttable :is(pre, code) {
     line-height: 1.25;
   }
@@ -93,8 +64,9 @@
     padding: 0.3em 0.6em 0.3em 0.5em;
   }
 
-  .md-typeset .highlighttable .linenos {
-    padding: 0.3em 0.35em 0.3em 0.5em;
+  /* On the screen this keeps room for the copy button, which is not printed. */
+  .md-typeset pre:has(> .md-code__nav) {
+    min-height: 0;
   }
 
   /* Line numbers that stay with their lines. Print wraps long code lines,
@@ -104,6 +76,13 @@
      by two more characters.
      Code blocks always start at line 1, and none has 100 lines. Blocks
      without line spans, such as indented code, keep the number column. */
+  .md-typeset .highlighttable .linenos {
+    padding: 0.3em 0.35em 0.3em 0.5em;
+    background: none;
+    border-right-color: var(--rf-print-line);
+    color: var(--rf-print-muted);
+  }
+
   .md-typeset .highlighttable:has(code > span[id]) .linenos {
     display: none;
   }
@@ -112,7 +91,8 @@
     --rf-line-number-width: 1ch;
     --rf-line-number-gap: 0.45em;
     counter-reset: rf-line;
-    background: linear-gradient(rgb(var(--rf-700) / 0.35), rgb(var(--rf-700) / 0.35))
+    /* The rule between the numbers and the code, across wrapped lines. */
+    background: linear-gradient(var(--rf-print-line), var(--rf-print-line))
       no-repeat calc(0.5em + var(--rf-line-number-width) + var(--rf-line-number-gap)) 0 / 1px 100%;
   }
 
@@ -135,63 +115,76 @@
     width: var(--rf-line-number-width);
     text-indent: 0;
     text-align: right;
-    color: rgb(var(--rf-text) / 0.6);
+    color: var(--rf-print-muted);
   }
 
-  /* On the screen this keeps room for the copy button, which is not printed. */
-  .md-typeset pre:has(> .md-code__nav) {
-    min-height: 0;
+  /* Callouts keep their accent rail and gain a hairline outline in a lighter
+     shade of it; a rule sets off the title instead of a tint. */
+  .md-typeset :is(.admonition, details) {
+    --rf-callout-accent: rgb(var(--rf-accent-indicator));
   }
 
-  .md-typeset :is(ul, ol) li {
-    margin-bottom: 0.25em;
+  /* As specific as extra.css's typed callouts, which set the whole border. */
+  .md-typeset :is(.admonition, details):is(*, .note) {
+    border: 0.75pt solid color-mix(in srgb, var(--rf-callout-accent) 45%, transparent);
+    border-left: 3px solid var(--rf-callout-accent);
   }
 
-  .md-typeset :is(ul, ol) li > :is(p, ul, ol) {
-    margin-block: 0.25em;
-  }
-
-  #print-site-page #print-page-toc li {
-    margin-top: 0.15em;
-    line-height: 1.35;
-  }
-
-  /* The page margins (`@page`) frame the printout; the screen's spacing
-     around the article would only add to them. */
-  .md-main__inner,
-  .md-content__inner {
-    margin: 0;
-    padding: 0;
-    max-width: none;
-  }
-
-  .md-content__inner::before {
-    display: none;
-  }
-
-  /* The interactive page TOC: the print page has its own table of contents,
-     and on a single page the browser's print layout needs no navigation. */
-  .md-typeset .rf-page-toc {
-    display: none;
+  .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+    background: none;
+    border-bottom: 0.75pt solid color-mix(in srgb, var(--rf-callout-accent) 30%, transparent);
   }
 }
 
+/* ==========================================================================
+   PAGES — a running footer: the title on the left, the page number on the
+   right. The paper size is the reader's choice; the plugin's A4 would also
+   apply to readers printing on Letter. Margin boxes do not inherit from the
+   document, so they set their font themselves.
+   ========================================================================== */
+@page {
+  size: auto;
+  margin: 18mm 16mm 20mm;
+
+  @bottom-left {
+    content: "Robot Framework Manual";
+    font: var(--rf-print-footer-font);
+    color: var(--rf-print-footer-color);
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: var(--rf-print-footer-font);
+    color: var(--rf-print-footer-color);
+  }
+}
+
+/* The cover is a page of its own, without the footer. */
+@page cover {
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* ==========================================================================
+   SECTION PAGES — what `print/section_pages.py` adds to the print page: the
+   chapter contents at the end of each chapter's first page, and the link
+   back to the contents at the start of every page. Both are print only: on
+   the screen, the print page hides its contents and the sidebar serves.
+   ========================================================================== */
+#print-site-page :is(.rf-chapter-toc, .rf-contents-link) {
+  display: none;
+}
+
 /* Section index pages end with "In this section", links to the pages that
-   follow them on the print page anyway. Hidden, its heading also takes no
-   number that would clash with the first of those pages. */
+   follow them anyway. Hidden, its heading also takes no number that would
+   clash with the first of those pages. */
 #print-site-page h2[id$="in-this-section"],
 #print-site-page h2[id$="in-this-section"] + ul {
   display: none;
 }
 
-/* Chapter contents at the end of each chapter's first page
-   (`print/section_pages.py`), set like the print page's contents. In print
-   only, like those: on the screen, the sidebar shows the same. */
-#print-site-page .rf-chapter-toc {
-  display: none;
-}
-
 @media print {
+  /* Set like the print page's contents. */
   #print-site-page .rf-chapter-toc {
     display: block;
     margin-top: 2em;
@@ -212,59 +205,25 @@
     font-size: 0.9em;
   }
 
-  #print-site-page .rf-chapter-toc ul ul li {
+  #print-site-page :is(.rf-chapter-toc ul ul, #print-page-toc) li {
     margin-top: 0.15em;
   }
 
-  #print-site-page .rf-chapter-toc a {
-    text-decoration: none;
+  #print-site-page #print-page-toc li {
+    line-height: 1.35;
   }
-}
 
-/* The link back to the contents at the start of every page on the print
-   page (`print/section_pages.py`), on the line of the page's title. In print
-   only: on the screen, the print page hides its contents, and the sidebar
-   and Material's back-to-top button serve instead. */
-#print-site-page .rf-contents-link {
-  display: none;
-}
-
-@media print {
+  /* On the line of the page's title. */
   #print-site-page .rf-contents-link {
     display: inline;
     float: right;
     margin-top: 0.4em;
     font-size: 0.75em;
+  }
+
+  #print-site-page :is(.rf-chapter-toc a, .rf-contents-link) {
     text-decoration: none;
   }
-}
-
-/* ==========================================================================
-   PAGES — A4 with a running footer: the title on the left, the page number
-   on the right. Margin boxes do not inherit from the document, so they set
-   their font themselves; the ramp variables do reach them from the root.
-   ========================================================================== */
-@page {
-  size: A4;
-  margin: 18mm 16mm 20mm;
-
-  @bottom-left {
-    content: "Robot Framework Manual";
-    font: 8pt var(--rf-ff-body);
-    color: rgb(var(--rf-700));
-  }
-
-  @bottom-right {
-    content: counter(page) " / " counter(pages);
-    font: 8pt var(--rf-ff-body);
-    color: rgb(var(--rf-700));
-  }
-}
-
-/* The cover is a page of its own, without the footer. */
-@page cover {
-  @bottom-left { content: none; }
-  @bottom-right { content: none; }
 }
 
 /* ==========================================================================
@@ -297,7 +256,8 @@
   font-weight: 600;
 }
 
-.rf-print-hint--ready .rf-print-hint__loading {
+.rf-print-hint--ready .rf-print-hint__loading,
+.rf-print-hint__early {
   display: none;
 }
 
@@ -331,11 +291,6 @@
     animation: none;
     opacity: 0.5;
   }
-}
-
-/* Printed only when printing starts before the page has loaded. */
-.rf-print-hint__early {
-  display: none;
 }
 
 @media print {
@@ -416,12 +371,12 @@
     text-align: start;
   }
 
-  /* Fill the page, with the source and copyright at its foot. The height is
-     A4 minus the page margins above. */
+  /* Fill the page, with the source and copyright at its foot. In print,
+     100vh is the page area inside the margins, on any paper size. */
   .rf-cover {
     display: flex;
     flex-direction: column;
-    height: calc(297mm - 18mm - 20mm);
+    height: 100vh;
     box-sizing: border-box;
     padding: 30mm 0 0;
     border: 0;

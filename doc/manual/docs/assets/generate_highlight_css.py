@@ -27,11 +27,12 @@ styles = HtmlFormatter(style=style_name).get_style_defs(".highlight")
 rules = "".join(f"  {line}\n" for line in styles.splitlines() if line.startswith(".highlight"))
 
 # Printing is always light: the dark colors apply on the screen only, and the
-# light colors also apply to the dark scheme when printing.
-if mode == "light":
-    scopes = ['[data-md-color-scheme="default"]', '@media print {\n[data-md-color-scheme="slate"]']
-else:
-    scopes = ['@media screen {\n[data-md-color-scheme="slate"]']
+# light colors also apply to the dark scheme when printing. Each scope is a
+# media query, or None for all media, and a color scheme selector.
+SCOPES = {
+    "light": [(None, "default"), ("print", "slate")],
+    "dark": [("screen", "slate")],
+}
 
 with open(path, "w") as file:
     file.write(f"""\
@@ -40,9 +41,8 @@ with open(path, "w") as file:
    Generated using 'generate_highlight_css' script. DO NOT EDIT MANUALLY!
 */
 """)
-    for scope in scopes:
-        file.write(f"{scope} {{\n{rules}}}\n")
-        if scope.startswith("@media"):
-            file.write("}\n")
+    for media, scheme in SCOPES[mode]:
+        block = f'[data-md-color-scheme="{scheme}"] {{\n{rules}}}\n'
+        file.write(f"@media {media} {{\n{block}}}\n" if media else block)
 
 print(path)

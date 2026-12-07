@@ -9,7 +9,7 @@
    a --rf-* colour in a component rule makes it flip twice — that is a bug.
 
    The `slate` blocks apply on the screen only: printing is light in either
-   scheme, and print.css resets what Material's palette sets for `slate`.
+   scheme. The print block at the end holds every print colour.
 
    Values are RGB channels so a rule can write `rgb(var(--rf-500) / 0.2)`. */
 
@@ -174,5 +174,47 @@
     --md-code-bg-color--light: rgb(var(--rf-50) / 0.9);
     --md-code-bg-color--lighter: rgb(var(--rf-50) / 0.54);
     color-scheme: dark;
+  }
+}
+
+/* PRINT — light on white paper in either scheme. Material's palette sets its
+   dark values on a `slate` body for every medium; in print that body takes
+   them from the root, where Material keeps its light ones. */
+@media print {
+  [data-md-color-scheme="slate"] {
+    color-scheme: light;
+    --md-default-bg-color--light: inherit;
+    --md-default-bg-color--lighter: inherit;
+    --md-default-bg-color--lightest: inherit;
+    --md-code-hl-number-color: inherit;
+    --md-code-hl-special-color: inherit;
+    --md-code-hl-function-color: inherit;
+    --md-code-hl-constant-color: inherit;
+    --md-code-hl-keyword-color: inherit;
+    --md-code-hl-string-color: inherit;
+  }
+
+  /* White paper instead of the screen's grey ground. Code blocks and
+     callouts print white, set off by lines instead of tints (print.css). */
+  :root,
+  [data-md-color-scheme] {
+    --md-default-bg-color: rgb(var(--rf-0));
+    --md-code-bg-color: rgb(var(--rf-0));
+    --md-admonition-bg-color: rgb(var(--rf-0));
+    --rf-tip-bg: rgb(var(--rf-0));
+
+    /* Print-only tokens: lines and muted text, such as code line numbers,
+       and the running footer. */
+    --rf-print-line: rgb(var(--rf-700) / 0.35);
+    --rf-print-muted: rgb(var(--rf-text) / 0.6);
+    --rf-print-footer-font: 8pt var(--rf-ff-body);
+    --rf-print-footer-color: rgb(var(--rf-700));
+  }
+
+  /* The page margins show the browser canvas, which stays dark when the
+     system prefers dark. */
+  :root {
+    color-scheme: light;
+    background: rgb(var(--rf-0));
   }
 }

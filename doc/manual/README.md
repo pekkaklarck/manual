@@ -40,8 +40,9 @@ Keep `page-toc.css` after `extra.css` to override shared disclosure styles.
 
 The dark scheme applies on the screen only: the `slate` blocks in `theme.css`
 and `highlight-dark.css` are in `@media screen`, so printing is light in either
-scheme. Regenerate the highlight files with `generate_highlight_css.py`, which
-writes these media queries.
+scheme. The print block at the end of `theme.css` holds every print colour;
+`print.css` uses its tokens. Regenerate the highlight files with
+`generate_highlight_css.py`, which writes these media queries.
 
 ## External links
 
@@ -101,10 +102,11 @@ links to it. The plugin must stay the last one in `properdocs.yml`.
   drop ([upstream issue](https://github.com/timvink/mkdocs-print-site-plugin/issues/177)),
   adds each chapter's contents and the links back to the contents. It replaces
   internal methods of the plugin's `Renderer`.
-- `docs/assets/print.css` sets the page size, margins and footer with
-  `@page`, keeps code blocks and callouts on white, tightens spacing, and
-  numbers code lines in front of each line so they stay with wrapped lines.
-  The contents, the chapter contents and the links back are print only.
+- `docs/assets/print.css` sets the margins and footer with `@page`, sets off
+  code blocks and callouts with lines, tightens spacing, and numbers code
+  lines in front of each line so they stay with wrapped lines. The contents,
+  the chapter contents and the links back are print only. The paper size is
+  the reader's choice; the cover fills the page on any size.
 
 Page margin boxes, and so the footer with page numbers, need Chrome or Edge.
 Chromium does not support `target-counter()`, so the contents have no page
