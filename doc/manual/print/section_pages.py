@@ -8,7 +8,8 @@ section without other pages, like Install, is left out altogether.
 
 This hook makes the plugin print such a section as a page whose children
 follow it, a case the plugin already supports for blog posts. Remove that part
-once the plugin handles section pages itself.
+once the plugin handles section pages itself, see
+https://github.com/timvink/mkdocs-print-site-plugin/issues/177.
 
 The printed section page then ends with the chapter's contents: its pages and
 their sections, or the sections of the page itself if it has no pages. The
