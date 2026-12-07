@@ -1,0 +1,26 @@
+/* Print styles for every page and for the print page (`print_page/`), which
+   the manual PDF is exported from. `print.js` switches printing to the light
+   scheme, so these rules only need the light ramp.
+
+   mkdocs-print-site-plugin adds its own print rules (page size, margins,
+   numbering) after this file. */
+@media print {
+  /* Print on white paper: the screen ground is a light grey. The page
+     margins show the browser canvas, which stays dark when the system
+     prefers dark even after `print.js` switched the scheme. */
+  :root,
+  [data-md-color-scheme] {
+    --md-default-bg-color: rgb(var(--rf-0));
+  }
+
+  :root {
+    color-scheme: light;
+    background: rgb(var(--rf-0));
+  }
+
+  /* The interactive page TOC: the print page has its own table of contents,
+     and on a single page the browser's print layout needs no navigation. */
+  .md-typeset .rf-page-toc {
+    display: none;
+  }
+}
