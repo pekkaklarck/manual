@@ -5,11 +5,15 @@
 <div class="rf-print-hint">
   {#- The whole manual takes a few seconds to load and lay out, and the page
       does not respond meanwhile. The bar animates on the compositor, so it
-      keeps moving while the main thread is busy; `load` replaces it. #}
+      keeps moving while the main thread is busy; print-page.js ends it. #}
   <div class="rf-print-hint__loading" role="status">
     <span>Loading the whole manual&hellip;</span>
     <span class="rf-print-hint__bar"></span>
   </div>
+  <p class="rf-print-hint__early">
+    The manual is still loading. Close the print dialog and print again once
+    the page has loaded.
+  </p>
   <p>
     This page contains the whole manual for printing or saving it as a PDF.
     The Python API and the standard library documentation are not included.
@@ -20,12 +24,6 @@
     <strong>Headers and footers</strong>. Preparing the preview takes a moment.
   </p>
   <button type="button" class="md-button md-button--primary rf-print-hint__button" onclick="print()" disabled>Print or save as PDF</button>
-  <script>
-    addEventListener("load", () => {
-      document.querySelector(".rf-print-hint").classList.add("rf-print-hint--ready");
-      document.querySelector(".rf-print-hint__button").disabled = false;
-    });
-  </script>
 </div>
 <div class="rf-cover">
   <img class="rf-cover__logo" src="../assets/logo.png" alt="">

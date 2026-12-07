@@ -299,9 +299,31 @@
   }
 }
 
+/* Printed only when printing starts before the page has loaded. */
+.rf-print-hint__early {
+  display: none;
+}
+
 @media print {
   .rf-print-hint {
     display: none;
+  }
+
+  /* Printing while the page still loads would lay out a document that keeps
+     changing, which can abort the browser's print preview. Until it is
+     ready, the printout is a single page asking to print again. */
+  body:has(.rf-print-hint:not(.rf-print-hint--ready)) {
+    .rf-print-hint,
+    .rf-print-hint__early {
+      display: block;
+      border: 0;
+    }
+
+    .rf-print-hint > :not(.rf-print-hint__early),
+    .rf-cover,
+    #print-site-cover-page ~ * {
+      display: none;
+    }
   }
 }
 
