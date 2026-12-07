@@ -1,13 +1,28 @@
 /* Print styles for every page and for the print page (`print_page/`), which
-   the manual PDF is exported from. `print.js` switches printing to the light
-   scheme, so these rules only need the light ramp.
+   the manual PDF is exported from. Printing is light in either scheme:
+   theme.css and highlight-dark.css apply the dark scheme on the screen only.
 
    mkdocs-print-site-plugin loads its own print rules (page size, margins,
    page breaks, numbering) before this file; the rules here override them. */
 @media print {
+  /* Material's palette sets these for the dark scheme on any medium, and
+     theme.css does not map them, so they get Material's light values. */
+  [data-md-color-scheme="slate"] {
+    color-scheme: light;
+    --md-default-bg-color--light: rgb(var(--rf-0) / 0.7);
+    --md-default-bg-color--lighter: rgb(var(--rf-0) / 0.3);
+    --md-default-bg-color--lightest: rgb(var(--rf-0) / 0.12);
+    --md-code-hl-number-color: #d52a2a;
+    --md-code-hl-special-color: #db1457;
+    --md-code-hl-function-color: #a846b9;
+    --md-code-hl-constant-color: #6e59d9;
+    --md-code-hl-keyword-color: #3f6ec6;
+    --md-code-hl-string-color: #1c7d4d;
+  }
+
   /* Print on white paper: the screen ground is a light grey. The page
      margins show the browser canvas, which stays dark when the system
-     prefers dark even after `print.js` switched the scheme. */
+     prefers dark. */
   :root,
   [data-md-color-scheme] {
     --md-default-bg-color: rgb(var(--rf-0));
@@ -16,6 +31,51 @@
   :root {
     color-scheme: light;
     background: rgb(var(--rf-0));
+  }
+
+  /* Code blocks and callouts on paper: white with a firmer outline instead of
+     a tinted plate. Browsers drop backgrounds when printing unless asked to,
+     so the structure has to come from lines. */
+  :root,
+  [data-md-color-scheme] {
+    --md-code-bg-color: rgb(var(--rf-0));
+    --md-admonition-bg-color: rgb(var(--rf-0));
+    --rf-tip-bg: rgb(var(--rf-0));
+  }
+
+  .md-typeset .highlight {
+    border-color: rgb(var(--rf-700) / 0.55);
+  }
+
+  .md-typeset .highlighttable .linenos {
+    background: none;
+    border-right-color: rgb(var(--rf-700) / 0.35);
+    color: rgb(var(--rf-text) / 0.6);
+  }
+
+  .md-typeset blockquote {
+    background: none;
+  }
+
+  /* Callouts keep their accent rail and gain a hairline outline in a lighter
+     shade of it; a rule sets off the title instead of a tint. */
+  .md-typeset :is(.admonition, details) {
+    --rf-callout-accent: rgb(var(--rf-accent-indicator));
+  }
+
+  /* As specific as extra.css's typed callouts, which set the whole border. */
+  .md-typeset :is(.admonition, details):is(*, .note) {
+    border: 0.75pt solid color-mix(in srgb, var(--rf-callout-accent) 45%, transparent);
+    border-left: 3px solid var(--rf-callout-accent);
+  }
+
+  .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+    background: none;
+    border-bottom: 0.75pt solid color-mix(in srgb, var(--rf-callout-accent) 30%, transparent);
+  }
+
+  .md-typeset :is(.admonition, details, .highlight) {
+    break-inside: avoid;
   }
 
   /* The interactive page TOC: the print page has its own table of contents,

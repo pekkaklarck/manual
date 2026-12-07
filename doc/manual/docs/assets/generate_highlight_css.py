@@ -22,9 +22,16 @@ try:
 except ValueError:
     sys.exit(__doc__.format(name=sys.argv[0]))
 
-scheme = "default" if mode == "light" else "slate"
 path = Path(__file__).parent / f"highlight-{mode}.css"
 styles = HtmlFormatter(style=style_name).get_style_defs(".highlight")
+rules = "".join(f"  {line}\n" for line in styles.splitlines() if line.startswith(".highlight"))
+
+# Printing is always light: the dark colors apply on the screen only, and the
+# light colors also apply to the dark scheme when printing.
+if mode == "light":
+    scopes = ['[data-md-color-scheme="default"]', '@media print {\n[data-md-color-scheme="slate"]']
+else:
+    scopes = ['@media screen {\n[data-md-color-scheme="slate"]']
 
 with open(path, "w") as file:
     file.write(f"""\
@@ -32,11 +39,10 @@ with open(path, "w") as file:
 
    Generated using 'generate_highlight_css' script. DO NOT EDIT MANUALLY!
 */
-[data-md-color-scheme="{scheme}"] {{
 """)
-    for line in styles.splitlines():
-        if line.startswith(".highlight"):
-            file.write(f"  {line}\n")
-    file.write("}\n")
+    for scope in scopes:
+        file.write(f"{scope} {{\n{rules}}}\n")
+        if scope.startswith("@media"):
+            file.write("}\n")
 
 print(path)
