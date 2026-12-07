@@ -84,28 +84,62 @@
     line-height: 1.5;
   }
 
-  /* Compact code blocks: tight lines, a narrow inset and a gutter just wide
-     enough for the line numbers. Both columns need the same line height,
-     unitless so each resolves it against its own, equal font size. */
+  /* Compact code blocks: tight lines and a narrow inset. */
   .md-typeset .highlighttable :is(pre, code) {
     line-height: 1.25;
   }
 
   .md-typeset .highlight pre > code {
-    padding: 0.3em 0.6em;
+    padding: 0.3em 0.6em 0.3em 0.5em;
   }
 
   .md-typeset .highlighttable .linenos {
     padding: 0.3em 0.35em 0.3em 0.5em;
   }
 
-  /* On the screen this keeps room for the copy button, which is not printed. */
-  .md-typeset pre:has(> .md-code__nav) {
-    min-height: 0;
+  /* Line numbers that stay with their lines. Print wraps long code lines,
+     so the separate number column would run out of step after a wrapped
+     line. Instead, each line (`line_spans`) is a block numbered by a counter
+     in front of it, and a wrapped line continues under its code, indented
+     by two more characters.
+     Code blocks always start at line 1, and none has 100 lines. Blocks
+     without line spans, such as indented code, keep the number column. */
+  .md-typeset .highlighttable:has(code > span[id]) .linenos {
+    display: none;
   }
 
-  .md-typeset .highlighttable .linenos a {
-    min-width: 0;
+  .md-typeset .highlighttable code:has(> span[id]) {
+    --rf-line-number-width: 1ch;
+    --rf-line-number-gap: 0.45em;
+    counter-reset: rf-line;
+    background: linear-gradient(rgb(var(--rf-700) / 0.35), rgb(var(--rf-700) / 0.35))
+      no-repeat calc(0.5em + var(--rf-line-number-width) + var(--rf-line-number-gap)) 0 / 1px 100%;
+  }
+
+  .md-typeset .highlighttable code:has(> span[id$="-10"]) {
+    --rf-line-number-width: 2ch;
+  }
+
+  .md-typeset .highlighttable code > span[id] {
+    display: block;
+    position: relative;
+    padding-left: calc(var(--rf-line-number-width) + 2 * var(--rf-line-number-gap) + 2ch);
+    text-indent: -2ch;
+    counter-increment: rf-line;
+  }
+
+  .md-typeset .highlighttable code > span[id]::before {
+    content: counter(rf-line);
+    position: absolute;
+    left: 0;
+    width: var(--rf-line-number-width);
+    text-indent: 0;
+    text-align: right;
+    color: rgb(var(--rf-text) / 0.6);
+  }
+
+  /* On the screen this keeps room for the copy button, which is not printed. */
+  .md-typeset pre:has(> .md-code__nav) {
     min-height: 0;
   }
 
