@@ -78,6 +78,63 @@
     break-inside: avoid;
   }
 
+  /* Tighter spacing on paper. On the screen, code lines and lists leave
+     room for 24px touch targets; a printout needs none. */
+  .md-typeset {
+    line-height: 1.5;
+  }
+
+  /* Compact code blocks: tight lines, a narrow inset and a gutter just wide
+     enough for the line numbers. Both columns need the same line height,
+     unitless so each resolves it against its own, equal font size. */
+  .md-typeset .highlighttable :is(pre, code) {
+    line-height: 1.25;
+  }
+
+  .md-typeset .highlight pre > code {
+    padding: 0.3em 0.6em;
+  }
+
+  .md-typeset .highlighttable .linenos {
+    padding: 0.3em 0.35em 0.3em 0.5em;
+  }
+
+  /* On the screen this keeps room for the copy button, which is not printed. */
+  .md-typeset pre:has(> .md-code__nav) {
+    min-height: 0;
+  }
+
+  .md-typeset .highlighttable .linenos a {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .md-typeset :is(ul, ol) li {
+    margin-bottom: 0.25em;
+  }
+
+  .md-typeset :is(ul, ol) li > :is(p, ul, ol) {
+    margin-block: 0.25em;
+  }
+
+  #print-site-page #print-page-toc li {
+    margin-top: 0.15em;
+    line-height: 1.35;
+  }
+
+  /* The page margins (`@page`) frame the printout; the screen's spacing
+     around the article would only add to them. */
+  .md-main__inner,
+  .md-content__inner {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .md-content__inner::before {
+    display: none;
+  }
+
   /* The interactive page TOC: the print page has its own table of contents,
      and on a single page the browser's print layout needs no navigation. */
   .md-typeset .rf-page-toc {
@@ -241,11 +298,11 @@
   }
 
   /* Fill the page, with the source and copyright at its foot. The height is
-     A4 minus the page margins above and some room for Material's spacing. */
+     A4 minus the page margins above. */
   .rf-cover {
     display: flex;
     flex-direction: column;
-    height: 245mm;
+    height: calc(297mm - 18mm - 20mm);
     box-sizing: border-box;
     padding: 30mm 0 0;
     border: 0;

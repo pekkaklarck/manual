@@ -223,7 +223,7 @@
 }
 
 .md-typeset table:not([class]) {
-  font-size: 0.72rem;
+  font-size: 0.9em;    /* 0.72rem on the screen; follows the print size. */
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -274,13 +274,14 @@
   width: clamp(6rem, 30vw, 10rem);
 }
 
-/* Admonitions share a surface and shape. Material supplies type accents. */
+/* Admonitions share a surface and shape. Material supplies type accents.
+   Body text size, in em so it follows Material's smaller print size. */
 .md-typeset .admonition,
 .md-typeset details {
   border-radius: var(--rf-r-md);
   border-width: 0 0 0 3px;
   box-shadow: none;
-  font-size: 0.8rem;
+  font-size: 1em;
 }
 
 .md-typeset .admonition-title,
@@ -289,7 +290,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.875em;
 }
 
 /* Open disclosures use the brand accent unless they have a callout type. */
