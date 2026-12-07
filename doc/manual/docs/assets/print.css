@@ -2,8 +2,8 @@
    the manual PDF is exported from. `print.js` switches printing to the light
    scheme, so these rules only need the light ramp.
 
-   mkdocs-print-site-plugin adds its own print rules (page size, margins,
-   numbering) after this file. */
+   mkdocs-print-site-plugin loads its own print rules (page size, margins,
+   page breaks, numbering) before this file; the rules here override them. */
 @media print {
   /* Print on white paper: the screen ground is a light grey. The page
      margins show the browser canvas, which stays dark when the system
@@ -22,5 +22,104 @@
      and on a single page the browser's print layout needs no navigation. */
   .md-typeset .rf-page-toc {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   PAGES — A4 with a running footer: the title on the left, the page number
+   on the right. Margin boxes do not inherit from the document, so they set
+   their font themselves; the ramp variables do reach them from the root.
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+
+  @bottom-left {
+    content: "Robot Framework Manual";
+    font: 8pt var(--rf-ff-body);
+    color: rgb(var(--rf-700));
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt var(--rf-ff-body);
+    color: rgb(var(--rf-700));
+  }
+}
+
+/* The cover is a page of its own, without the footer. */
+@page cover {
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* ==========================================================================
+   COVER — the first section of the print page (`print/cover.html`). On the
+   screen it heads the print page; in print it fills the first page.
+   ========================================================================== */
+.rf-cover {
+  padding: 2rem 0 3rem;
+  border-bottom: 1px solid var(--rf-surface-line);
+  color: rgb(var(--rf-text));
+}
+
+.rf-cover__logo {
+  width: 5rem;
+}
+
+.md-typeset .rf-cover__title {
+  margin: 1.5rem 0 0;
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.md-typeset .rf-cover__title span {
+  display: block;
+  color: rgb(var(--rf-accent-text));
+}
+
+.rf-cover__version {
+  font-family: var(--rf-ff-code);
+  font-size: 1rem;
+}
+
+.rf-cover__description {
+  max-width: 32rem;
+}
+
+.rf-cover__meta {
+  font-size: 0.7rem;
+  color: rgb(var(--rf-700));
+}
+
+@media print {
+  /* The cover gets a page of its own. Naming the cover section alone would
+     leave Material's empty boxes in front of it on an unnamed first page, so
+     the whole print page starts as `cover` and switches after the cover. */
+  body:has(#print-site-cover-page) {
+    page: cover;
+  }
+
+  #print-site-cover-page ~ * {
+    page: manual;
+  }
+
+  #print-site-cover-page {
+    text-align: start;
+  }
+
+  /* Fill the page, with the source and copyright at its foot. The height is
+     A4 minus the page margins above and some room for Material's spacing. */
+  .rf-cover {
+    display: flex;
+    flex-direction: column;
+    height: 245mm;
+    box-sizing: border-box;
+    padding: 30mm 0 0;
+    border: 0;
+  }
+
+  .rf-cover__meta {
+    margin-top: auto;
   }
 }

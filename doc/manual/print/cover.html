@@ -1,0 +1,13 @@
+{#- Cover of the print page and the manual PDF. Rendered by
+    mkdocs-print-site-plugin with plain Jinja: `config` is the build config.
+    The print page is `print_page/index.html`, so asset paths go up one level. -#}
+<div class="rf-cover">
+  <img class="rf-cover__logo" src="../assets/logo.png" alt="">
+  <h1 class="rf-cover__title">{{ config.site_name }}<span>Manual</span></h1>
+  <p class="rf-cover__version">Version {{ config.extra.robot_version }}</p>
+  <p class="rf-cover__description">{{ config.site_description }}</p>
+  <p class="rf-cover__meta">
+    <a href="{{ config.site_url }}">{{ config.site_url }}</a><br>
+    {{ config.copyright }}
+  </p>
+</div>

@@ -9,9 +9,9 @@ copyright: |
   &copy; 2026- <a href="https://robotframework.org/foundation" target="_blank"
   rel="noopener">Robot Framework Foundation</a>
 docs_dir: doc/manual/docs
-# Fails `properdocs build` on warnings; `serve` only shows them.
 hooks:
-  - doc/manual/build_checks.py
+  - doc/manual/build_checks.py    # Fails `build` on warnings; `serve` only shows them.
+  - doc/manual/print/version.py    # The Robot Framework version for the print cover.
 watch:
   - INSTALL.md
   - src/robot/
@@ -186,6 +186,8 @@ plugins:
   # The Python API and Libdoc pages are linked online instead.
   - print-site:
       print_page_title: Robot Framework Manual
+      add_cover_page: true
+      cover_page_template: doc/manual/print/cover.html
       toc_title: Contents
       exclude:
         - api/*
