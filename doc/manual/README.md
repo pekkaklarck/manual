@@ -110,8 +110,10 @@ Page margin boxes, and so the footer with page numbers, need Chrome or Edge.
 Chromium does not support `target-counter()`, so the contents have no page
 numbers.
 
-After updating the plugin, check the print page: the cover on page 1, the
-chapter introductions with their contents, Install, and the links back.
+The plugin is pinned to its minor version in `requirements.txt`, as the hook
+depends on its internals. After raising the pin, check the print page: the
+cover on page 1, the chapter introductions with their contents, Install, and
+the links back.
 
 ## Rendered log examples
 
