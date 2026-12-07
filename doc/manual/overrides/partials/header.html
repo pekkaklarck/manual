@@ -1,7 +1,8 @@
 {# Based on Material for MkDocs: partials/header.html.
    Layout changes: move sticky tabs before the palette/search controls,
    place the drawer toggle before the logo, and give the version selector
-   its own host between the tabs and palette, matching the RFCP syllabus.
+   its own host between the tabs and palette, matching the RFCP syllabus,
+   and add a link to the print page before the palette toggle.
    Keep other upstream markup unchanged; presentation belongs in navigation.css.
    There is no upstream block for inserting tabs inside the header row.
 
@@ -43,6 +44,13 @@
     {% endif %}
     {% if config.extra.version and config.extra.version.provider == "mike" %}
       <div class="md-header__topic rf-header-version"></div>
+    {% endif %}
+    {% if "print-site" in config.plugins %}
+      {#- `target` keeps Material's instant navigation out: the print page
+          loads as a page of its own, so its loading hint sees `load`. #}
+      <a href="{{ 'print_page/' | url }}" target="_self" class="md-header__button md-icon" title="Print or save as PDF" aria-label="Print or save as PDF">
+        {% include ".icons/material/printer-outline.svg" %}
+      </a>
     {% endif %}
     {% if config.theme.palette %}
       {% if not config.theme.palette is mapping %}
