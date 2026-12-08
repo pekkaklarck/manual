@@ -63,6 +63,9 @@ stay unchanged. Without JavaScript, links keep their normal behavior.
 
 Match Material's breakpoints: `60em` for the right TOC and `76.25em` for the
 primary sidebar; use `59.9375em` and `76.1875em` for maximum-width queries.
+The root font stays at Material's 20px on any window (Material enlarges it
+from `100em`). From `102em` the right TOC widens from 12.1rem to 16rem, where
+the window has room for it beside the full 1000px article.
 
 - Place the version selector between the tabs and theme toggle, following the
   [RFCP syllabus](https://robotframework.org/robotframework-RFCP-syllabus/docs/overview).

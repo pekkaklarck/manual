@@ -3,9 +3,22 @@
    Material supplies the grid's automatic margins and responsive sidebar layout.
    Footer contents share the page grid.
    ========================================================================== */
+/* Material enlarges the root font from 20px to 22px at 100em and to 24px at
+   125em, so the whole page grows in steps as the window widens. Keep 20px. */
+html {
+  font-size: 125%;
+}
+
 .md-grid {
   /* A 1000px article, two 12.1rem sidebars and 2.4rem of article margins. */
   max-width: calc(1000px + 26.6rem);
+}
+
+@media screen and (min-width: 102em) {
+  .md-grid {
+    /* The page TOC widens to 16rem (navigation.css). */
+    max-width: calc(1000px + 30.5rem);
+  }
 }
 
 .md-content__inner {
