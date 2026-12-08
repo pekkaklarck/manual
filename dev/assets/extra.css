@@ -3,9 +3,22 @@
    Material supplies the grid's automatic margins and responsive sidebar layout.
    Footer contents share the page grid.
    ========================================================================== */
+/* Material enlarges the root font from 20px to 22px at 100em and to 24px at
+   125em, so the whole page grows in steps as the window widens. Keep 20px. */
+html {
+  font-size: 125%;
+}
+
 .md-grid {
   /* A 1000px article, two 12.1rem sidebars and 2.4rem of article margins. */
   max-width: calc(1000px + 26.6rem);
+}
+
+@media screen and (min-width: 102em) {
+  .md-grid {
+    /* The page TOC widens to 16rem (navigation.css). */
+    max-width: calc(1000px + 30.5rem);
+  }
 }
 
 .md-content__inner {
@@ -189,6 +202,12 @@
   color: var(--md-code-fg-color);
 }
 
+/* Inline code in a heading keeps its own spacing: the tight tracking is made
+   for OCR-A and squeezes the monospace letters together. */
+.md-typeset :is(h1, h2, h3, h4, h5, h6) code {
+  letter-spacing: normal;
+}
+
 /* Code inside a link keeps the link colour. */
 .md-typeset a[href] code {
   color: inherit;
@@ -223,22 +242,40 @@
 }
 
 .md-typeset table:not([class]) {
-  font-size: 0.72rem;
+  font-size: 0.9em;    /* 0.72rem on the screen; follows the print size. */
   border: 0;
   border-radius: 0;
   box-shadow: none;
 }
 
 /* Keep table groups distinct without making each reference row too tall.
-   Direct children leave nested code and rendered log tables unchanged. */
+   Direct children leave nested code and rendered log tables unchanged.
+   Narrow side padding and no minimum header width (Material: 5rem) let
+   columns size to their content, so a short label column leaves its width
+   to the description beside it, on the screen and in print. */
 .md-typeset table:not([class]) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
   padding-block: 0.35rem;
+  padding-inline: 0.5em;
 }
 
+/* Wide tables are tight: hairlines between the columns show where one ends.
+   Narrower tables have room enough and stay open. */
+.md-typeset table:not([class]):has(> thead > tr > :nth-child(4))
+  > :is(thead, tbody, tfoot) > tr > :is(th, td) + :is(th, td) {
+  border-left: 1px solid rgb(var(--rf-700) / 0.15);
+}
+
+/* Links may break anywhere in prose, but in a table that would make a link
+   column as narrow as one letter. */
+.md-typeset table:not([class]) a {
+  overflow-wrap: break-word;
+}
+
+/* Headers in the body font: OCR-A's wide letters cost a narrow column its
+   width, and the accent colour and weight set them off well enough. */
 .md-typeset table:not([class]) th {
-  font-family: var(--rf-ff-display);
-  font-weight: 400;
-  letter-spacing: 0.05em;
+  min-width: 0;
+  font-weight: 600;
   color: rgb(var(--rf-accent-text));
   background: none;
   border-bottom: 1px solid rgb(var(--rf-300) / 0.4);
@@ -249,9 +286,15 @@
   border-bottom: 1px solid rgb(var(--rf-700) / 0.25);
 }
 
-.md-typeset table:not([class]) tbody tr:hover {
-  background: rgb(var(--rf-500) / 0.08);
+/* Zebra stripes guide the eye along a row, on the screen and in print; they
+   replace Material's hover highlight, which helps only with a pointer. */
+.md-typeset table:not([class]) > tbody > tr:is(*, :hover) {
+  background: none;
   box-shadow: none;
+}
+
+.md-typeset table:not([class]) > tbody > tr:nth-child(even) {
+  background: rgb(var(--rf-500) / 0.06);
 }
 
 /* Align the term column across the translation tables at each viewport width. */
@@ -274,13 +317,14 @@
   width: clamp(6rem, 30vw, 10rem);
 }
 
-/* Admonitions share a surface and shape. Material supplies type accents. */
+/* Admonitions share a surface and shape. Material supplies type accents.
+   Body text size, in em so it follows Material's smaller print size. */
 .md-typeset .admonition,
 .md-typeset details {
   border-radius: var(--rf-r-md);
   border-width: 0 0 0 3px;
   box-shadow: none;
-  font-size: 0.8rem;
+  font-size: 1em;
 }
 
 .md-typeset .admonition-title,
@@ -289,7 +333,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.875em;
 }
 
 /* Open disclosures use the brand accent unless they have a callout type. */

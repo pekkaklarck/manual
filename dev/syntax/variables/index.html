@@ -62,6 +62,10 @@
       
     
     
+      <link rel="stylesheet" href="../../css/print-site.css">
+    
+      <link rel="stylesheet" href="../../css/print-site-material.css">
+    
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
       <link rel="stylesheet" href="../../assets/fonts.css">
@@ -78,12 +82,16 @@
     
       <link rel="stylesheet" href="../../assets/page-toc.css">
     
+      <link rel="stylesheet" href="../../assets/print.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <style>:root { --rf-robot-version: "7.5.1"; }</style>
+
   
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Variables - Robot Framework" />
@@ -361,6 +369,11 @@
     
     
       <div class="md-header__topic rf-header-version"></div>
+    
+    
+      <a href="../../print_page/" target="_self" class="md-header__button md-icon" title="Print or save as PDF" aria-label="Print or save as PDF">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 8c1.66 0 3 1.34 3 3v6h-4v4H6v-4H2v-6c0-1.66 1.34-3 3-3h1V3h12v5zM8 5v3h8V5zm8 14v-4H8v4zm2-4h2v-4c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4h2v-2h12zm1-3.5c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1"/></svg>
+      </a>
     
     
       
@@ -12770,27 +12783,27 @@ operating-system-agnostic.</p>
 </thead>
 <tbody>
 <tr>
-<td>${CURDIR}</td>
+<td><code>${CURDIR}</code></td>
 <td>An absolute path to the directory where the test data file is located. This variable is case-sensitive.</td>
 </tr>
 <tr>
-<td>${TEMPDIR}</td>
+<td><code>${TEMPDIR}</code></td>
 <td>An absolute path to the system temporary directory. In UNIX-like systems this is typically <code class="file">/tmp</code>, and in Windows <code class="file">c:\\Documents and Settings\\&lt;user&gt;\\Local Settings\\Temp</code>.</td>
 </tr>
 <tr>
-<td>${EXECDIR}</td>
+<td><code>${EXECDIR}</code></td>
 <td>An absolute path to the directory where test execution was started from.</td>
 </tr>
 <tr>
-<td>${/}</td>
+<td><code>${/}</code></td>
 <td>The system directory path separator. <code>/</code> in UNIX-like systems and <code class="codesc">\</code> in Windows.</td>
 </tr>
 <tr>
-<td>${:}</td>
+<td><code>${:}</code></td>
 <td>The system path element separator. <code>:</code> in UNIX-like systems and <code>;</code> in Windows.</td>
 </tr>
 <tr>
-<td>${\n}</td>
+<td><code>${\\n}</code></td>
 <td>The system line separator. <code class="codesc">\n</code> in UNIX-like systems and <code class="codesc">\r\n</code> in Windows.</td>
 </tr>
 </tbody>
@@ -12953,122 +12966,122 @@ can be changed dynamically using keywords from the <a href="https://robotframewo
 </thead>
 <tbody>
 <tr>
-<td>${TEST NAME}</td>
+<td><code>${TEST NAME}</code></td>
 <td>The name of the current test case.</td>
 <td>Test case</td>
 </tr>
 <tr>
-<td>${TEST DOCUMENTATION}</td>
+<td><code>${TEST DOCUMENTATION}</code></td>
 <td>The documentation of the current test case. Can be set dynamically using using <code class="name">Set Test Documentation</code> keyword.</td>
 <td>Test case</td>
 </tr>
 <tr>
-<td>@{TEST TAGS}</td>
+<td><code>@{TEST TAGS}</code></td>
 <td>Contains the tags of the current test case in alphabetical order. Can be modified dynamically using <code class="name">Set Tags</code> and <code class="name">Remove Tags</code> keywords.</td>
 <td>Test case</td>
 </tr>
 <tr>
-<td>&amp;{TEST METADATA}</td>
+<td><code>&amp;{TEST METADATA}</code></td>
 <td>The free metadata of the current test case. Can be set dynamically using <code class="name">Set Test Metadata</code> keyword. New in Robot Framework 7.5.</td>
 <td>Test case</td>
 </tr>
 <tr>
-<td>${TEST STATUS}</td>
+<td><code>${TEST STATUS}</code></td>
 <td>The status of the current test case, either PASS or FAIL.</td>
 <td><a href="../tests/#test-setup-and-teardown">Test teardown</a></td>
 </tr>
 <tr>
-<td>${TEST MESSAGE}</td>
+<td><code>${TEST MESSAGE}</code></td>
 <td>The message of the current test case.</td>
 <td><a href="../tests/#test-setup-and-teardown">Test teardown</a></td>
 </tr>
 <tr>
-<td>${PREV TEST NAME}</td>
+<td><code>${PREV TEST NAME}</code></td>
 <td>The name of the previous test case, or an empty string if no tests have been executed yet.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${PREV TEST STATUS}</td>
+<td><code>${PREV TEST STATUS}</code></td>
 <td>The status of the previous test case: either PASS, FAIL, or an empty string when no tests have been executed.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${PREV TEST MESSAGE}</td>
+<td><code>${PREV TEST MESSAGE}</code></td>
 <td>The possible error message of the previous test case.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${SUITE NAME}</td>
+<td><code>${SUITE NAME}</code></td>
 <td>The full name of the current test suite.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${SUITE SOURCE}</td>
+<td><code>${SUITE SOURCE}</code></td>
 <td>An absolute path to the suite file or directory.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${SUITE DOCUMENTATION}</td>
+<td><code>${SUITE DOCUMENTATION}</code></td>
 <td>The documentation of the current test suite. Can be set dynamically using using Set Suite Documentation</td>
 <td>Everywhere keyword.</td>
 </tr>
 <tr>
-<td>&amp;{SUITE METADATA}</td>
+<td><code>&amp;{SUITE METADATA}</code></td>
 <td>The free metadata of the current test suite. Can be set using <code class="name">Set Suite Metadata</code> keyword.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${SUITE STATUS}</td>
+<td><code>${SUITE STATUS}</code></td>
 <td>The status of the current test suite, either PASS or FAIL.</td>
 <td><a href="../suites/#suite-setup-and-teardown">Suite teardown</a></td>
 </tr>
 <tr>
-<td>${SUITE MESSAGE}</td>
+<td><code>${SUITE MESSAGE}</code></td>
 <td>The full message of the current test suite, including statistics.</td>
 <td><a href="../suites/#suite-setup-and-teardown">Suite teardown</a></td>
 </tr>
 <tr>
-<td>${KEYWORD STATUS}</td>
+<td><code>${KEYWORD STATUS}</code></td>
 <td>The status of the current keyword, either PASS or FAIL.</td>
 <td><a href="../../execution/tests/#user-keyword-teardown">User keyword teardown</a></td>
 </tr>
 <tr>
-<td>${KEYWORD MESSAGE}</td>
+<td><code>${KEYWORD MESSAGE}</code></td>
 <td>The possible error message of the current keyword.</td>
 <td><a href="../../execution/tests/#user-keyword-teardown">User keyword teardown</a></td>
 </tr>
 <tr>
-<td>${LOG LEVEL}</td>
+<td><code>${LOG LEVEL}</code></td>
 <td>Current <a href="../../execution/results/#log-levels">log level</a>.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${OUTPUT DIR}</td>
+<td><code>${OUTPUT DIR}</code></td>
 <td>An absolute path to the <a href="../../execution/results/#output-directory">output directory</a> as a string.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${OUTPUT FILE}</td>
+<td><code>${OUTPUT FILE}</code></td>
 <td>An absolute path to the <a href="../../execution/results/#output-file">output file</a> as a string or a string <code>NONE</code> if the output file is not created.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${LOG FILE}</td>
+<td><code>${LOG FILE}</code></td>
 <td>An absolute path to the <a href="../../execution/results/#log-file">log file</a> as a string or a string <code>NONE</code> if the log file is not created.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${REPORT FILE}</td>
+<td><code>${REPORT FILE}</code></td>
 <td>An absolute path to the <a href="../../execution/results/#report-file">report file</a> as a string or a string <code>NONE</code> if the report file is not created.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>${DEBUG FILE}</td>
+<td><code>${DEBUG FILE}</code></td>
 <td>An absolute path to the <a href="../../execution/results/#debug-file">debug file</a> as a string or a string <code>NONE</code> if the debug file is not created.</td>
 <td>Everywhere</td>
 </tr>
 <tr>
-<td>&amp;{OPTIONS}</td>
+<td><code>&amp;{OPTIONS}</code></td>
 <td>A dictionary exposing command line options. The dictionary keys match the command line options and can be accessed both like <code>${OPTIONS}[key]</code> and <code>${OPTIONS.key}</code>. Available options:<br>- <code>${OPTIONS.exclude}</code> (<code class="option">--exclude</code>) - <code>${OPTIONS.include}</code> (<code class="option">--include</code>) - <code>${OPTIONS.skip}</code> (<code class="option">--skip</code>) - <code>${OPTIONS.skip_on_failure}</code> (<code class="option">--skip-on-failure</code>) - <code>${OPTIONS.console_width}</code> (integer, <code class="option">--console-width</code>) - <code>${OPTIONS.rpa}</code> (boolean, <code class="option">--rpa</code>)<br><code>${OPTIONS}</code> itself was added in RF 5.0, <code>${OPTIONS.console_width}</code> in RF 7.1 and <code>${OPTIONS.rpa}</code> in RF 7.3. More options can be exposed later.</td>
 <td>Everywhere</td>
 </tr>
@@ -13613,9 +13626,7 @@ rel="noopener">Robot Framework Foundation</a>
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "provider": "mike"}}</script>
     
     
-  <template id="rf-external-link"
-    data-site-url="https://pekkaklarck.github.io/manual/latest/"
-    data-canonical-version="latest">
+  <template id="rf-external-link">
     <span class="rf-external-link" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span>
   </template>
   <span id="rf-external-site" hidden>External site</span>
@@ -13628,6 +13639,8 @@ rel="noopener">Robot Framework Foundation</a>
         <script src="../../assets/navigation.js"></script>
       
         <script src="../../assets/external-links.js"></script>
+      
+        <script src="../../assets/print-page.js"></script>
       
     
 

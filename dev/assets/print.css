@@ -1,0 +1,425 @@
+/* Print styles for every page and for the print page (`print_page/`).
+   Colours come from theme.css, whose print block makes printing light in
+   either scheme; this file only lays out what gets printed.
+
+   mkdocs-print-site-plugin loads its own print rules (page size, margins,
+   page breaks, numbering) before this file; the rules here override them.
+
+   Sections: ARTICLE (any printed page), PAGES (@page), then the parts of the
+   print page: SECTION PAGES, PRINT HINT, COVER. */
+
+/* ==========================================================================
+   ARTICLE — how any page prints. Spacing that serves the screen goes: the
+   page margins frame the printout, and code lines and lists need no room
+   for touch targets.
+   ========================================================================== */
+@media print {
+  .md-main__inner,
+  .md-content__inner {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .md-content__inner::before {
+    display: none;
+  }
+
+  /* The interactive page TOC: the print page has its own contents, and a
+     single printed page needs no navigation. */
+  .md-typeset .rf-page-toc {
+    display: none;
+  }
+
+  .md-typeset {
+    line-height: 1.5;
+  }
+
+  .md-typeset :is(ul, ol) li {
+    margin-bottom: 0.25em;
+  }
+
+  .md-typeset :is(ul, ol) li > :is(p, ul, ol) {
+    margin-block: 0.25em;
+  }
+
+  .md-typeset blockquote {
+    background: none;
+  }
+
+  .md-typeset :is(.admonition, details, .highlight) {
+    break-inside: avoid;
+  }
+
+  /* The plugin lets table cells break anywhere, which sizes the columns as if
+     words had no width and splits them; break only what cannot fit. */
+  .md-typeset #print-site-page table:not([class]) :is(th, td) {
+    overflow-wrap: break-word;
+  }
+
+  /* A table row moves to the next page whole; only a row taller than a page
+     still splits. The header row repeats on each page (Chromium default). */
+  .md-typeset table:not([class]) > :is(thead, tbody, tfoot) > tr {
+    break-inside: avoid;
+  }
+
+  /* Code blocks: white with a firmer outline, tight lines, a narrow inset. */
+  .md-typeset .highlight {
+    border-color: rgb(var(--rf-700) / 0.55);
+  }
+
+  .md-typeset .highlighttable :is(pre, code) {
+    line-height: 1.25;
+  }
+
+  .md-typeset .highlight pre > code {
+    padding: 0.3em 0.6em 0.3em 0.5em;
+  }
+
+  /* The copy button is not printed (the plugin hides it only on the print
+     page), and the room kept for it on the screen goes too. */
+  .md-typeset .md-code__nav {
+    display: none;
+  }
+
+  .md-typeset pre:has(> .md-code__nav) {
+    min-height: 0;
+  }
+
+  /* Line numbers that stay with their lines. Print wraps long code lines,
+     so the separate number column would run out of step after a wrapped
+     line. Instead, each line (`line_spans`) is a block numbered by a counter
+     in front of it, and a wrapped line continues under its code, indented
+     by two more characters.
+     Code blocks always start at line 1, and none has 100 lines. Blocks
+     without line spans, such as indented code, keep the number column. */
+  .md-typeset .highlighttable .linenos {
+    padding: 0.3em 0.35em 0.3em 0.5em;
+    background: none;
+    border-right-color: var(--rf-print-line);
+    color: var(--rf-print-muted);
+  }
+
+  .md-typeset .highlighttable:has(code > span[id]) .linenos {
+    display: none;
+  }
+
+  .md-typeset .highlighttable code:has(> span[id]) {
+    --rf-line-number-width: 1ch;
+    --rf-line-number-gap: 0.45em;
+    counter-reset: rf-line;
+    /* The rule between the numbers and the code, across wrapped lines. */
+    background: linear-gradient(var(--rf-print-line), var(--rf-print-line))
+      no-repeat calc(0.5em + var(--rf-line-number-width) + var(--rf-line-number-gap)) 0 / 1px 100%;
+  }
+
+  .md-typeset .highlighttable code:has(> span[id$="-10"]) {
+    --rf-line-number-width: 2ch;
+  }
+
+  .md-typeset .highlighttable code > span[id] {
+    display: block;
+    position: relative;
+    padding-left: calc(var(--rf-line-number-width) + 2 * var(--rf-line-number-gap) + 2ch);
+    text-indent: -2ch;
+    counter-increment: rf-line;
+  }
+
+  .md-typeset .highlighttable code > span[id]::before {
+    content: counter(rf-line);
+    position: absolute;
+    left: 0;
+    width: var(--rf-line-number-width);
+    text-indent: 0;
+    text-align: right;
+    color: var(--rf-print-muted);
+  }
+
+  /* Callouts keep their accent rail and gain a hairline outline in a lighter
+     shade of it; a rule sets off the title instead of a tint. */
+  .md-typeset :is(.admonition, details) {
+    --rf-callout-accent: rgb(var(--rf-accent-indicator));
+  }
+
+  /* As specific as extra.css's typed callouts, which set the whole border. */
+  .md-typeset :is(.admonition, details):is(*, .note) {
+    border: 0.75pt solid color-mix(in srgb, var(--rf-callout-accent) 45%, transparent);
+    border-left: 3px solid var(--rf-callout-accent);
+  }
+
+  .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+    background: none;
+    border-bottom: 0.75pt solid color-mix(in srgb, var(--rf-callout-accent) 30%, transparent);
+  }
+}
+
+/* ==========================================================================
+   PAGES — a running footer: the title on the left, the page number on the
+   right. The paper size is the reader's choice; the plugin's A4 would also
+   apply to readers printing on Letter. Margin boxes do not inherit from the
+   document, so they set their font themselves.
+   ========================================================================== */
+@page {
+  size: auto;
+  margin: 18mm 16mm 14mm;
+
+  /* The footer sits under a hairline at the top of the bottom margin; the
+     centre box is empty and only carries the line across. */
+  @bottom-left {
+    content: "Robot Framework Manual " var(--rf-robot-version, "");
+    font: var(--rf-print-footer-font);
+    color: var(--rf-print-footer-color);
+    border-top: var(--rf-print-footer-rule);
+    vertical-align: top;
+    padding-top: 1.5mm;
+  }
+
+  @bottom-center {
+    content: "";
+    border-top: var(--rf-print-footer-rule);
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: var(--rf-print-footer-font);
+    color: var(--rf-print-footer-color);
+    border-top: var(--rf-print-footer-rule);
+    vertical-align: top;
+    padding-top: 1.5mm;
+  }
+}
+
+/* The cover is a page of its own, without the footer. */
+@page cover {
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* The plugin frames every table of the print page, on the screen as well;
+   tables keep the site's look: rules between rows and zebra stripes. */
+.md-typeset #print-site-page table:not([class]) {
+  border: 0;
+}
+
+/* ==========================================================================
+   SECTION PAGES — what `print/section_pages.py` adds to the print page: the
+   chapter contents at the end of each chapter's first page, and the link
+   back to the contents at the start of every page. Both are print only: on
+   the screen, the print page hides its contents and the sidebar serves.
+   ========================================================================== */
+#print-site-page :is(.rf-chapter-toc, .rf-contents-link) {
+  display: none;
+}
+
+/* Section index pages end with "In this section", links to the pages that
+   follow them anyway. Hidden, its heading also takes no number that would
+   clash with the first of those pages. */
+#print-site-page h2[id$="in-this-section"],
+#print-site-page h2[id$="in-this-section"] + ul {
+  display: none;
+}
+
+@media print {
+  /* Set like the print page's contents. */
+  #print-site-page .rf-chapter-toc {
+    display: block;
+    margin-top: 2em;
+  }
+
+  #print-site-page .rf-chapter-toc :is(ul, li) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #print-site-page .rf-chapter-toc li {
+    margin-top: 0.4em;
+  }
+
+  #print-site-page .rf-chapter-toc ul ul {
+    padding-inline-start: 1.5em;
+    font-size: 0.9em;
+  }
+
+  #print-site-page :is(.rf-chapter-toc ul ul, #print-page-toc) li {
+    margin-top: 0.15em;
+  }
+
+  #print-site-page #print-page-toc li {
+    line-height: 1.35;
+  }
+
+  /* On the line of the page's title. */
+  #print-site-page .rf-contents-link {
+    display: inline;
+    float: right;
+    margin-top: 0.4em;
+    font-size: 0.75em;
+  }
+
+  #print-site-page :is(.rf-chapter-toc a, .rf-contents-link) {
+    text-decoration: none;
+  }
+}
+
+/* ==========================================================================
+   PRINT HINT — on the screen, above the cover: how to print the print page
+   or save it as a PDF (`print/cover.html`). Not printed.
+   ========================================================================== */
+.rf-print-hint {
+  margin-block: 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgb(var(--rf-700) / 0.25);
+  border-left: 3px solid rgb(var(--rf-accent-indicator));
+  border-radius: var(--rf-r-md);
+  font-size: 0.8rem;
+}
+
+.md-typeset .rf-print-hint .md-button {
+  margin-block: 0.4rem;
+}
+
+.md-typeset .rf-print-hint .md-button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.rf-print-hint__loading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-block: 0.6rem;
+  font-weight: 600;
+}
+
+.rf-print-hint--ready .rf-print-hint__loading,
+.rf-print-hint__early {
+  display: none;
+}
+
+/* An indeterminate bar: a segment slides across a faint track. Only
+   `transform` animates, which runs off the busy main thread. */
+.rf-print-hint__bar {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(var(--rf-500) / 0.2);
+}
+
+.rf-print-hint__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: rgb(var(--rf-accent-indicator));
+  animation: rf-print-loading 1.2s ease-in-out infinite;
+}
+
+@keyframes rf-print-loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-print-hint__bar::before {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+@media print {
+  .rf-print-hint {
+    display: none;
+  }
+
+  /* Printing while the page still loads would lay out a document that keeps
+     changing, which can abort the browser's print preview. Until it is
+     ready, the printout is a single page asking to print again. */
+  body:has(.rf-print-hint:not(.rf-print-hint--ready)) {
+    .rf-print-hint,
+    .rf-print-hint__early {
+      display: block;
+      border: 0;
+    }
+
+    .rf-print-hint > :not(.rf-print-hint__early),
+    .rf-cover,
+    #print-site-cover-page ~ * {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================================================
+   COVER — the first section of the print page (`print/cover.html`). On the
+   screen it heads the print page; in print it fills the first page.
+   ========================================================================== */
+.rf-cover {
+  padding: 2rem 0 3rem;
+  border-bottom: 1px solid var(--rf-surface-line);
+  color: rgb(var(--rf-text));
+}
+
+.rf-cover__logo {
+  width: 5rem;
+}
+
+.md-typeset .rf-cover__title {
+  margin: 1.5rem 0 0;
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.md-typeset .rf-cover__title span {
+  display: block;
+  color: rgb(var(--rf-accent-text));
+}
+
+.rf-cover__version {
+  font-family: var(--rf-ff-code);
+  font-size: 1rem;
+}
+
+.rf-cover__description {
+  max-width: 32rem;
+}
+
+.rf-cover__meta {
+  font-size: 0.7rem;
+  color: rgb(var(--rf-700));
+}
+
+@media print {
+  /* The cover gets a page of its own. Naming the cover section alone would
+     leave Material's empty boxes in front of it on an unnamed first page, so
+     the whole print page starts as `cover` and switches after the cover. */
+  body:has(#print-site-cover-page) {
+    page: cover;
+  }
+
+  #print-site-cover-page ~ * {
+    page: manual;
+  }
+
+  #print-site-cover-page {
+    text-align: start;
+  }
+
+  /* Fill the page, with the source and copyright at its foot. In print,
+     100vh is the page area inside the margins, on any paper size. */
+  .rf-cover {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 30mm 0 0;
+    border: 0;
+  }
+
+  .rf-cover__meta {
+    margin-top: auto;
+  }
+}

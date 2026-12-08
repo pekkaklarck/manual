@@ -263,6 +263,23 @@
 /* ============================================================================
    SIDEBARS — left nav and right TOC, active item in the accent.
    ========================================================================== */
+/* Where the window leaves room beside a full 1000px article, the page TOC
+   widens so fewer of its entries wrap. Material keeps the sidebar's contents
+   at 11.5rem with a right padding, which has to follow. */
+@media screen and (min-width: 102em) {
+  .md-sidebar--secondary {
+    width: 16rem;
+  }
+
+  [dir="ltr"] .md-sidebar--secondary .md-sidebar__inner {
+    padding-right: calc(100% - 15.4rem);
+  }
+
+  [dir="rtl"] .md-sidebar--secondary .md-sidebar__inner {
+    padding-left: calc(100% - 15.4rem);
+  }
+}
+
 .md-sidebar .md-nav {
   font-size: 0.7rem;                /* 14px at Material's 20px root */
   line-height: 1.45;
