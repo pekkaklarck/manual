@@ -144,24 +144,38 @@
    ========================================================================== */
 @page {
   size: auto;
-  margin: 18mm 16mm 20mm;
+  margin: 18mm 16mm 14mm;
 
+  /* The footer sits under a hairline at the top of the bottom margin; the
+     centre box is empty and only carries the line across. */
   @bottom-left {
-    content: "Robot Framework Manual";
+    content: "Robot Framework Manual " var(--rf-robot-version, "");
     font: var(--rf-print-footer-font);
     color: var(--rf-print-footer-color);
+    border-top: var(--rf-print-footer-rule);
+    vertical-align: top;
+    padding-top: 1.5mm;
+  }
+
+  @bottom-center {
+    content: "";
+    border-top: var(--rf-print-footer-rule);
   }
 
   @bottom-right {
     content: counter(page) " / " counter(pages);
     font: var(--rf-print-footer-font);
     color: var(--rf-print-footer-color);
+    border-top: var(--rf-print-footer-rule);
+    vertical-align: top;
+    padding-top: 1.5mm;
   }
 }
 
 /* The cover is a page of its own, without the footer. */
 @page cover {
   @bottom-left { content: none; }
+  @bottom-center { content: none; }
   @bottom-right { content: none; }
 }
 

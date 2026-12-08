@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  {#- The page footer of a printout shows the version (print.css, @page). -#}
+  <style>:root { --rf-robot-version: "{{ config.extra.robot_version }}"; }</style>
+{% endblock %}
+
 {% block content %}
   {% include "partials/page-toc.html" %}
   {{ super() }}

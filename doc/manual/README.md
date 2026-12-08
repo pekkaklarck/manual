@@ -97,7 +97,8 @@ links to it. The plugin must stay the last one in `properdocs.yml`.
   `docs/assets/print-page.js` ends the loading state once the page has loaded,
   also after instant navigation. Printing before that gives a single page
   asking to print again.
-- `print/version.py` provides the Robot Framework version for the cover.
+- `print/version.py` provides the Robot Framework version for the cover and,
+  through `overrides/main.html`, for the page footer of any printout.
 - `print/section_pages.py` prints section index pages, which the plugin would
   drop ([upstream issue](https://github.com/timvink/mkdocs-print-site-plugin/issues/177)),
   adds each chapter's contents and the links back to the contents. It replaces
