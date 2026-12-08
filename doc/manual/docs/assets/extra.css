@@ -189,6 +189,12 @@
   color: var(--md-code-fg-color);
 }
 
+/* Inline code in a heading keeps its own spacing: the tight tracking is made
+   for OCR-A and squeezes the monospace letters together. */
+.md-typeset :is(h1, h2, h3, h4, h5, h6) code {
+  letter-spacing: normal;
+}
+
 /* Code inside a link keeps the link colour. */
 .md-typeset a[href] code {
   color: inherit;
