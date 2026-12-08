@@ -262,13 +262,13 @@ those places where list variables are not supported.
 
 ```robotframework
 *** Settings ***
-Library         ExampleLibrary      @{LIB ARGS}    # This works
-Library         ${LIBRARY}          @{LIB ARGS}    # This works
-Library         @{LIBRARY AND ARGS}                # This does not work
-Suite Setup     Some Keyword        @{KW ARGS}     # This works
-Suite Setup     ${KEYWORD}          @{KW ARGS}     # This works
-Suite Setup     @{KEYWORD AND ARGS}                # This does not work
-Test Tags       @{TAGS}                            # This works
+Library          ExampleLibrary      @{LIB ARGS}    # This works
+Library          ${LIBRARY}          @{LIB ARGS}    # This works
+Library          @{LIBRARY AND ARGS}                # This does not work
+Suite Setup      Some Keyword        @{KW ARGS}     # This works
+Test Setup       ${KEYWORD}          @{KW ARGS}     # This works
+Test Teardown    @{KEYWORD AND ARGS}                # This does not work
+Test Tags        @{TAGS}                            # This works
 ```
 
 <a id="dictionary-variable"></a>
