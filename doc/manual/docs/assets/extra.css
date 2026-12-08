@@ -230,15 +230,33 @@
 }
 
 /* Keep table groups distinct without making each reference row too tall.
-   Direct children leave nested code and rendered log tables unchanged. */
+   Direct children leave nested code and rendered log tables unchanged.
+   Narrow side padding and no minimum header width (Material: 5rem) let
+   columns size to their content, so a short label column leaves its width
+   to the description beside it, on the screen and in print. */
 .md-typeset table:not([class]) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
   padding-block: 0.35rem;
+  padding-inline: 0.5em;
 }
 
+/* Wide tables are tight: hairlines between the columns show where one ends.
+   Narrower tables have room enough and stay open. */
+.md-typeset table:not([class]):has(> thead > tr > :nth-child(4))
+  > :is(thead, tbody, tfoot) > tr > :is(th, td) + :is(th, td) {
+  border-left: 1px solid rgb(var(--rf-700) / 0.15);
+}
+
+/* Links may break anywhere in prose, but in a table that would make a link
+   column as narrow as one letter. */
+.md-typeset table:not([class]) a {
+  overflow-wrap: break-word;
+}
+
+/* Headers in the body font: OCR-A's wide letters cost a narrow column its
+   width, and the accent colour and weight set them off well enough. */
 .md-typeset table:not([class]) th {
-  font-family: var(--rf-ff-display);
-  font-weight: 400;
-  letter-spacing: 0.05em;
+  min-width: 0;
+  font-weight: 600;
   color: rgb(var(--rf-accent-text));
   background: none;
   border-bottom: 1px solid rgb(var(--rf-300) / 0.4);
@@ -249,9 +267,15 @@
   border-bottom: 1px solid rgb(var(--rf-700) / 0.25);
 }
 
-.md-typeset table:not([class]) tbody tr:hover {
-  background: rgb(var(--rf-500) / 0.08);
+/* Zebra stripes guide the eye along a row, on the screen and in print; they
+   replace Material's hover highlight, which helps only with a pointer. */
+.md-typeset table:not([class]) > tbody > tr:is(*, :hover) {
+  background: none;
   box-shadow: none;
+}
+
+.md-typeset table:not([class]) > tbody > tr:nth-child(even) {
+  background: rgb(var(--rf-500) / 0.06);
 }
 
 /* Align the term column across the translation tables at each viewport width. */

@@ -51,6 +51,18 @@
     break-inside: avoid;
   }
 
+  /* The plugin lets table cells break anywhere, which sizes the columns as if
+     words had no width and splits them; break only what cannot fit. */
+  .md-typeset #print-site-page table:not([class]) :is(th, td) {
+    overflow-wrap: break-word;
+  }
+
+  /* A table row moves to the next page whole; only a row taller than a page
+     still splits. The header row repeats on each page (Chromium default). */
+  .md-typeset table:not([class]) > :is(thead, tbody, tfoot) > tr {
+    break-inside: avoid;
+  }
+
   /* Code blocks: white with a firmer outline, tight lines, a narrow inset. */
   .md-typeset .highlight {
     border-color: rgb(var(--rf-700) / 0.55);
@@ -177,6 +189,12 @@
   @bottom-left { content: none; }
   @bottom-center { content: none; }
   @bottom-right { content: none; }
+}
+
+/* The plugin frames every table of the print page, on the screen as well;
+   tables keep the site's look: rules between rows and zebra stripes. */
+.md-typeset #print-site-page table:not([class]) {
+  border: 0;
 }
 
 /* ==========================================================================
