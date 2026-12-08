@@ -10,7 +10,7 @@ Resource files use the same [syntax](data.md#test-data-syntax) as suite files, b
 
 [Variable files](variable_files.md#variable-files) provide another way to share variables and support creating their values dynamically.
 
-### Taking resource files into use
+## Taking resource files into use
 
 Resource files are imported using the `Resource`{.setting} setting in the
 Settings section so that the path to the resource file is given as an argument
@@ -49,7 +49,7 @@ resource file.
 !!! note
     The `.resource`{.file} extension is new in Robot Framework 3.1.
 
-### Resource file structure
+## Resource file structure
 
 The higher-level structure of resource files is the same as that of
 suite files otherwise, but they cannot contain tests or tasks.
@@ -65,7 +65,7 @@ file name](advanced.md#handling-keywords-with-same-names) without the extension 
 files contain the same variable, the one that is imported first is
 taken into use.
 
-### Documenting resource files
+## Documenting resource files
 
 Keywords created in a resource file can be [documented](user_keywords.md#user-keyword-name-and-documentation) using
 `[Documentation]`{.setting} setting. The resource file itself can have
@@ -77,7 +77,7 @@ first logical line of the documentation of a keyword, until the first
 empty line, is logged when the keyword is run, but otherwise resource
 file documentation is ignored during the test execution.
 
-### Example resource file
+## Example resource file
 
 ```robotframework
 *** Settings ***
@@ -106,7 +106,7 @@ Input Password
     Input Text    password_field    ${password}
 ```
 
-### Resource files using reStructuredText format
+## Resource files using reStructuredText format
 
 The [reStructuredText data format](data.md#restructuredtext-data-format) that can be used with [suite files](suites.md#suite-files)  works
 also with resource files. Such resource files can use either `.rst`{.file}
@@ -150,7 +150,7 @@ containing Robot Framework data are ignored as well.
    |                   | Directory Should Exist | ${path} |
 ```
 
-### Resource files using Markdown format
+## Resource files using Markdown format
 
 The [Markdown data format](data.md#markdown-data-format) that can be used with [suite files](suites.md#suite-files) works also with
 resource files. Such resource files can use either `.md`{.file} or
@@ -193,7 +193,7 @@ containing Robot Framework data are ignored as well.
 ```
 ````
 
-### Resource files using JSON format
+## Resource files using JSON format
 
 Resource files can be created using [JSON](https://json.org) the [same way as suite files](data.md#json-data-format).
 Such JSON resource files must use either the standard `.json`{.file} extension
