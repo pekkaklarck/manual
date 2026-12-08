@@ -104,6 +104,12 @@ links to it. The plugin must stay the last one in `properdocs.yml`.
   drop ([upstream issue](https://github.com/timvink/mkdocs-print-site-plugin/issues/177)),
   adds each chapter's contents and the links back to the contents. It replaces
   internal methods of the plugin's `Renderer`.
+- `print/site_navigation.py` removes the style the plugin adds to hide the
+  tabs, search and navigation sidebar, so the print page looks like the other
+  pages. It fails the build if the plugin no longer adds that style. It also
+  adds the pages' h2 and h3 headings to the table of contents in the right
+  sidebar, which the plugin builds from the navigation only, by wrapping the
+  plugin's `Renderer.write_combined`. The printed contents stay as they are.
 - `docs/assets/print.css` sets the margins and footer with `@page`, sets off
   code blocks and callouts with lines, tightens spacing, and numbers code
   lines in front of each line so they stay with wrapped lines. The contents,
@@ -114,10 +120,11 @@ Page margin boxes, and so the footer with page numbers, need Chrome or Edge.
 Chromium does not support `target-counter()`, so the contents have no page
 numbers.
 
-The plugin is pinned to its minor version in `requirements.txt`, as the hook
-depends on its internals. After raising the pin, check the print page: the
-cover on page 1, the chapter introductions with their contents, Install, and
-the links back.
+The plugin is pinned to its minor version in `requirements.txt`, as the hooks
+depend on its internals. After raising the pin, check the print page: the
+cover on page 1, the chapter introductions with their contents, Install, the
+links back, the tabs and search in the header, and the headings in the right
+sidebar.
 
 ## Rendered log examples
 
