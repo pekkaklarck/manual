@@ -42,7 +42,8 @@ The dark scheme applies on the screen only: the `slate` blocks in `theme.css`
 and `highlight-dark.css` are in `@media screen`, so printing is light in either
 scheme. The print block at the end of `theme.css` holds every print colour;
 `print.css` uses its tokens. Regenerate the highlight files with
-`generate_highlight_css.py`, which writes these media queries.
+`generate_highlight_css.py`, which writes these media queries. The styles are
+`default` for light and `material` for dark.
 
 ## External links
 
