@@ -87,8 +87,9 @@ primary sidebar; use `59.9375em` and `76.1875em` for maximum-width queries.
 ## Print page
 
 [mkdocs-print-site-plugin](https://timvink.github.io/mkdocs-print-site-plugin/)
-renders all manual pages into one page at `print_page/`, except the Python API
-and the standard library documentation. Readers print it or save it as a PDF
+renders all manual pages into one page at `print_page/`, except the Python API.
+The Libraries chapter is included; the Libdoc keyword references it links to
+are separate pages and are not printed. Readers print it or save it as a PDF
 from the browser; the printer icon in the header (`partials/header.html`)
 links to it. The plugin must stay the last one in `properdocs.yml`.
 
