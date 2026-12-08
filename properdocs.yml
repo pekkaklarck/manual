@@ -233,6 +233,11 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight:
       default_lang: python
+      # `robotframework` fences use the plugin lexer registered as `robot`;
+      # Pygments would otherwise pick its own outdated built-in lexer.
+      extend_pygments_lang:
+        - name: robotframework
+          lang: robot
       linenums: true
       anchor_linenums: true
       line_anchors: example
