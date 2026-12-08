@@ -1877,6 +1877,26 @@ Main usages for this pretty advanced functionality are:
 - Accessing constants and other useful attributes in Python modules
   (`${{math.pi}}`, `${{platform.system()}}`).
 
+```robotframework
+*** Test Cases ***
+Inline Python evaluation
+    VAR    @{var}    1    2    3    4
+    VAR    ${sum}         ${{1 + 2}}
+    VAR    @{list}        @{{['a', 'list']}}
+    VAR    ${spaced}      ${{ 1 + 2 }}
+    VAR    ${spaced}      ${{ ['a', 'list'] }}
+    VAR    &{dict}        &{{ {'a': 1, 'b': 2} }}
+    Should Be True        ${{len('$var') > 3}}
+    VAR    ${first}       ${{$var[0] if $var is not None else None}}
+    VAR    ${decimal}     ${{decimal.Decimal('0.11')}}
+    VAR    ${date}        ${{datetime.date(2019, 11, 5)}}
+    VAR    ${random}      ${{random.randint(0, 100)}}
+    VAR    ${today}       ${{datetime.date.today()}}
+    VAR    ${numbers}     ${{[1, 2, 3, 4]}}
+    VAR    ${nested}      ${{ {'id': 1, 'name': 'Example', 'children': [7, 9]} }}
+    Log Many              ${{math.pi}}    ${{platform.system()}}
+```
+
 This is somewhat similar functionality than the [extended variable syntax](#extended-variable-syntax)
 discussed earlier. As the examples above illustrate, this syntax is even more
 powerful as it provides access to Python built-ins like `len()` and modules
