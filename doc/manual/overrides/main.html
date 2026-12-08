@@ -1,14 +1,18 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  {#- The page footer of a printout shows the version (print.css, @page). -#}
+  <style>:root { --rf-robot-version: "{{ config.extra.robot_version }}"; }</style>
+{% endblock %}
+
 {% block content %}
   {% include "partials/page-toc.html" %}
   {{ super() }}
 {% endblock %}
 
 {% block scripts %}
-  <template id="rf-external-link"
-    data-site-url="{{ config.site_url.rstrip('/') ~ '/' }}"
-    data-canonical-version="{{ config.plugins.mike.config.canonical_version or '' }}">
+  <template id="rf-external-link">
     <span class="rf-external-link" aria-hidden="true">{% include ".icons/octicons/link-external-16.svg" %}</span>
   </template>
   <span id="rf-external-site" hidden>External site</span>

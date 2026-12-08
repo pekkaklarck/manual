@@ -1,0 +1,38 @@
+{#- Head of the print page: on the screen a hint how to print or save it as
+    a PDF, then the cover of the printout. Rendered by
+    mkdocs-print-site-plugin with plain Jinja: `config` is the build config.
+    The print page is `print_page/index.html`, so asset paths go up one level. -#}
+<div class="rf-print-hint">
+  {#- The whole manual takes a few seconds to load and lay out, and the page
+      does not respond meanwhile. The bar animates on the compositor, so it
+      keeps moving while the main thread is busy; print-page.js ends it. #}
+  <div class="rf-print-hint__loading" role="status">
+    <span>Loading the whole manual&hellip;</span>
+    <span class="rf-print-hint__bar"></span>
+  </div>
+  <p class="rf-print-hint__early">
+    The manual is still loading. Close the print dialog and print again once
+    the page has loaded.
+  </p>
+  <p>
+    This page contains the whole manual for printing or saving it as a PDF.
+    The Python API and the standard library keyword documentation are not
+    included.
+  </p>
+  <p>
+    Chrome and Edge give the best result, with page numbers. In the print
+    dialog, choose <strong>Save as PDF</strong> as the destination and turn off
+    <strong>Headers and footers</strong>. Preparing the preview takes a moment.
+  </p>
+  <button type="button" class="md-button md-button--primary rf-print-hint__button" onclick="print()" disabled>Print or save as PDF</button>
+</div>
+<div class="rf-cover">
+  <img class="rf-cover__logo" src="../assets/logo.png" alt="">
+  <h1 class="rf-cover__title">{{ config.site_name }}<span>Manual</span></h1>
+  <p class="rf-cover__version">Version {{ config.extra.robot_version }}</p>
+  <p class="rf-cover__description">{{ config.site_description }}</p>
+  <p class="rf-cover__meta">
+    <a href="{{ config.site_url }}">{{ config.site_url }}</a><br>
+    {{ config.copyright }}
+  </p>
+</div>

@@ -34,8 +34,15 @@ also rejects unknown `data-rf-standalone` kinds. Run
 4. `navigation.css`: header, tabs, sidebars, drawer and search.
 5. `extra.css`: article layout, typography, examples and footer.
 6. `page-toc.css`: mobile page TOC.
+7. `print.css`: printing and the print page, see [Print page](#print-page).
 
 Keep `page-toc.css` after `extra.css` to override shared disclosure styles.
+
+The dark scheme applies on the screen only: the `slate` blocks in `theme.css`
+and `highlight-dark.css` are in `@media screen`, so printing is light in either
+scheme. The print block at the end of `theme.css` holds every print colour;
+`print.css` uses its tokens. Regenerate the highlight files with
+`generate_highlight_css.py`, which writes these media queries.
 
 ## External links
 
@@ -44,9 +51,11 @@ article text links outside this manual. It runs on `document$`, like the navigat
 adapter, and skips links already marked. The template and accessible description
 live in `overrides/main.html`; icon size and spacing live in `extra.css`.
 
-The boundary uses the current origin and the configured `site_url` path, with
-mike's canonical version suffix removed so all manual versions stay internal.
-Other projects on the same host are external. Email links, image links, code
+The boundary is where the manual is actually served: the current origin and
+the root Material resolves from the page's relative `base`, so it also holds in
+a local preview or a test deployment. With mike, the folder above that root is
+the boundary, so all manual versions stay internal. Other projects on the same
+host are external. Email links, image links, code
 blocks and navigation controls are excluded. Link targets and existing styles
 stay unchanged. Without JavaScript, links keep their normal behavior.
 
@@ -54,6 +63,9 @@ stay unchanged. Without JavaScript, links keep their normal behavior.
 
 Match Material's breakpoints: `60em` for the right TOC and `76.25em` for the
 primary sidebar; use `59.9375em` and `76.1875em` for maximum-width queries.
+The root font stays at Material's 20px on any window (Material enlarges it
+from `100em`). From `102em` the right TOC widens from 12.1rem to 16rem, where
+the window has room for it beside the full 1000px article.
 
 - Place the version selector between the tabs and theme toggle, following the
   [RFCP syllabus](https://robotframework.org/robotframework-RFCP-syllabus/docs/overview).
@@ -74,6 +86,48 @@ primary sidebar; use `59.9375em` and `76.1875em` for maximum-width queries.
   open results.
 - Hide closed search controls and results with `visibility`; opacity and size
   alone leave them accessible.
+
+## Print page
+
+[mkdocs-print-site-plugin](https://timvink.github.io/mkdocs-print-site-plugin/)
+renders all manual pages into one page at `print_page/`, except the Python API.
+The Libraries chapter is included; the Libdoc keyword references it links to
+are separate pages and are not printed. Readers print it or save it as a PDF
+from the browser; the printer icon in the header (`partials/header.html`)
+links to it. The plugin must stay the last one in `properdocs.yml`.
+
+- `print/cover.html` is the head of the print page: on the screen a hint with
+  a print button and a loading bar, in print the cover.
+  `docs/assets/print-page.js` ends the loading state once the page has loaded,
+  also after instant navigation. Printing before that gives a single page
+  asking to print again.
+- `print/version.py` provides the Robot Framework version for the cover and,
+  through `overrides/main.html`, for the page footer of any printout.
+- `print/section_pages.py` prints section index pages, which the plugin would
+  drop ([upstream issue](https://github.com/timvink/mkdocs-print-site-plugin/issues/177)),
+  adds each chapter's contents and the links back to the contents. It replaces
+  internal methods of the plugin's `Renderer`.
+- `print/site_navigation.py` removes the style the plugin adds to hide the
+  tabs, search and navigation sidebar, so the print page looks like the other
+  pages. It fails the build if the plugin no longer adds that style. It also
+  adds the pages' h2 and h3 headings to the table of contents in the right
+  sidebar, which the plugin builds from the navigation only, by wrapping the
+  plugin's `Renderer.write_combined`. The printed contents stay as they are.
+- `docs/assets/print.css` sets the margins and footer with `@page`, sets off
+  code blocks and callouts with lines, tightens spacing, and numbers code
+  lines in front of each line so they stay with wrapped lines. The contents,
+  the chapter contents and the links back are print only. The paper size is
+  the reader's choice; the cover fills the page on any size.
+
+Page margin boxes, and so the footer with page numbers, need Chrome or Edge.
+Chromium does not support `target-counter()`, so the contents have no page
+numbers.
+
+The plugin is pinned to its minor version in `requirements.txt`, as the hooks
+depend on its internals. After raising the pin, check the print page: the
+cover on page 1, the chapter introductions with their contents, Install, the
+links back, the tabs and search in the header, and the headings in the right
+sidebar.
 
 ## Rendered log examples
 
@@ -121,7 +175,7 @@ Last compatibility review: Material **9.8.1**. See the
 [header layout decision](https://github.com/pekkaklarck/manual/issues/30).
 
 Compare `partials/header.html` and `partials/javascripts/outdated.html`
-with the installed templates. Preserve the
+with the installed templates. Our header adds the link to the print page. Preserve the
 outdated banner's URL base. Check DOM assumptions in `navigation.js` and selectors
 and offsets in `navigation.css`.
 

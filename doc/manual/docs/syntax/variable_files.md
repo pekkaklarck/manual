@@ -35,9 +35,9 @@ that the framework will instantiate. Also in this case it is possible to create
 variables as attributes or get them dynamically from the `get_variables`
 method. Variable files can also be created as [YAML](#variable-file-as-yaml) and [JSON](#variable-file-as-json).
 
-### Taking variable files into use
+## Taking variable files into use
 
-#### Setting section
+### Setting section
 
 All test data files can import variable files using the `Variables`{.setting}
 setting in the Setting section. Variable files are typically imported using
@@ -84,7 +84,7 @@ contain a variable with the same name, the one in the earliest imported file is
 taken into use. Additionally, variables created in Variable sections and
 set from the command line override variables from variable files.
 
-#### Command line
+### Command line
 
 Another way to take variable files into use is using the command line option
 `--variablefile`{.option}. Variable files are referenced using a path or
@@ -129,9 +129,9 @@ set with the `--variable`{.option} option. If both `--variablefile`{.option} and
 names, those that are set individually with
 `--variable`{.option} option take precedence.
 
-### Getting variables directly from a module
+## Getting variables directly from a module
 
-#### Basic syntax
+### Basic syntax
 
 When variable files are taken into use, they are imported as Python
 modules and all their module level attributes that do not start with
@@ -199,7 +199,7 @@ ${INTEGER}             ${42}
     `an ${example}` regardless would variable `${example}`
     exist or not.
 
-#### Using objects as values
+### Using objects as values
 
 Variables in variable files are not limited to having only strings or
 other base types as values like Variable sections. Instead, their
@@ -218,7 +218,7 @@ OBJ1 = MyObject('John')
 OBJ2 = MyObject('Jane')
 ```
 
-#### Creating variables dynamically
+### Creating variables dynamically
 
 Because variable files are created using a real programming language,
 they can have dynamic logic for setting variables.
@@ -255,7 +255,7 @@ AREA1 = get_area(1)
 AREA2 = get_area(2)
 ```
 
-#### Selecting which variables to include
+### Selecting which variables to include
 
 When Robot Framework processes variable files, all their attributes
 that do not start with an underscore are expected to be
@@ -309,7 +309,7 @@ AREA2 = get_area(2)
 The third option to select what variables are actually created is using
 a special `get_variables` function discussed below.
 
-### Getting variables from a special function
+## Getting variables from a special function
 
 An alternative approach for getting variables is having a special
 `get_variables` function (also camelCase syntax `getVariables` is possible)
@@ -369,11 +369,11 @@ Variables    example.py    42              # Converted to integer.
 Variables    example.py    second=value    # Named argument syntax.
 ```
 
-### Implementing variable file as a class
+## Implementing variable file as a class
 
 It is possible to implement variables files also as a class.
 
-#### Implementation
+### Implementation
 
 Because variable files are always imported using a file system path,
 the class must have the same name as the module it is located in.
@@ -388,7 +388,7 @@ callable values are ignored to avoid creating variables from possible methods
 the instance has. If you would actually need callable variables, you need
 to use other approaches to create variable files.
 
-#### Examples
+### Examples
 
 The first examples create variables from attributes.
 It creates variables `${VARIABLE}` and `@{LIST}` from class
@@ -414,7 +414,7 @@ class DynamicExample:
         return {'dynamic variable': ' '.join(args)}
 ```
 
-### Variable file as YAML
+## Variable file as YAML
 
 Variable files can also be implemented as [YAML](https://yaml.org) files.
 YAML is a data serialization language with a simple and human-friendly syntax
@@ -467,7 +467,7 @@ always possible to access dictionary values using syntax like
     Using YAML files with Robot Framework requires [PyYAML](https://pyyaml.org) module to be installed. You can typically
     install it with [pip](https://pip.pypa.io) like `pip install pyyaml`.
 
-### Variable file as JSON
+## Variable file as JSON
 
 Variable files can also be implemented as [JSON](https://json.org) files.
 Similarly as YAML discussed in the previous section, JSON is a data

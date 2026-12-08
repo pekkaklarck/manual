@@ -9,9 +9,11 @@ copyright: |
   &copy; 2026- <a href="https://robotframework.org/foundation" target="_blank"
   rel="noopener">Robot Framework Foundation</a>
 docs_dir: doc/manual/docs
-# Fails `properdocs build` on warnings; `serve` only shows them.
 hooks:
-  - doc/manual/build_checks.py
+  - doc/manual/build_checks.py    # Fails `build` on warnings; `serve` only shows them.
+  - doc/manual/print/version.py    # The Robot Framework version for the print cover.
+  - doc/manual/print/section_pages.py    # Keeps section index pages in the print page.
+  - doc/manual/print/site_navigation.py    # Print page: tabs, search, sidebars like any page.
 watch:
   - INSTALL.md
   - src/robot/
@@ -79,10 +81,12 @@ extra_css:
   - assets/navigation.css    # Header, sidebars and drawer; paired with navigation.js.
   - assets/extra.css
   - assets/page-toc.css    # Mobile TOC; overrides Material's details/summary styling.
+  - assets/print.css    # Print styles for all pages and the print page.
 
 extra_javascript:
   - assets/navigation.js
   - assets/external-links.js
+  - assets/print-page.js
 
 theme:
   name: material
@@ -179,6 +183,16 @@ plugins:
               warn_missing_types: false
   - mike:
       canonical_version: latest
+  # Must be the last plugin. Renders all manual pages into one print page,
+  # which is printed from the browser and exported as the manual PDF.
+  # The Python API and Libdoc pages are linked online instead.
+  - print-site:
+      print_page_title: Robot Framework Manual
+      add_cover_page: true
+      cover_page_template: doc/manual/print/cover.html
+      toc_title: Contents
+      exclude:
+        - api/*
 
 extra:
   homepage: https://robotframework.org/
