@@ -1352,12 +1352,12 @@ operating-system-agnostic.
 
 | Variable | Explanation |
 | --- | --- |
-| ${CURDIR} | An absolute path to the directory where the test data file is located. This variable is case-sensitive. |
-| ${TEMPDIR} | An absolute path to the system temporary directory. In UNIX-like systems this is typically `/tmp`{.file}, and in Windows `c:\\Documents and Settings\\<user>\\Local Settings\\Temp`{.file}. |
-| ${EXECDIR} | An absolute path to the directory where test execution was started from. |
-| ${/} | The system directory path separator. `/` in UNIX-like systems and `\`{.codesc} in Windows. |
-| ${:} | The system path element separator. `:` in UNIX-like systems and `;` in Windows. |
-| ${\\n} | The system line separator. `\n`{.codesc} in UNIX-like systems and `\r\n`{.codesc} in Windows. |
+| `${CURDIR}` | An absolute path to the directory where the test data file is located. This variable is case-sensitive. |
+| `${TEMPDIR}` | An absolute path to the system temporary directory. In UNIX-like systems this is typically `/tmp`{.file}, and in Windows `c:\\Documents and Settings\\<user>\\Local Settings\\Temp`{.file}. |
+| `${EXECDIR}` | An absolute path to the directory where test execution was started from. |
+| `${/}` | The system directory path separator. `/` in UNIX-like systems and `\`{.codesc} in Windows. |
+| `${:}` | The system path element separator. `:` in UNIX-like systems and `;` in Windows. |
+| `${\\n}` | The system line separator. `\n`{.codesc} in UNIX-like systems and `\r\n`{.codesc} in Windows. |
 
 ```robotframework
 *** Test Cases ***
@@ -1486,30 +1486,30 @@ can be changed dynamically using keywords from the [BuiltIn](https://robotframew
 
 | Variable | Explanation | Available |
 | --- | --- | --- |
-| ${TEST NAME} | The name of the current test case. | Test case |
-| ${TEST DOCUMENTATION} | The documentation of the current test case. Can be set dynamically using using `Set Test Documentation`{.name} keyword. | Test case |
-| @{TEST TAGS} | Contains the tags of the current test case in alphabetical order. Can be modified dynamically using `Set Tags`{.name} and `Remove Tags`{.name} keywords. | Test case |
-| &{TEST METADATA} | The free metadata of the current test case. Can be set dynamically using `Set Test Metadata`{.name} keyword. New in Robot Framework 7.5. | Test case |
-| ${TEST STATUS} | The status of the current test case, either PASS or FAIL. | [Test teardown](tests.md#test-setup-and-teardown) |
-| ${TEST MESSAGE} | The message of the current test case. | [Test teardown](tests.md#test-setup-and-teardown) |
-| ${PREV TEST NAME} | The name of the previous test case, or an empty string if no tests have been executed yet. | Everywhere |
-| ${PREV TEST STATUS} | The status of the previous test case: either PASS, FAIL, or an empty string when no tests have been executed. | Everywhere |
-| ${PREV TEST MESSAGE} | The possible error message of the previous test case. | Everywhere |
-| ${SUITE NAME} | The full name of the current test suite. | Everywhere |
-| ${SUITE SOURCE} | An absolute path to the suite file or directory. | Everywhere |
-| ${SUITE DOCUMENTATION} | The documentation of the current test suite. Can be set dynamically using using Set Suite Documentation | Everywhere keyword. |
-| &{SUITE METADATA} | The free metadata of the current test suite. Can be set using `Set Suite Metadata`{.name} keyword. | Everywhere |
-| ${SUITE STATUS} | The status of the current test suite, either PASS or FAIL. | [Suite teardown](suites.md#suite-setup-and-teardown) |
-| ${SUITE MESSAGE} | The full message of the current test suite, including statistics. | [Suite teardown](suites.md#suite-setup-and-teardown) |
-| ${KEYWORD STATUS} | The status of the current keyword, either PASS or FAIL. | [User keyword teardown](../execution/tests.md#user-keyword-teardown) |
-| ${KEYWORD MESSAGE} | The possible error message of the current keyword. | [User keyword teardown](../execution/tests.md#user-keyword-teardown) |
-| ${LOG LEVEL} | Current [log level](../execution/results/index.md#log-levels). | Everywhere |
-| ${OUTPUT DIR} | An absolute path to the [output directory](../execution/results/index.md#output-directory) as a string. | Everywhere |
-| ${OUTPUT FILE} | An absolute path to the [output file](../execution/results/index.md#output-file) as a string or a string `NONE` if the output file is not created. | Everywhere |
-| ${LOG FILE} | An absolute path to the [log file](../execution/results/index.md#log-file) as a string or a string `NONE` if the log file is not created. | Everywhere |
-| ${REPORT FILE} | An absolute path to the [report file](../execution/results/index.md#report-file) as a string or a string `NONE` if the report file is not created. | Everywhere |
-| ${DEBUG FILE} | An absolute path to the [debug file](../execution/results/index.md#debug-file) as a string or a string `NONE` if the debug file is not created. | Everywhere |
-| &{OPTIONS} | A dictionary exposing command line options. The dictionary keys match the command line options and can be accessed both like `${OPTIONS}[key]` and `${OPTIONS.key}`. Available options:<br>- `${OPTIONS.exclude}` (`--exclude`{.option}) - `${OPTIONS.include}` (`--include`{.option}) - `${OPTIONS.skip}` (`--skip`{.option}) - `${OPTIONS.skip_on_failure}` (`--skip-on-failure`{.option}) - `${OPTIONS.console_width}` (integer, `--console-width`{.option}) - `${OPTIONS.rpa}` (boolean, `--rpa`{.option})<br>`${OPTIONS}` itself was added in RF 5.0, `${OPTIONS.console_width}` in RF 7.1 and `${OPTIONS.rpa}` in RF 7.3. More options can be exposed later. | Everywhere |
+| `${TEST NAME}` | The name of the current test case. | Test case |
+| `${TEST DOCUMENTATION}` | The documentation of the current test case. Can be set dynamically using using `Set Test Documentation`{.name} keyword. | Test case |
+| `@{TEST TAGS}` | Contains the tags of the current test case in alphabetical order. Can be modified dynamically using `Set Tags`{.name} and `Remove Tags`{.name} keywords. | Test case |
+| `&{TEST METADATA}` | The free metadata of the current test case. Can be set dynamically using `Set Test Metadata`{.name} keyword. New in Robot Framework 7.5. | Test case |
+| `${TEST STATUS}` | The status of the current test case, either PASS or FAIL. | [Test teardown](tests.md#test-setup-and-teardown) |
+| `${TEST MESSAGE}` | The message of the current test case. | [Test teardown](tests.md#test-setup-and-teardown) |
+| `${PREV TEST NAME}` | The name of the previous test case, or an empty string if no tests have been executed yet. | Everywhere |
+| `${PREV TEST STATUS}` | The status of the previous test case: either PASS, FAIL, or an empty string when no tests have been executed. | Everywhere |
+| `${PREV TEST MESSAGE}` | The possible error message of the previous test case. | Everywhere |
+| `${SUITE NAME}` | The full name of the current test suite. | Everywhere |
+| `${SUITE SOURCE}` | An absolute path to the suite file or directory. | Everywhere |
+| `${SUITE DOCUMENTATION}` | The documentation of the current test suite. Can be set dynamically using using Set Suite Documentation | Everywhere keyword. |
+| `&{SUITE METADATA}` | The free metadata of the current test suite. Can be set using `Set Suite Metadata`{.name} keyword. | Everywhere |
+| `${SUITE STATUS}` | The status of the current test suite, either PASS or FAIL. | [Suite teardown](suites.md#suite-setup-and-teardown) |
+| `${SUITE MESSAGE}` | The full message of the current test suite, including statistics. | [Suite teardown](suites.md#suite-setup-and-teardown) |
+| `${KEYWORD STATUS}` | The status of the current keyword, either PASS or FAIL. | [User keyword teardown](../execution/tests.md#user-keyword-teardown) |
+| `${KEYWORD MESSAGE}` | The possible error message of the current keyword. | [User keyword teardown](../execution/tests.md#user-keyword-teardown) |
+| `${LOG LEVEL}` | Current [log level](../execution/results/index.md#log-levels). | Everywhere |
+| `${OUTPUT DIR}` | An absolute path to the [output directory](../execution/results/index.md#output-directory) as a string. | Everywhere |
+| `${OUTPUT FILE}` | An absolute path to the [output file](../execution/results/index.md#output-file) as a string or a string `NONE` if the output file is not created. | Everywhere |
+| `${LOG FILE}` | An absolute path to the [log file](../execution/results/index.md#log-file) as a string or a string `NONE` if the log file is not created. | Everywhere |
+| `${REPORT FILE}` | An absolute path to the [report file](../execution/results/index.md#report-file) as a string or a string `NONE` if the report file is not created. | Everywhere |
+| `${DEBUG FILE}` | An absolute path to the [debug file](../execution/results/index.md#debug-file) as a string or a string `NONE` if the debug file is not created. | Everywhere |
+| `&{OPTIONS}` | A dictionary exposing command line options. The dictionary keys match the command line options and can be accessed both like `${OPTIONS}[key]` and `${OPTIONS.key}`. Available options:<br>- `${OPTIONS.exclude}` (`--exclude`{.option}) - `${OPTIONS.include}` (`--include`{.option}) - `${OPTIONS.skip}` (`--skip`{.option}) - `${OPTIONS.skip_on_failure}` (`--skip-on-failure`{.option}) - `${OPTIONS.console_width}` (integer, `--console-width`{.option}) - `${OPTIONS.rpa}` (boolean, `--rpa`{.option})<br>`${OPTIONS}` itself was added in RF 5.0, `${OPTIONS.console_width}` in RF 7.1 and `${OPTIONS.rpa}` in RF 7.3. More options can be exposed later. | Everywhere |
 
 Suite related variables `${SUITE SOURCE}`, `${SUITE NAME}`, `${SUITE DOCUMENTATION}`
 and `&{SUITE METADATA}` as well as options related to command line options like
