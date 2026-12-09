@@ -83,9 +83,10 @@ class DynamicExample:
 
     @keyword
     def keyword_method(self):
-        .<a id="setting-custom-name-running-dynamic-keywords"></a>
+        ...
 ```
 
+<a id="setting-custom-name-running-dynamic-keywords"></a>
 <a id="running-dynamic-keywords"></a>
 ## Running keywords
 
