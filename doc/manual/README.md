@@ -119,10 +119,11 @@ links to it. The plugin must stay the last one in `properdocs.yml`.
   asking to print again.
 - `print/version.py` provides the Robot Framework version for the cover and,
   through `overrides/main.html`, for the page footer of any printout.
-- `print/section_pages.py` prints section index pages, which the plugin would
-  drop ([upstream issue](https://github.com/timvink/mkdocs-print-site-plugin/issues/177)),
-  adds each chapter's contents and the links back to the contents. It replaces
-  internal methods of the plugin's `Renderer`.
+- `print/section_pages.py` adds each chapter's contents to the end of its
+  section index page and the links back to the contents. The plugin prints
+  section index pages itself since 3.0.1
+  ([upstream issue](https://github.com/timvink/mkdocs-print-site-plugin/issues/177)).
+  The hook wraps internal methods of the plugin's `Renderer`.
 - `print/site_navigation.py` removes the style the plugin adds to hide the
   tabs, search and navigation sidebar, so the print page looks like the other
   pages. It fails the build if the plugin no longer adds that style. It also
