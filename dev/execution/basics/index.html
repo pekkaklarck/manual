@@ -11935,7 +11935,7 @@ like in this example:</p>
 </span><span id="line-22-2"><a id="example-22-2" name="example-22-2"></a>
 </span><span id="line-22-3"><a id="example-22-3" name="example-22-3"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-22-4"><a id="example-22-4" name="example-22-4"></a><span class="gu">Example</span>
-</span><span id="line-22-5"><a id="example-22-5" name="example-22-5"></a><span class="p">    </span><span class="nf">Log to console</span><span class="p">    </span><span class="s">Executing!</span>
+</span><span id="line-22-5"><a id="example-22-5" name="example-22-5"></a><span class="w">    </span><span class="nf">Log to console</span><span class="w">    </span><span class="s">Executing!</span>
 </span></code></pre></div></td></tr></table></div>
 <p>If the above content would be in a file <code class="file">example.robot</code> and that file
 would be executable, it could be executed from the command line like below.
@@ -11994,7 +11994,7 @@ redirected during keyword execution. Instead, you can use the following:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-25-1"><a id="example-25-1" name="example-25-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pdb</span><span class="p">;</span> <span class="n">pdb</span><span class="o">.</span><span class="n">Pdb</span><span class="p">(</span><span class="n">stdout</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">__stdout__</span><span class="p">)</span><span class="o">.</span><span class="n">set_trace</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
 <p>from within a python library or alternatively:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-26-1"><a id="example-26-1" name="example-26-1"></a><span class="c">Evaluate</span><span class="p">    </span><span class="c">pdb.Pdb(stdout=sys.__stdout__).set_trace()</span><span class="p">    </span><span class="c">modules=sys, pdb</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-26-1"><a id="example-26-1" name="example-26-1"></a><span class="nf">Evaluate</span><span class="w">    </span><span class="s">pdb.Pdb(stdout=sys.__stdout__).set_trace()</span><span class="w">    </span><span class="s">modules=sys, pdb</span>
 </span></code></pre></div></td></tr></table></div>
 <p>can be used directly in a test case.</p>
 

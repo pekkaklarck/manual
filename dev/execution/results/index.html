@@ -11828,11 +11828,11 @@ content is not written to the output file at all, and thus cannot be accessed at
 <span class="normal"><a href="#example-13-6">6</a></span>
 <span class="normal"><a href="#example-13-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-13-1"><a id="example-13-1" name="example-13-1"></a><span class="gh">*** Keywords ***</span>
 </span><span id="line-13-2"><a id="example-13-2" name="example-13-2"></a><span class="gu">Example</span>
-</span><span id="line-13-3"><a id="example-13-3" name="example-13-3"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:flatten</span>
-</span><span id="line-13-4"><a id="example-13-4" name="example-13-4"></a><span class="p">    </span><span class="nf">Log</span><span class="p">    </span><span class="s">Keywords and the loop are removed, but logged messages are preserved.</span>
-</span><span id="line-13-5"><a id="example-13-5" name="example-13-5"></a><span class="p">    </span><span class="nf">FOR</span><span class="p">     ${</span><span class="nv">i</span><span class="p">}     </span><span class="s">IN RANGE</span><span class="p">     </span><span class="s">1</span><span class="p">    </span><span class="s">101</span>
-</span><span id="line-13-6"><a id="example-13-6" name="example-13-6"></a><span class="p">         </span><span class="nf">Log</span><span class="p">    </span><span class="s">Iteration </span><span class="p">${</span><span class="nv">i</span><span class="p">}</span><span class="s">/100.</span>
-</span><span id="line-13-7"><a id="example-13-7" name="example-13-7"></a><span class="p">    </span><span class="nf">END</span>
+</span><span id="line-13-3"><a id="example-13-3" name="example-13-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:flatten</span>
+</span><span id="line-13-4"><a id="example-13-4" name="example-13-4"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="s">Keywords and the loop are removed, but logged messages are preserved.</span>
+</span><span id="line-13-5"><a id="example-13-5" name="example-13-5"></a><span class="w">    </span><span class="k">FOR</span><span class="w">     </span><span class="p">${</span><span class="nv">i</span><span class="p">}</span><span class="w">     </span><span class="k">IN RANGE</span><span class="w">     </span><span class="s">1</span><span class="w">    </span><span class="s">101</span>
+</span><span id="line-13-6"><a id="example-13-6" name="example-13-6"></a><span class="w">         </span><span class="nf">Log</span><span class="w">    </span><span class="s">Iteration </span><span class="p">${</span><span class="nv">i</span><span class="p">}</span><span class="s">/100.</span>
+</span><span id="line-13-7"><a id="example-13-7" name="example-13-7"></a><span class="w">    </span><span class="k">END</span>
 </span></code></pre></div></td></tr></table></div>
 <h2 id="automatically-expanding-keywords">Automatically expanding keywords<a class="headerlink" href="#automatically-expanding-keywords" title="Permanent link">&para;</a></h2>
 <p>Keywords that have passed are closed in the log file by default. Thus information

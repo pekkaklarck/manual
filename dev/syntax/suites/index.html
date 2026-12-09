@@ -10722,19 +10722,19 @@ and <code class="setting">Test Timeout</code>, respectively, that can be used wh
 <span class="normal"><a href="#example-0-12">12</a></span>
 <span class="normal"><a href="#example-0-13">13</a></span>
 <span class="normal"><a href="#example-0-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Documentation</span><span class="p">    </span><span class="s">Example suite</span>
-</span><span id="line-0-3"><a id="example-0-3" name="example-0-3"></a><span class="kn">Suite Setup</span><span class="p">      </span><span class="nf">Do Something</span><span class="p">    ${</span><span class="nv">MESSAGE</span><span class="p">}</span>
-</span><span id="line-0-4"><a id="example-0-4" name="example-0-4"></a><span class="err">Test Tags</span><span class="p">        </span><span class="s">example</span>
-</span><span id="line-0-5"><a id="example-0-5" name="example-0-5"></a><span class="kn">Library</span><span class="p">          </span><span class="nn">SomeLibrary</span>
+</span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Documentation</span><span class="w">    </span><span class="sd">Example suite</span>
+</span><span id="line-0-3"><a id="example-0-3" name="example-0-3"></a><span class="kn">Suite Setup</span><span class="w">      </span><span class="nf">Do Something</span><span class="w">    </span><span class="p">${</span><span class="nv">MESSAGE</span><span class="p">}</span>
+</span><span id="line-0-4"><a id="example-0-4" name="example-0-4"></a><span class="kn">Test Tags</span><span class="w">        </span><span class="nt">example</span>
+</span><span id="line-0-5"><a id="example-0-5" name="example-0-5"></a><span class="kn">Library</span><span class="w">          </span><span class="nn">SomeLibrary</span>
 </span><span id="line-0-6"><a id="example-0-6" name="example-0-6"></a>
 </span><span id="line-0-7"><a id="example-0-7" name="example-0-7"></a><span class="gh">*** Variables ***</span>
-</span><span id="line-0-8"><a id="example-0-8" name="example-0-8"></a><span class="p">${</span><span class="nv">MESSAGE</span><span class="p">}       </span><span class="s">Hello, world!</span>
+</span><span id="line-0-8"><a id="example-0-8" name="example-0-8"></a><span class="p">${</span><span class="nv">MESSAGE</span><span class="p">}</span><span class="w">       </span><span class="s">Hello, world!</span>
 </span><span id="line-0-9"><a id="example-0-9" name="example-0-9"></a>
 </span><span id="line-0-10"><a id="example-0-10" name="example-0-10"></a><span class="gh">*** Keywords ***</span>
 </span><span id="line-0-11"><a id="example-0-11" name="example-0-11"></a><span class="gu">Do Something</span>
-</span><span id="line-0-12"><a id="example-0-12" name="example-0-12"></a><span class="p">    [</span><span class="kn">Arguments</span><span class="p">]    ${</span><span class="nv">args</span><span class="p">}</span>
-</span><span id="line-0-13"><a id="example-0-13" name="example-0-13"></a><span class="p">    </span><span class="nf">Some Keyword</span><span class="p">    ${</span><span class="nv">arg</span><span class="p">}</span>
-</span><span id="line-0-14"><a id="example-0-14" name="example-0-14"></a><span class="p">    </span><span class="nf">Another Keyword</span>
+</span><span id="line-0-12"><a id="example-0-12" name="example-0-12"></a><span class="w">    </span><span class="p">[</span><span class="kn">Arguments</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">args</span><span class="p">}</span>
+</span><span id="line-0-13"><a id="example-0-13" name="example-0-13"></a><span class="w">    </span><span class="nf">Some Keyword</span><span class="w">    </span><span class="p">${</span><span class="nv">arg</span><span class="p">}</span>
+</span><span id="line-0-14"><a id="example-0-14" name="example-0-14"></a><span class="w">    </span><span class="nf">Another Keyword</span>
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -10760,7 +10760,7 @@ the former is executed before the latter.</p>
 to a suite by using the <code class="setting">Name</code> setting in the Setting section:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a><span class="err">Name</span><span class="p">            </span><span class="s">Custom suite name</span>
+</span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a><span class="kn">Name</span><span class="w">            </span><span class="s">Custom suite name</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The name of the top-level suite <a href="../../execution/configuration/#setting-suite-name">can be overridden</a> from the command line with
 the <code class="option">--name</code> option.</p>
@@ -10774,8 +10774,8 @@ see the <a href="../../appendix/doc_format/#documentation-formatting">Documentat
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a><span class="kn">Documentation</span><span class="p">    </span><span class="s">An example suite documentation with *some* _formatting_.</span>
-</span><span id="line-2-3"><a id="example-2-3" name="example-2-3"></a><span class="p">...              </span><span class="s">Long documentation can be split into multiple lines.</span>
+</span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a><span class="kn">Documentation</span><span class="w">    </span><span class="sd">An example suite documentation with *some* _formatting_.</span>
+</span><span id="line-2-3"><a id="example-2-3" name="example-2-3"></a><span class="p">...</span><span class="w">              </span><span class="sd">Long documentation can be split into multiple lines.</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The documentation of the top-level suite <a href="../../execution/configuration/#setting-suite-documentation">can be overridden</a> from
 the command line with the <code class="option">--doc</code> option.</p>
@@ -10794,12 +10794,12 @@ that longer values can be <a href="../data/#dividing-data-to-several-rows">split
 <span class="normal"><a href="#example-3-5">5</a></span>
 <span class="normal"><a href="#example-3-6">6</a></span>
 <span class="normal"><a href="#example-3-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-3-2"><a id="example-3-2" name="example-3-2"></a><span class="kn">Metadata</span><span class="p">        </span><span class="s">Version</span><span class="p">            </span><span class="s">2.0</span>
-</span><span id="line-3-3"><a id="example-3-3" name="example-3-3"></a><span class="kn">Metadata</span><span class="p">        </span><span class="s">Robot Framework</span><span class="p">    </span><span class="s">https://robotframework.org</span>
-</span><span id="line-3-4"><a id="example-3-4" name="example-3-4"></a><span class="kn">Metadata</span><span class="p">        </span><span class="s">Platform</span><span class="p">           ${</span><span class="nv">PLATFORM</span><span class="p">}</span>
-</span><span id="line-3-5"><a id="example-3-5" name="example-3-5"></a><span class="kn">Metadata</span><span class="p">        </span><span class="s">Longer Value</span>
-</span><span id="line-3-6"><a id="example-3-6" name="example-3-6"></a><span class="p">...             </span><span class="s">Longer metadata values can be split into multiple</span>
-</span><span id="line-3-7"><a id="example-3-7" name="example-3-7"></a><span class="p">...             </span><span class="s">rows. Also *simple* _formatting_ is supported.</span>
+</span><span id="line-3-2"><a id="example-3-2" name="example-3-2"></a><span class="kn">Metadata</span><span class="w">        </span><span class="na">Version</span><span class="w">            </span><span class="s">2.0</span>
+</span><span id="line-3-3"><a id="example-3-3" name="example-3-3"></a><span class="kn">Metadata</span><span class="w">        </span><span class="na">Robot Framework</span><span class="w">    </span><span class="s">https://robotframework.org</span>
+</span><span id="line-3-4"><a id="example-3-4" name="example-3-4"></a><span class="kn">Metadata</span><span class="w">        </span><span class="na">Platform</span><span class="w">           </span><span class="p">${</span><span class="nv">PLATFORM</span><span class="p">}</span>
+</span><span id="line-3-5"><a id="example-3-5" name="example-3-5"></a><span class="kn">Metadata</span><span class="w">        </span><span class="na">Longer Value</span>
+</span><span id="line-3-6"><a id="example-3-6" name="example-3-6"></a><span class="p">...</span><span class="w">             </span><span class="s">Longer metadata values can be split into multiple</span>
+</span><span id="line-3-7"><a id="example-3-7" name="example-3-7"></a><span class="p">...</span><span class="w">             </span><span class="s">rows. Also *simple* _formatting_ is supported.</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The free metadata of the top-level suite <a href="../../execution/configuration/#setting-free-suite-metadata">can be set</a> from
 the command line with the <code class="option">--metadata</code> option.</p>

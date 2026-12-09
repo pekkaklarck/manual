@@ -11414,18 +11414,18 @@ during execution.</p>
 <span class="normal"><a href="#example-2-11">11</a></span>
 <span class="normal"><a href="#example-2-12">12</a></span>
 <span class="normal"><a href="#example-2-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a><span class="gh">*** Variables ***</span>
-</span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a><span class="p">${</span><span class="nv">SKIP</span><span class="p">}           </span><span class="s">robot:skip</span>
+</span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a><span class="p">${</span><span class="nv">SKIP</span><span class="p">}</span><span class="w">           </span><span class="s">robot:skip</span>
 </span><span id="line-2-3"><a id="example-2-3" name="example-2-3"></a>
 </span><span id="line-2-4"><a id="example-2-4" name="example-2-4"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-2-5"><a id="example-2-5" name="example-2-5"></a><span class="gu">Literal</span>
-</span><span id="line-2-6"><a id="example-2-6" name="example-2-6"></a><span class="p">   [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Unconditionally skipped.</span>
-</span><span id="line-2-7"><a id="example-2-7" name="example-2-7"></a><span class="p">   [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:skip</span>
-</span><span id="line-2-8"><a id="example-2-8" name="example-2-8"></a><span class="p">   </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is not executed</span>
+</span><span id="line-2-6"><a id="example-2-6" name="example-2-6"></a><span class="w">   </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Unconditionally skipped.</span>
+</span><span id="line-2-7"><a id="example-2-7" name="example-2-7"></a><span class="w">   </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:skip</span>
+</span><span id="line-2-8"><a id="example-2-8" name="example-2-8"></a><span class="w">   </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is not executed</span>
 </span><span id="line-2-9"><a id="example-2-9" name="example-2-9"></a>
 </span><span id="line-2-10"><a id="example-2-10" name="example-2-10"></a><span class="gu">As variable</span>
-</span><span id="line-2-11"><a id="example-2-11" name="example-2-11"></a><span class="p">   [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Skipped unless </span><span class="p">${</span><span class="nv">SKIP</span><span class="p">}</span><span class="s"> is set to a different value.</span>
-</span><span id="line-2-12"><a id="example-2-12" name="example-2-12"></a><span class="p">   [</span><span class="kn">Tags</span><span class="p">]    ${</span><span class="nv">SKIP</span><span class="p">}</span>
-</span><span id="line-2-13"><a id="example-2-13" name="example-2-13"></a><span class="p">   </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is not executed by default</span>
+</span><span id="line-2-11"><a id="example-2-11" name="example-2-11"></a><span class="w">   </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Skipped unless </span><span class="p">${</span><span class="nv">SKIP</span><span class="p">}</span><span class="sd"> is set to a different value.</span>
+</span><span id="line-2-12"><a id="example-2-12" name="example-2-12"></a><span class="w">   </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">SKIP</span><span class="p">}</span>
+</span><span id="line-2-13"><a id="example-2-13" name="example-2-13"></a><span class="w">   </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is not executed by default</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The difference between <code class="option">--skip</code> and <code class="option">--exclude</code> is that with
 the latter tests are <a href="../configuration/#by-tag-names">omitted from the execution altogether</a> and they will not
@@ -11481,8 +11481,8 @@ achieve the same effect as above:</p>
 <span class="normal"><a href="#example-4-3">3</a></span>
 <span class="normal"><a href="#example-4-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-4-2"><a id="example-4-2" name="example-4-2"></a><span class="gu">Example</span>
-</span><span id="line-4-3"><a id="example-4-3" name="example-4-3"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:skip-on-failure</span>
-</span><span id="line-4-4"><a id="example-4-4" name="example-4-4"></a><span class="p">    </span><span class="nf">Fail</span><span class="p">      </span><span class="s">this test will be marked as skipped instead of failed</span>
+</span><span id="line-4-3"><a id="example-4-3" name="example-4-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:skip-on-failure</span>
+</span><span id="line-4-4"><a id="example-4-4" name="example-4-4"></a><span class="w">    </span><span class="nf">Fail</span><span class="w">      </span><span class="s">this test will be marked as skipped instead of failed</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The motivation for this functionality is allowing execution of tests that are not yet
 ready or that are testing a functionality that is not yet ready. Instead of such tests
@@ -11549,9 +11549,9 @@ the execution ends normally if there are non-continuable failures.</p>
 <span class="normal"><a href="#example-5-4">4</a></span>
 <span class="normal"><a href="#example-5-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-5-1"><a id="example-5-1" name="example-5-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-5-2"><a id="example-5-2" name="example-5-2"></a><span class="gu">Continue with templates</span>
-</span><span id="line-5-3"><a id="example-5-3" name="example-5-3"></a><span class="p">    [</span><span class="kn">Template</span><span class="p">]    </span><span class="nf">Should be Equal</span>
-</span><span id="line-5-4"><a id="example-5-4" name="example-5-4"></a><span class="p">    </span><span class="s">this</span><span class="p">    </span><span class="s">fails</span>
-</span><span id="line-5-5"><a id="example-5-5" name="example-5-5"></a><span class="p">    </span><span class="s">this</span><span class="p">    </span><span class="s">is run</span>
+</span><span id="line-5-3"><a id="example-5-3" name="example-5-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Template</span><span class="p">]</span><span class="w">    </span><span class="nf">Should be Equal</span>
+</span><span id="line-5-4"><a id="example-5-4" name="example-5-4"></a><span class="w">    </span><span class="s">this</span><span class="w">    </span><span class="s">fails</span>
+</span><span id="line-5-5"><a id="example-5-5" name="example-5-5"></a><span class="w">    </span><span class="s">this</span><span class="w">    </span><span class="s">is run</span>
 </span></code></pre></div></td></tr></table></div>
 <p>If this behavior is not desired, the special <code>robot:stop-on-failure</code> and
 <code>robot:recursive-stop-on-failure</code> tags can be used to <a href="#disabling-continue-on-failure-using-tags">disable it</a>.</p>
@@ -11589,8 +11589,8 @@ originating from library keywords discussed above.</p>
 <span class="normal"><a href="#example-7-3">3</a></span>
 <span class="normal"><a href="#example-7-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-7-2"><a id="example-7-2" name="example-7-2"></a><span class="gu">Example</span>
-</span><span id="line-7-3"><a id="example-7-3" name="example-7-3"></a><span class="p">    </span><span class="nf">Run Keyword and Continue on Failure</span><span class="p">    </span><span class="s">Should be Equal</span><span class="p">    </span><span class="s">1</span><span class="p">    </span><span class="s">2</span>
-</span><span id="line-7-4"><a id="example-7-4" name="example-7-4"></a><span class="p">    </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is executed but test fails in the end</span>
+</span><span id="line-7-3"><a id="example-7-3" name="example-7-3"></a><span class="w">    </span><span class="nf">Run Keyword and Continue on Failure</span><span class="w">    </span><span class="s">Should be Equal</span><span class="w">    </span><span class="s">1</span><span class="w">    </span><span class="s">2</span>
+</span><span id="line-7-4"><a id="example-7-4" name="example-7-4"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is executed but test fails in the end</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="enabling-continue-on-failure-using-tags">Enabling continue-on-failure using tags<a class="headerlink" href="#enabling-continue-on-failure-using-tags" title="Permanent link">&para;</a></h3>
 <p>All keywords executed as part of test cases or user keywords which are
@@ -11616,23 +11616,23 @@ by default. For example, the following two tests behave identically:</p>
 <span class="normal"><a href="#example-8-18">18</a></span>
 <span class="normal"><a href="#example-8-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-8-1"><a id="example-8-1" name="example-8-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-8-2"><a id="example-8-2" name="example-8-2"></a><span class="gu">Test 1</span>
-</span><span id="line-8-3"><a id="example-8-3" name="example-8-3"></a><span class="p">    </span><span class="nf">Run Keyword and Continue on Failure</span><span class="p">    </span><span class="s">Should be Equal</span><span class="p">    </span><span class="s">1</span><span class="p">    </span><span class="s">2</span>
-</span><span id="line-8-4"><a id="example-8-4" name="example-8-4"></a><span class="p">    </span><span class="nf">User Keyword 1</span>
+</span><span id="line-8-3"><a id="example-8-3" name="example-8-3"></a><span class="w">    </span><span class="nf">Run Keyword and Continue on Failure</span><span class="w">    </span><span class="s">Should be Equal</span><span class="w">    </span><span class="s">1</span><span class="w">    </span><span class="s">2</span>
+</span><span id="line-8-4"><a id="example-8-4" name="example-8-4"></a><span class="w">    </span><span class="nf">User Keyword 1</span>
 </span><span id="line-8-5"><a id="example-8-5" name="example-8-5"></a>
 </span><span id="line-8-6"><a id="example-8-6" name="example-8-6"></a><span class="gu">Test 2</span>
-</span><span id="line-8-7"><a id="example-8-7" name="example-8-7"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:continue-on-failure</span>
-</span><span id="line-8-8"><a id="example-8-8" name="example-8-8"></a><span class="p">    </span><span class="nf">Should be Equal</span><span class="p">    </span><span class="s">1</span><span class="p">    </span><span class="s">2</span>
-</span><span id="line-8-9"><a id="example-8-9" name="example-8-9"></a><span class="p">    </span><span class="nf">User Keyword 2</span>
+</span><span id="line-8-7"><a id="example-8-7" name="example-8-7"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:continue-on-failure</span>
+</span><span id="line-8-8"><a id="example-8-8" name="example-8-8"></a><span class="w">    </span><span class="nf">Should be Equal</span><span class="w">    </span><span class="s">1</span><span class="w">    </span><span class="s">2</span>
+</span><span id="line-8-9"><a id="example-8-9" name="example-8-9"></a><span class="w">    </span><span class="nf">User Keyword 2</span>
 </span><span id="line-8-10"><a id="example-8-10" name="example-8-10"></a>
 </span><span id="line-8-11"><a id="example-8-11" name="example-8-11"></a><span class="gh">*** Keywords ***</span>
 </span><span id="line-8-12"><a id="example-8-12" name="example-8-12"></a><span class="gu">User Keyword 1</span>
-</span><span id="line-8-13"><a id="example-8-13" name="example-8-13"></a><span class="p">    </span><span class="nf">Run Keyword and Continue on Failure</span><span class="p">    </span><span class="s">Should be Equal</span><span class="p">    </span><span class="s">3</span><span class="p">    </span><span class="s">4</span>
-</span><span id="line-8-14"><a id="example-8-14" name="example-8-14"></a><span class="p">    </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is executed</span>
+</span><span id="line-8-13"><a id="example-8-13" name="example-8-13"></a><span class="w">    </span><span class="nf">Run Keyword and Continue on Failure</span><span class="w">    </span><span class="s">Should be Equal</span><span class="w">    </span><span class="s">3</span><span class="w">    </span><span class="s">4</span>
+</span><span id="line-8-14"><a id="example-8-14" name="example-8-14"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is executed</span>
 </span><span id="line-8-15"><a id="example-8-15" name="example-8-15"></a>
 </span><span id="line-8-16"><a id="example-8-16" name="example-8-16"></a><span class="gu">User Keyword 2</span>
-</span><span id="line-8-17"><a id="example-8-17" name="example-8-17"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:continue-on-failure</span>
-</span><span id="line-8-18"><a id="example-8-18" name="example-8-18"></a><span class="p">    </span><span class="nf">Should be Equal</span><span class="p">    </span><span class="s">3</span><span class="p">    </span><span class="s">4</span>
-</span><span id="line-8-19"><a id="example-8-19" name="example-8-19"></a><span class="p">    </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is executed</span>
+</span><span id="line-8-17"><a id="example-8-17" name="example-8-17"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:continue-on-failure</span>
+</span><span id="line-8-18"><a id="example-8-18" name="example-8-18"></a><span class="w">    </span><span class="nf">Should be Equal</span><span class="w">    </span><span class="s">3</span><span class="w">    </span><span class="s">4</span>
+</span><span id="line-8-19"><a id="example-8-19" name="example-8-19"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is executed</span>
 </span></code></pre></div></td></tr></table></div>
 <p>These tags also affect the continue-on-failure mode with different <a href="../../syntax/control/#control-structures">control
 structures</a>. For example, the below test case will execute the
@@ -11644,10 +11644,10 @@ structures</a>. For example, the below test case will execute the
 <span class="normal"><a href="#example-9-5">5</a></span>
 <span class="normal"><a href="#example-9-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-9-1"><a id="example-9-1" name="example-9-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-9-2"><a id="example-9-2" name="example-9-2"></a><span class="gu">Example</span>
-</span><span id="line-9-3"><a id="example-9-3" name="example-9-3"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:continue-on-failure</span>
-</span><span id="line-9-4"><a id="example-9-4" name="example-9-4"></a><span class="p">    </span><span class="nf">FOR</span><span class="p">    ${</span><span class="nv">index</span><span class="p">}    </span><span class="s">IN RANGE</span><span class="p">    </span><span class="s">10</span>
-</span><span id="line-9-5"><a id="example-9-5" name="example-9-5"></a><span class="p">        </span><span class="nf">Do Something</span>
-</span><span id="line-9-6"><a id="example-9-6" name="example-9-6"></a><span class="p">    </span><span class="nf">END</span>
+</span><span id="line-9-3"><a id="example-9-3" name="example-9-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:continue-on-failure</span>
+</span><span id="line-9-4"><a id="example-9-4" name="example-9-4"></a><span class="w">    </span><span class="k">FOR</span><span class="w">    </span><span class="p">${</span><span class="nv">index</span><span class="p">}</span><span class="w">    </span><span class="k">IN RANGE</span><span class="w">    </span><span class="s">10</span>
+</span><span id="line-9-5"><a id="example-9-5" name="example-9-5"></a><span class="w">        </span><span class="nf">Do Something</span>
+</span><span id="line-9-6"><a id="example-9-6" name="example-9-6"></a><span class="w">    </span><span class="k">END</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Setting <code>robot:continue-on-failure</code> within a test case or a user keyword
 will not propagate the continue-on-failure behavior into user keywords
@@ -11671,20 +11671,20 @@ keywords in the following example are executed:</p>
 <span class="normal"><a href="#example-10-15">15</a></span>
 <span class="normal"><a href="#example-10-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-10-1"><a id="example-10-1" name="example-10-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-10-2"><a id="example-10-2" name="example-10-2"></a><span class="gu">Example</span>
-</span><span id="line-10-3"><a id="example-10-3" name="example-10-3"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:recursive-continue-on-failure</span>
-</span><span id="line-10-4"><a id="example-10-4" name="example-10-4"></a><span class="p">    </span><span class="nf">Should be Equal</span><span class="p">    </span><span class="s">1</span><span class="p">    </span><span class="s">2</span>
-</span><span id="line-10-5"><a id="example-10-5" name="example-10-5"></a><span class="p">    </span><span class="nf">User Keyword 1</span>
-</span><span id="line-10-6"><a id="example-10-6" name="example-10-6"></a><span class="p">    </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is executed</span>
+</span><span id="line-10-3"><a id="example-10-3" name="example-10-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:recursive-continue-on-failure</span>
+</span><span id="line-10-4"><a id="example-10-4" name="example-10-4"></a><span class="w">    </span><span class="nf">Should be Equal</span><span class="w">    </span><span class="s">1</span><span class="w">    </span><span class="s">2</span>
+</span><span id="line-10-5"><a id="example-10-5" name="example-10-5"></a><span class="w">    </span><span class="nf">User Keyword 1</span>
+</span><span id="line-10-6"><a id="example-10-6" name="example-10-6"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is executed</span>
 </span><span id="line-10-7"><a id="example-10-7" name="example-10-7"></a>
 </span><span id="line-10-8"><a id="example-10-8" name="example-10-8"></a><span class="gh">*** Keywords ***</span>
 </span><span id="line-10-9"><a id="example-10-9" name="example-10-9"></a><span class="gu">User Keyword 1</span>
-</span><span id="line-10-10"><a id="example-10-10" name="example-10-10"></a><span class="p">    </span><span class="nf">Should be Equal</span><span class="p">    </span><span class="s">3</span><span class="p">    </span><span class="s">4</span>
-</span><span id="line-10-11"><a id="example-10-11" name="example-10-11"></a><span class="p">    </span><span class="nf">User Keyword 2</span>
-</span><span id="line-10-12"><a id="example-10-12" name="example-10-12"></a><span class="p">    </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is executed</span>
+</span><span id="line-10-10"><a id="example-10-10" name="example-10-10"></a><span class="w">    </span><span class="nf">Should be Equal</span><span class="w">    </span><span class="s">3</span><span class="w">    </span><span class="s">4</span>
+</span><span id="line-10-11"><a id="example-10-11" name="example-10-11"></a><span class="w">    </span><span class="nf">User Keyword 2</span>
+</span><span id="line-10-12"><a id="example-10-12" name="example-10-12"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is executed</span>
 </span><span id="line-10-13"><a id="example-10-13" name="example-10-13"></a>
 </span><span id="line-10-14"><a id="example-10-14" name="example-10-14"></a><span class="gu">User Keyword 2</span>
-</span><span id="line-10-15"><a id="example-10-15" name="example-10-15"></a><span class="p">    </span><span class="nf">Should be Equal</span><span class="p">    </span><span class="s">5</span><span class="p">    </span><span class="s">6</span>
-</span><span id="line-10-16"><a id="example-10-16" name="example-10-16"></a><span class="p">    </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is executed</span>
+</span><span id="line-10-15"><a id="example-10-15" name="example-10-15"></a><span class="w">    </span><span class="nf">Should be Equal</span><span class="w">    </span><span class="s">5</span><span class="w">    </span><span class="s">6</span>
+</span><span id="line-10-16"><a id="example-10-16" name="example-10-16"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is executed</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Setting <code>robot:continue-on-failure</code> or <code>robot:recursive-continue-on-failure</code> in a
 test case does NOT alter the behavior of a failure in the keyword(s) executed
@@ -11723,25 +11723,25 @@ when <a href="#enabling-continue-on-failure-using-tags">continue-on-failure has 
 <span class="normal"><a href="#example-11-20">20</a></span>
 <span class="normal"><a href="#example-11-21">21</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-11-1"><a id="example-11-1" name="example-11-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-11-2"><a id="example-11-2" name="example-11-2"></a><span class="gu">Disable continue-in-failure set using tags</span>
-</span><span id="line-11-3"><a id="example-11-3" name="example-11-3"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:recursive-continue-on-failure</span>
-</span><span id="line-11-4"><a id="example-11-4" name="example-11-4"></a><span class="p">    </span><span class="nf">Keyword</span>
-</span><span id="line-11-5"><a id="example-11-5" name="example-11-5"></a><span class="p">    </span><span class="nf">Keyword</span><span class="p">    </span><span class="c"># This is executed</span>
+</span><span id="line-11-3"><a id="example-11-3" name="example-11-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:recursive-continue-on-failure</span>
+</span><span id="line-11-4"><a id="example-11-4" name="example-11-4"></a><span class="w">    </span><span class="nf">Keyword</span>
+</span><span id="line-11-5"><a id="example-11-5" name="example-11-5"></a><span class="w">    </span><span class="nf">Keyword</span><span class="w">    </span><span class="c"># This is executed</span>
 </span><span id="line-11-6"><a id="example-11-6" name="example-11-6"></a>
 </span><span id="line-11-7"><a id="example-11-7" name="example-11-7"></a><span class="gu">Disable continue-in-failure in teardown</span>
-</span><span id="line-11-8"><a id="example-11-8" name="example-11-8"></a><span class="p">    </span><span class="nf">No Operation</span>
-</span><span id="line-11-9"><a id="example-11-9" name="example-11-9"></a><span class="p">    [</span><span class="kn">Teardown</span><span class="p">]    </span><span class="nf">Keyword</span>
+</span><span id="line-11-8"><a id="example-11-8" name="example-11-8"></a><span class="w">    </span><span class="nf">No Operation</span>
+</span><span id="line-11-9"><a id="example-11-9" name="example-11-9"></a><span class="w">    </span><span class="p">[</span><span class="kn">Teardown</span><span class="p">]</span><span class="w">    </span><span class="nf">Keyword</span>
 </span><span id="line-11-10"><a id="example-11-10" name="example-11-10"></a>
 </span><span id="line-11-11"><a id="example-11-11" name="example-11-11"></a><span class="gu">Disable continue-in-failure with templates</span>
-</span><span id="line-11-12"><a id="example-11-12" name="example-11-12"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:stop-on-failure</span>
-</span><span id="line-11-13"><a id="example-11-13" name="example-11-13"></a><span class="p">    [</span><span class="kn">Template</span><span class="p">]    </span><span class="nf">Should be Equal</span>
-</span><span id="line-11-14"><a id="example-11-14" name="example-11-14"></a><span class="p">    </span><span class="s">this</span><span class="p">    </span><span class="s">fails</span>
-</span><span id="line-11-15"><a id="example-11-15" name="example-11-15"></a><span class="p">    </span><span class="s">this</span><span class="p">    </span><span class="s">is not run</span>
+</span><span id="line-11-12"><a id="example-11-12" name="example-11-12"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:stop-on-failure</span>
+</span><span id="line-11-13"><a id="example-11-13" name="example-11-13"></a><span class="w">    </span><span class="p">[</span><span class="kn">Template</span><span class="p">]</span><span class="w">    </span><span class="nf">Should be Equal</span>
+</span><span id="line-11-14"><a id="example-11-14" name="example-11-14"></a><span class="w">    </span><span class="s">this</span><span class="w">    </span><span class="s">fails</span>
+</span><span id="line-11-15"><a id="example-11-15" name="example-11-15"></a><span class="w">    </span><span class="s">this</span><span class="w">    </span><span class="s">is not run</span>
 </span><span id="line-11-16"><a id="example-11-16" name="example-11-16"></a>
 </span><span id="line-11-17"><a id="example-11-17" name="example-11-17"></a><span class="gh">*** Keywords ***</span>
 </span><span id="line-11-18"><a id="example-11-18" name="example-11-18"></a><span class="gu">Keyword</span>
-</span><span id="line-11-19"><a id="example-11-19" name="example-11-19"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:stop-on-failure</span>
-</span><span id="line-11-20"><a id="example-11-20" name="example-11-20"></a><span class="p">    </span><span class="nf">Should be Equal</span><span class="p">    </span><span class="s">this</span><span class="p">    </span><span class="s">fails</span>
-</span><span id="line-11-21"><a id="example-11-21" name="example-11-21"></a><span class="p">    </span><span class="nf">Should be Equal</span><span class="p">    </span><span class="s">this</span><span class="p">    </span><span class="s">is not run</span>
+</span><span id="line-11-19"><a id="example-11-19" name="example-11-19"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:stop-on-failure</span>
+</span><span id="line-11-20"><a id="example-11-20" name="example-11-20"></a><span class="w">    </span><span class="nf">Should be Equal</span><span class="w">    </span><span class="s">this</span><span class="w">    </span><span class="s">fails</span>
+</span><span id="line-11-21"><a id="example-11-21" name="example-11-21"></a><span class="w">    </span><span class="nf">Should be Equal</span><span class="w">    </span><span class="s">this</span><span class="w">    </span><span class="s">is not run</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The <code>robot:stop-on-failure</code> tag affects only test cases and user keywords
 where it is used and does not propagate to user keywords they call nor to
@@ -11760,9 +11760,9 @@ example are run even though <code>robot:stop-on-failure</code> is used:</p>
 <span class="normal"><a href="#example-12-4">4</a></span>
 <span class="normal"><a href="#example-12-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-12-1"><a id="example-12-1" name="example-12-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-12-2"><a id="example-12-2" name="example-12-2"></a><span class="gu">Example</span>
-</span><span id="line-12-3"><a id="example-12-3" name="example-12-3"></a><span class="p">    [</span><span class="kn">Tags</span><span class="p">]    </span><span class="s">robot:stop-on-failure</span>
-</span><span id="line-12-4"><a id="example-12-4" name="example-12-4"></a><span class="p">    </span><span class="nf">Run Keyword and Continue on Failure</span><span class="p">    </span><span class="s">Should be Equal</span><span class="p">    </span><span class="s">1</span><span class="p">    </span><span class="s">2</span>
-</span><span id="line-12-5"><a id="example-12-5" name="example-12-5"></a><span class="p">    </span><span class="nf">Log</span><span class="p">    </span><span class="s">This is executed regardless the tag</span>
+</span><span id="line-12-3"><a id="example-12-3" name="example-12-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">robot:stop-on-failure</span>
+</span><span id="line-12-4"><a id="example-12-4" name="example-12-4"></a><span class="w">    </span><span class="nf">Run Keyword and Continue on Failure</span><span class="w">    </span><span class="s">Should be Equal</span><span class="w">    </span><span class="s">1</span><span class="w">    </span><span class="s">2</span>
+</span><span id="line-12-5"><a id="example-12-5" name="example-12-5"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="s">This is executed regardless the tag</span>
 </span></code></pre></div></td></tr></table></div>
 <p>If <code>robot:recursive-stop-on-failure</code> and <code>robot:continue-on-failure</code> are used
 together in the same test or keyword, execution is stopped in called keywords
@@ -11791,11 +11791,11 @@ handling failures:</p>
 <span class="normal"><a href="#example-13-6">6</a></span>
 <span class="normal"><a href="#example-13-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-13-1"><a id="example-13-1" name="example-13-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-13-2"><a id="example-13-2" name="example-13-2"></a><span class="gu">Example</span>
-</span><span id="line-13-3"><a id="example-13-3" name="example-13-3"></a><span class="p">    </span><span class="nf">TRY</span>
-</span><span id="line-13-4"><a id="example-13-4" name="example-13-4"></a><span class="p">        </span><span class="nf">Some Keyword</span>
-</span><span id="line-13-5"><a id="example-13-5" name="example-13-5"></a><span class="p">    </span><span class="nf">EXCEPT</span><span class="p">    </span><span class="s">Expected error message</span>
-</span><span id="line-13-6"><a id="example-13-6" name="example-13-6"></a><span class="p">        </span><span class="nf">Error Handler Keyword</span>
-</span><span id="line-13-7"><a id="example-13-7" name="example-13-7"></a><span class="p">    </span><span class="nf">END</span>
+</span><span id="line-13-3"><a id="example-13-3" name="example-13-3"></a><span class="w">    </span><span class="k">TRY</span>
+</span><span id="line-13-4"><a id="example-13-4" name="example-13-4"></a><span class="w">        </span><span class="nf">Some Keyword</span>
+</span><span id="line-13-5"><a id="example-13-5" name="example-13-5"></a><span class="w">    </span><span class="k">EXCEPT</span><span class="w">    </span><span class="s">Expected error message</span>
+</span><span id="line-13-6"><a id="example-13-6" name="example-13-6"></a><span class="w">        </span><span class="nf">Error Handler Keyword</span>
+</span><span id="line-13-7"><a id="example-13-7" name="example-13-7"></a><span class="w">    </span><span class="k">END</span>
 </span></code></pre></div></td></tr></table></div>
 <p>For more details see the separate <a href="../../syntax/control/#tryexcept-syntax">TRY/EXCEPT syntax</a> section.</p>
 <h3 id="builtin-keywords">BuiltIn keywords<a class="headerlink" href="#builtin-keywords" title="Permanent link">&para;</a></h3>

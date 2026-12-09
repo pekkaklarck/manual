@@ -10892,9 +10892,9 @@ and slashes are converted to backslashes on Windows.</p>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Variables</span><span class="p">    </span><span class="nn">myvariables.py</span>
-</span><span id="line-0-3"><a id="example-0-3" name="example-0-3"></a><span class="kn">Variables</span><span class="p">    </span><span class="nn">../data/variables.py</span>
-</span><span id="line-0-4"><a id="example-0-4" name="example-0-4"></a><span class="kn">Variables</span><span class="p">    ${</span><span class="nv">RESOURCES</span><span class="p">}</span><span class="nn">/common.yaml</span>
+</span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Variables</span><span class="w">    </span><span class="nn">myvariables.py</span>
+</span><span id="line-0-3"><a id="example-0-3" name="example-0-3"></a><span class="kn">Variables</span><span class="w">    </span><span class="nn">../data/variables.py</span>
+</span><span id="line-0-4"><a id="example-0-4" name="example-0-4"></a><span class="kn">Variables</span><span class="w">    </span><span class="p">${</span><span class="nv">RESOURCES</span><span class="p">}</span><span class="nn">/common.yaml</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Starting from Robot Framework 5.0, variable files implemented using Python
 can also be imported using the module name <a href="../libraries/#specifying-library-to-import">similarly as libraries</a>.
@@ -10903,16 +10903,16 @@ When using this approach, the module needs to be in the <a href="../../execution
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a><span class="kn">Variables</span><span class="p">    </span><span class="nn">myvariables</span>
-</span><span id="line-1-3"><a id="example-1-3" name="example-1-3"></a><span class="kn">Variables</span><span class="p">    </span><span class="nn">rootmodule.Variables</span>
+</span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a><span class="kn">Variables</span><span class="w">    </span><span class="nn">myvariables</span>
+</span><span id="line-1-3"><a id="example-1-3" name="example-1-3"></a><span class="kn">Variables</span><span class="w">    </span><span class="nn">rootmodule.Variables</span>
 </span></code></pre></div></td></tr></table></div>
 <p>If a <a href="#getting-variables-from-a-special-function">variable file accepts arguments</a>, they are specified after the path
 or name of the variable file to import:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a><span class="kn">Variables</span><span class="p">    </span><span class="nn">arguments.py</span><span class="p">    </span><span class="s">arg1</span><span class="p">    ${</span><span class="nv">ARG2</span><span class="p">}</span>
-</span><span id="line-2-3"><a id="example-2-3" name="example-2-3"></a><span class="kn">Variables</span><span class="p">    </span><span class="nn">arguments</span><span class="p">    </span><span class="s">argument</span>
+</span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a><span class="kn">Variables</span><span class="w">    </span><span class="nn">arguments.py</span><span class="w">    </span><span class="s">arg1</span><span class="w">    </span><span class="p">${</span><span class="nv">ARG2</span><span class="p">}</span>
+</span><span id="line-2-3"><a id="example-2-3" name="example-2-3"></a><span class="kn">Variables</span><span class="w">    </span><span class="nn">arguments</span><span class="w">    </span><span class="s">argument</span>
 </span></code></pre></div></td></tr></table></div>
 <p>All variables from a variable file are available in the test data file
 that imports it. If several variable files are imported and they
@@ -11015,14 +11015,14 @@ Variable section below.</p>
 <span class="normal"><a href="#example-8-7">7</a></span>
 <span class="normal"><a href="#example-8-8">8</a></span>
 <span class="normal"><a href="#example-8-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-8-1"><a id="example-8-1" name="example-8-1"></a><span class="gh">*** Variables ***</span>
-</span><span id="line-8-2"><a id="example-8-2" name="example-8-2"></a><span class="p">${</span><span class="nv">VARIABLE</span><span class="p">}            </span><span class="s">An example string</span>
-</span><span id="line-8-3"><a id="example-8-3" name="example-8-3"></a><span class="p">${</span><span class="nv">ANOTHER VARIABLE</span><span class="p">}    </span><span class="s">This is pretty easy!</span>
-</span><span id="line-8-4"><a id="example-8-4" name="example-8-4"></a><span class="p">${</span><span class="nv">INTEGER</span><span class="p">}             ${</span><span class="nv">42</span><span class="p">}</span>
-</span><span id="line-8-5"><a id="example-8-5" name="example-8-5"></a><span class="p">@{</span><span class="nv">STRINGS</span><span class="p">}             </span><span class="s">one</span><span class="p">          </span><span class="s">two</span><span class="p">           </span><span class="s">kolme</span><span class="p">         </span><span class="s">four</span>
-</span><span id="line-8-6"><a id="example-8-6" name="example-8-6"></a><span class="p">@{</span><span class="nv">NUMBERS</span><span class="p">}             ${</span><span class="nv">1</span><span class="p">}         ${</span><span class="nv">INTEGER</span><span class="p">}    ${</span><span class="nv">3.14</span><span class="p">}</span>
-</span><span id="line-8-7"><a id="example-8-7" name="example-8-7"></a><span class="p">&amp;{</span><span class="nv">MAPPING</span><span class="p">}             </span><span class="s">one=</span><span class="p">${</span><span class="nv">1</span><span class="p">}     </span><span class="s">two=</span><span class="p">${</span><span class="nv">2</span><span class="p">}      </span><span class="s">three=</span><span class="p">${</span><span class="nv">3</span><span class="p">}</span>
-</span><span id="line-8-8"><a id="example-8-8" name="example-8-8"></a><span class="p">@{</span><span class="nv">ANIMALS</span><span class="p">}             </span><span class="s">cat</span><span class="p">          </span><span class="s">dog</span>
-</span><span id="line-8-9"><a id="example-8-9" name="example-8-9"></a><span class="p">&amp;{</span><span class="nv">FINNISH</span><span class="p">}             </span><span class="s">cat=kissa</span><span class="p">    </span><span class="s">dog=koira</span>
+</span><span id="line-8-2"><a id="example-8-2" name="example-8-2"></a><span class="p">${</span><span class="nv">VARIABLE</span><span class="p">}</span><span class="w">            </span><span class="s">An example string</span>
+</span><span id="line-8-3"><a id="example-8-3" name="example-8-3"></a><span class="p">${</span><span class="nv">ANOTHER VARIABLE</span><span class="p">}</span><span class="w">    </span><span class="s">This is pretty easy!</span>
+</span><span id="line-8-4"><a id="example-8-4" name="example-8-4"></a><span class="p">${</span><span class="nv">INTEGER</span><span class="p">}</span><span class="w">             </span><span class="p">${</span><span class="no">42</span><span class="p">}</span>
+</span><span id="line-8-5"><a id="example-8-5" name="example-8-5"></a><span class="p">@{</span><span class="nv">STRINGS</span><span class="p">}</span><span class="w">             </span><span class="s">one</span><span class="w">          </span><span class="s">two</span><span class="w">           </span><span class="s">kolme</span><span class="w">         </span><span class="s">four</span>
+</span><span id="line-8-6"><a id="example-8-6" name="example-8-6"></a><span class="p">@{</span><span class="nv">NUMBERS</span><span class="p">}</span><span class="w">             </span><span class="p">${</span><span class="no">1</span><span class="p">}</span><span class="w">         </span><span class="p">${</span><span class="nv">INTEGER</span><span class="p">}</span><span class="w">    </span><span class="p">${</span><span class="no">3.14</span><span class="p">}</span>
+</span><span id="line-8-7"><a id="example-8-7" name="example-8-7"></a><span class="p">&amp;{</span><span class="nv">MAPPING</span><span class="p">}</span><span class="w">             </span><span class="s">one=</span><span class="p">${</span><span class="no">1</span><span class="p">}</span><span class="w">     </span><span class="s">two=</span><span class="p">${</span><span class="no">2</span><span class="p">}</span><span class="w">      </span><span class="s">three=</span><span class="p">${</span><span class="no">3</span><span class="p">}</span>
+</span><span id="line-8-8"><a id="example-8-8" name="example-8-8"></a><span class="p">@{</span><span class="nv">ANIMALS</span><span class="p">}</span><span class="w">             </span><span class="s">cat</span><span class="w">          </span><span class="s">dog</span>
+</span><span id="line-8-9"><a id="example-8-9" name="example-8-9"></a><span class="p">&amp;{</span><span class="nv">FINNISH</span><span class="p">}</span><span class="w">             </span><span class="s">cat=kissa</span><span class="w">    </span><span class="s">dog=koira</span>
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -11231,8 +11231,8 @@ like this:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
 <span class="normal"><a href="#example-16-2">2</a></span>
 <span class="normal"><a href="#example-16-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-16-1"><a id="example-16-1" name="example-16-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-16-2"><a id="example-16-2" name="example-16-2"></a><span class="kn">Variables</span><span class="p">    </span><span class="nn">example.py</span><span class="p">    </span><span class="s">42</span><span class="p">              </span><span class="c"># Converted to integer.</span>
-</span><span id="line-16-3"><a id="example-16-3" name="example-16-3"></a><span class="kn">Variables</span><span class="p">    </span><span class="nn">example.py</span><span class="p">    </span><span class="s">second=value</span><span class="p">    </span><span class="c"># Named argument syntax.</span>
+</span><span id="line-16-2"><a id="example-16-2" name="example-16-2"></a><span class="kn">Variables</span><span class="w">    </span><span class="nn">example.py</span><span class="w">    </span><span class="s">42</span><span class="w">              </span><span class="c"># Converted to integer.</span>
+</span><span id="line-16-3"><a id="example-16-3" name="example-16-3"></a><span class="kn">Variables</span><span class="w">    </span><span class="nn">example.py</span><span class="w">    </span><span class="s">second=value</span><span class="w">    </span><span class="c"># Named argument syntax.</span>
 </span></code></pre></div></td></tr></table></div>
 <h2 id="implementing-variable-file-as-a-class">Implementing variable file as a class<a class="headerlink" href="#implementing-variable-file-as-a-class" title="Permanent link">&para;</a></h2>
 <p>It is possible to implement variables files also as a class.</p>
@@ -11310,10 +11310,10 @@ as this Variable section:</p>
 <span class="normal"><a href="#example-20-3">3</a></span>
 <span class="normal"><a href="#example-20-4">4</a></span>
 <span class="normal"><a href="#example-20-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-20-1"><a id="example-20-1" name="example-20-1"></a><span class="gh">*** Variables ***</span>
-</span><span id="line-20-2"><a id="example-20-2" name="example-20-2"></a><span class="p">${</span><span class="nv">STRING</span><span class="p">}     </span><span class="s">Hello, world!</span>
-</span><span id="line-20-3"><a id="example-20-3" name="example-20-3"></a><span class="p">${</span><span class="nv">INTEGER</span><span class="p">}    ${</span><span class="nv">42</span><span class="p">}</span>
-</span><span id="line-20-4"><a id="example-20-4" name="example-20-4"></a><span class="p">@{</span><span class="nv">LIST</span><span class="p">}       </span><span class="s">one</span><span class="p">         </span><span class="s">two</span>
-</span><span id="line-20-5"><a id="example-20-5" name="example-20-5"></a><span class="p">&amp;{</span><span class="nv">DICT</span><span class="p">}       </span><span class="s">one=yksi</span><span class="p">    </span><span class="s">two=kaksi</span><span class="p">    </span><span class="s">with spaces=kolme</span>
+</span><span id="line-20-2"><a id="example-20-2" name="example-20-2"></a><span class="p">${</span><span class="nv">STRING</span><span class="p">}</span><span class="w">     </span><span class="s">Hello, world!</span>
+</span><span id="line-20-3"><a id="example-20-3" name="example-20-3"></a><span class="p">${</span><span class="nv">INTEGER</span><span class="p">}</span><span class="w">    </span><span class="p">${</span><span class="no">42</span><span class="p">}</span>
+</span><span id="line-20-4"><a id="example-20-4" name="example-20-4"></a><span class="p">@{</span><span class="nv">LIST</span><span class="p">}</span><span class="w">       </span><span class="s">one</span><span class="w">         </span><span class="s">two</span>
+</span><span id="line-20-5"><a id="example-20-5" name="example-20-5"></a><span class="p">&amp;{</span><span class="nv">DICT</span><span class="p">}</span><span class="w">       </span><span class="s">one=yksi</span><span class="w">    </span><span class="s">two=kaksi</span><span class="w">    </span><span class="s">with spaces=kolme</span>
 </span></code></pre></div></td></tr></table></div>
 <p>YAML files used as variable files must always be mappings on the top level.
 As the above example demonstrates, keys and values in the mapping become

@@ -11160,8 +11160,8 @@ be created by using the <code>\n</code> <a href="../../syntax/data/#escape-seque
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Documentation</span><span class="p">    </span><span class="s">First line.\n\nSecond paragraph. This time\nwith multiple lines.</span>
-</span><span id="line-0-3"><a id="example-0-3" name="example-0-3"></a><span class="kn">Metadata</span><span class="p">         </span><span class="s">Example list</span><span class="p">    </span><span class="s">- first item\n- second item\n- third</span>
+</span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Documentation</span><span class="w">    </span><span class="sd">First line.</span><span class="se">\n\n</span><span class="sd">Second paragraph. This time</span><span class="se">\n</span><span class="sd">with multiple lines.</span>
+</span><span id="line-0-3"><a id="example-0-3" name="example-0-3"></a><span class="kn">Metadata</span><span class="w">         </span><span class="na">Example list</span><span class="w">    </span><span class="s">- first item</span><span class="se">\n</span><span class="s">- second item</span><span class="se">\n</span><span class="s">- third</span>
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -11187,15 +11187,15 @@ means that the above example could be written also as follows:</p>
 <span class="normal"><a href="#example-1-10">10</a></span>
 <span class="normal"><a href="#example-1-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a><span class="kn">Documentation</span>
-</span><span id="line-1-3"><a id="example-1-3" name="example-1-3"></a><span class="p">...    </span><span class="s">First line.</span>
+</span><span id="line-1-3"><a id="example-1-3" name="example-1-3"></a><span class="p">...</span><span class="w">    </span><span class="sd">First line.</span>
 </span><span id="line-1-4"><a id="example-1-4" name="example-1-4"></a><span class="p">...</span>
-</span><span id="line-1-5"><a id="example-1-5" name="example-1-5"></a><span class="p">...    </span><span class="s">Second paragraph. This time</span>
-</span><span id="line-1-6"><a id="example-1-6" name="example-1-6"></a><span class="p">...    </span><span class="s">with multiple lines.</span>
+</span><span id="line-1-5"><a id="example-1-5" name="example-1-5"></a><span class="p">...</span><span class="w">    </span><span class="sd">Second paragraph. This time</span>
+</span><span id="line-1-6"><a id="example-1-6" name="example-1-6"></a><span class="p">...</span><span class="w">    </span><span class="sd">with multiple lines.</span>
 </span><span id="line-1-7"><a id="example-1-7" name="example-1-7"></a><span class="kn">Metadata</span>
-</span><span id="line-1-8"><a id="example-1-8" name="example-1-8"></a><span class="p">...    </span><span class="s">Example list</span>
-</span><span id="line-1-9"><a id="example-1-9" name="example-1-9"></a><span class="p">...    </span><span class="s">- first item</span>
-</span><span id="line-1-10"><a id="example-1-10" name="example-1-10"></a><span class="p">...    </span><span class="s">- second item</span>
-</span><span id="line-1-11"><a id="example-1-11" name="example-1-11"></a><span class="p">...    </span><span class="s">- third</span>
+</span><span id="line-1-8"><a id="example-1-8" name="example-1-8"></a><span class="p">...</span><span class="w">    </span><span class="na">Example list</span>
+</span><span id="line-1-9"><a id="example-1-9" name="example-1-9"></a><span class="p">...</span><span class="w">    </span><span class="s">- first item</span>
+</span><span id="line-1-10"><a id="example-1-10" name="example-1-10"></a><span class="p">...</span><span class="w">    </span><span class="s">- second item</span>
+</span><span id="line-1-11"><a id="example-1-11" name="example-1-11"></a><span class="p">...</span><span class="w">    </span><span class="s">- third</span>
 </span></code></pre></div></td></tr></table></div>
 <p>No automatic newline is added if a line already ends with a literal newline
 or if it ends with an <a href="../../syntax/data/#escaping">escaping backslash</a>:</p>
@@ -11208,12 +11208,12 @@ or if it ends with an <a href="../../syntax/data/#escaping">escaping backslash</
 <span class="normal"><a href="#example-2-7">7</a></span>
 <span class="normal"><a href="#example-2-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a><span class="gu">Ends with newline</span>
-</span><span id="line-2-3"><a id="example-2-3" name="example-2-3"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Ends with a newline and\n</span>
-</span><span id="line-2-4"><a id="example-2-4" name="example-2-4"></a><span class="p">    ...                </span><span class="s">automatic newline is not added.</span>
+</span><span id="line-2-3"><a id="example-2-3" name="example-2-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Ends with a newline and</span><span class="se">\n</span>
+</span><span id="line-2-4"><a id="example-2-4" name="example-2-4"></a><span class="w">    </span><span class="p">...</span><span class="w">                </span><span class="sd">automatic newline is not added.</span>
 </span><span id="line-2-5"><a id="example-2-5" name="example-2-5"></a>
 </span><span id="line-2-6"><a id="example-2-6" name="example-2-6"></a><span class="gu">Ends with backslash</span>
-</span><span id="line-2-7"><a id="example-2-7" name="example-2-7"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Ends with a backslash and \</span>
-</span><span id="line-2-8"><a id="example-2-8" name="example-2-8"></a><span class="p">    ...                </span><span class="s">no newline is added.</span>
+</span><span id="line-2-7"><a id="example-2-7" name="example-2-7"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Ends with a backslash and \</span>
+</span><span id="line-2-8"><a id="example-2-8" name="example-2-8"></a><span class="w">    </span><span class="p">...</span><span class="w">                </span><span class="sd">no newline is added.</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="spaces">Spaces<a class="headerlink" href="#spaces" title="Permanent link">&para;</a></h3>
 <p>Unlike elsewhere in Robot Framework data, leading spaces and consecutive internal
@@ -11236,20 +11236,20 @@ to split list items to multiple rows and have preformatted text with spaces:</p>
 <span class="normal"><a href="#example-3-15">15</a></span>
 <span class="normal"><a href="#example-3-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-3-2"><a id="example-3-2" name="example-3-2"></a><span class="gu">Long list item</span>
-</span><span id="line-3-3"><a id="example-3-3" name="example-3-3"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]</span>
-</span><span id="line-3-4"><a id="example-3-4" name="example-3-4"></a><span class="p">    ...    </span><span class="s">List:</span>
-</span><span id="line-3-5"><a id="example-3-5" name="example-3-5"></a><span class="p">    ...    </span><span class="s">- Short item.</span>
-</span><span id="line-3-6"><a id="example-3-6" name="example-3-6"></a><span class="p">    ...    </span><span class="s">- Second item is pretty long and it is split to</span>
-</span><span id="line-3-7"><a id="example-3-7" name="example-3-7"></a><span class="p">    ...      </span><span class="s">multiple rows. Leading spaces are preserved.</span>
-</span><span id="line-3-8"><a id="example-3-8" name="example-3-8"></a><span class="p">    ...    </span><span class="s">- Another short item.</span>
+</span><span id="line-3-3"><a id="example-3-3" name="example-3-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span>
+</span><span id="line-3-4"><a id="example-3-4" name="example-3-4"></a><span class="w">    </span><span class="p">...</span><span class="w">    </span><span class="sd">List:</span>
+</span><span id="line-3-5"><a id="example-3-5" name="example-3-5"></a><span class="w">    </span><span class="p">...</span><span class="w">    </span><span class="sd">- Short item.</span>
+</span><span id="line-3-6"><a id="example-3-6" name="example-3-6"></a><span class="w">    </span><span class="p">...</span><span class="w">    </span><span class="sd">- Second item is pretty long and it is split to</span>
+</span><span id="line-3-7"><a id="example-3-7" name="example-3-7"></a><span class="w">    </span><span class="p">...</span><span class="w">      </span><span class="sd">multiple rows. Leading spaces are preserved.</span>
+</span><span id="line-3-8"><a id="example-3-8" name="example-3-8"></a><span class="w">    </span><span class="p">...</span><span class="w">    </span><span class="sd">- Another short item.</span>
 </span><span id="line-3-9"><a id="example-3-9" name="example-3-9"></a>
 </span><span id="line-3-10"><a id="example-3-10" name="example-3-10"></a><span class="gu">Preformatted text</span>
-</span><span id="line-3-11"><a id="example-3-11" name="example-3-11"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]</span>
-</span><span id="line-3-12"><a id="example-3-12" name="example-3-12"></a><span class="p">    ...    </span><span class="s">Example with consecutive internal spaces:</span>
-</span><span id="line-3-13"><a id="example-3-13" name="example-3-13"></a><span class="p">    ...</span>
-</span><span id="line-3-14"><a id="example-3-14" name="example-3-14"></a><span class="p">    ...    </span><span class="s">| *** Test Cases ***</span>
-</span><span id="line-3-15"><a id="example-3-15" name="example-3-15"></a><span class="p">    ...    </span><span class="s">| Example</span>
-</span><span id="line-3-16"><a id="example-3-16" name="example-3-16"></a><span class="p">    ...    </span><span class="s">|</span><span class="p">     </span><span class="s">Keyword</span>
+</span><span id="line-3-11"><a id="example-3-11" name="example-3-11"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span>
+</span><span id="line-3-12"><a id="example-3-12" name="example-3-12"></a><span class="w">    </span><span class="p">...</span><span class="w">    </span><span class="sd">Example with consecutive internal spaces:</span>
+</span><span id="line-3-13"><a id="example-3-13" name="example-3-13"></a><span class="w">    </span><span class="p">...</span>
+</span><span id="line-3-14"><a id="example-3-14" name="example-3-14"></a><span class="w">    </span><span class="p">...</span><span class="w">    </span><span class="sd">| *** Test Cases ***</span>
+</span><span id="line-3-15"><a id="example-3-15" name="example-3-15"></a><span class="w">    </span><span class="p">...</span><span class="w">    </span><span class="sd">| Example</span>
+</span><span id="line-3-16"><a id="example-3-16" name="example-3-16"></a><span class="w">    </span><span class="p">...</span><span class="w">    </span><span class="sd">|</span><span class="w">     </span><span class="sd">Keyword</span>
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -11269,10 +11269,10 @@ specially formatted blocks end paragraphs.</p>
 <span class="normal"><a href="#example-4-5">5</a></span>
 <span class="normal"><a href="#example-4-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-4-2"><a id="example-4-2" name="example-4-2"></a><span class="kn">Documentation</span>
-</span><span id="line-4-3"><a id="example-4-3" name="example-4-3"></a><span class="p">...    </span><span class="s">First paragraph has only one line.</span>
+</span><span id="line-4-3"><a id="example-4-3" name="example-4-3"></a><span class="p">...</span><span class="w">    </span><span class="sd">First paragraph has only one line.</span>
 </span><span id="line-4-4"><a id="example-4-4" name="example-4-4"></a><span class="p">...</span>
-</span><span id="line-4-5"><a id="example-4-5" name="example-4-5"></a><span class="p">...    </span><span class="s">Second paragraph, this time created</span>
-</span><span id="line-4-6"><a id="example-4-6" name="example-4-6"></a><span class="p">...    </span><span class="s">with multiple lines.</span>
+</span><span id="line-4-5"><a id="example-4-5" name="example-4-5"></a><span class="p">...</span><span class="w">    </span><span class="sd">Second paragraph, this time created</span>
+</span><span id="line-4-6"><a id="example-4-6" name="example-4-6"></a><span class="p">...</span><span class="w">    </span><span class="sd">with multiple lines.</span>
 </span></code></pre></div></td></tr></table></div>
 <p>will be formatted in HTML like this:</p>
 <div class="doc">

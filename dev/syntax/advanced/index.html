@@ -10800,32 +10800,32 @@ stopped by using <a href="#user-keyword-timeout">user keyword timeouts</a>.</p>
 <span class="normal"><a href="#example-0-25">25</a></span>
 <span class="normal"><a href="#example-0-26">26</a></span>
 <span class="normal"><a href="#example-0-27">27</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a><span class="gh">*** Settings ***</span>
-</span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Test Timeout</span><span class="p">       </span><span class="s">2 minutes</span>
+</span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Test Timeout</span><span class="w">       </span><span class="s">2 minutes</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3"></a>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-0-5"><a id="example-0-5" name="example-0-5"></a><span class="gu">Default timeout</span>
-</span><span id="line-0-6"><a id="example-0-6" name="example-0-6"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Default timeout from Settings is used.</span>
-</span><span id="line-0-7"><a id="example-0-7" name="example-0-7"></a><span class="p">    </span><span class="nf">Some Keyword</span><span class="p">    </span><span class="s">argument</span>
+</span><span id="line-0-6"><a id="example-0-6" name="example-0-6"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Default timeout from Settings is used.</span>
+</span><span id="line-0-7"><a id="example-0-7" name="example-0-7"></a><span class="w">    </span><span class="nf">Some Keyword</span><span class="w">    </span><span class="s">argument</span>
 </span><span id="line-0-8"><a id="example-0-8" name="example-0-8"></a>
 </span><span id="line-0-9"><a id="example-0-9" name="example-0-9"></a><span class="gu">Override</span>
-</span><span id="line-0-10"><a id="example-0-10" name="example-0-10"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Override default, use 10 seconds timeout.</span>
-</span><span id="line-0-11"><a id="example-0-11" name="example-0-11"></a><span class="p">    [</span><span class="kn">Timeout</span><span class="p">]    </span><span class="s">10</span>
-</span><span id="line-0-12"><a id="example-0-12" name="example-0-12"></a><span class="p">    </span><span class="nf">Some Keyword</span><span class="p">    </span><span class="s">argument</span>
+</span><span id="line-0-10"><a id="example-0-10" name="example-0-10"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Override default, use 10 seconds timeout.</span>
+</span><span id="line-0-11"><a id="example-0-11" name="example-0-11"></a><span class="w">    </span><span class="p">[</span><span class="kn">Timeout</span><span class="p">]</span><span class="w">    </span><span class="s">10</span>
+</span><span id="line-0-12"><a id="example-0-12" name="example-0-12"></a><span class="w">    </span><span class="nf">Some Keyword</span><span class="w">    </span><span class="s">argument</span>
 </span><span id="line-0-13"><a id="example-0-13" name="example-0-13"></a>
 </span><span id="line-0-14"><a id="example-0-14" name="example-0-14"></a><span class="gu">Variables</span>
-</span><span id="line-0-15"><a id="example-0-15" name="example-0-15"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">It is possible to use variables too.</span>
-</span><span id="line-0-16"><a id="example-0-16" name="example-0-16"></a><span class="p">    [</span><span class="kn">Timeout</span><span class="p">]    ${</span><span class="nv">TIMEOUT</span><span class="p">}</span>
-</span><span id="line-0-17"><a id="example-0-17" name="example-0-17"></a><span class="p">    </span><span class="nf">Some Keyword</span><span class="p">    </span><span class="s">argument</span>
+</span><span id="line-0-15"><a id="example-0-15" name="example-0-15"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">It is possible to use variables too.</span>
+</span><span id="line-0-16"><a id="example-0-16" name="example-0-16"></a><span class="w">    </span><span class="p">[</span><span class="kn">Timeout</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">TIMEOUT</span><span class="p">}</span>
+</span><span id="line-0-17"><a id="example-0-17" name="example-0-17"></a><span class="w">    </span><span class="nf">Some Keyword</span><span class="w">    </span><span class="s">argument</span>
 </span><span id="line-0-18"><a id="example-0-18" name="example-0-18"></a>
 </span><span id="line-0-19"><a id="example-0-19" name="example-0-19"></a><span class="gu">No timeout</span>
-</span><span id="line-0-20"><a id="example-0-20" name="example-0-20"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Empty timeout means no timeout even when Test Timeout has been used.</span>
-</span><span id="line-0-21"><a id="example-0-21" name="example-0-21"></a><span class="p">    [</span><span class="kn">Timeout</span><span class="p">]</span>
-</span><span id="line-0-22"><a id="example-0-22" name="example-0-22"></a><span class="p">    </span><span class="nf">Some Keyword</span><span class="p">    </span><span class="s">argument</span>
+</span><span id="line-0-20"><a id="example-0-20" name="example-0-20"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Empty timeout means no timeout even when Test Timeout has been used.</span>
+</span><span id="line-0-21"><a id="example-0-21" name="example-0-21"></a><span class="w">    </span><span class="p">[</span><span class="kn">Timeout</span><span class="p">]</span>
+</span><span id="line-0-22"><a id="example-0-22" name="example-0-22"></a><span class="w">    </span><span class="nf">Some Keyword</span><span class="w">    </span><span class="s">argument</span>
 </span><span id="line-0-23"><a id="example-0-23" name="example-0-23"></a>
 </span><span id="line-0-24"><a id="example-0-24" name="example-0-24"></a><span class="gu">No timeout 2</span>
-</span><span id="line-0-25"><a id="example-0-25" name="example-0-25"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Disabling timeout with NONE works too and is more explicit.</span>
-</span><span id="line-0-26"><a id="example-0-26" name="example-0-26"></a><span class="p">    [</span><span class="kn">Timeout</span><span class="p">]    </span><span class="s">NONE</span>
-</span><span id="line-0-27"><a id="example-0-27" name="example-0-27"></a><span class="p">    </span><span class="nf">Some Keyword</span><span class="p">    </span><span class="s">argument</span>
+</span><span id="line-0-25"><a id="example-0-25" name="example-0-25"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Disabling timeout with NONE works too and is more explicit.</span>
+</span><span id="line-0-26"><a id="example-0-26" name="example-0-26"></a><span class="w">    </span><span class="p">[</span><span class="kn">Timeout</span><span class="p">]</span><span class="w">    </span><span class="s">NONE</span>
+</span><span id="line-0-27"><a id="example-0-27" name="example-0-27"></a><span class="w">    </span><span class="nf">Some Keyword</span><span class="w">    </span><span class="s">argument</span>
 </span></code></pre></div></td></tr></table></div>
 <p><a id="user-keyword-timeouts"></a></p>
 <p><a id="keyword-timeout"></a></p>
@@ -10851,20 +10851,20 @@ using a variable, the value can be given also as a keyword argument.</p>
 <span class="normal"><a href="#example-1-15">15</a></span>
 <span class="normal"><a href="#example-1-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a><span class="gh">*** Keywords ***</span>
 </span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a><span class="gu">Hardcoded</span>
-</span><span id="line-1-3"><a id="example-1-3" name="example-1-3"></a><span class="p">    [</span><span class="kn">Arguments</span><span class="p">]    ${</span><span class="nv">arg</span><span class="p">}</span>
-</span><span id="line-1-4"><a id="example-1-4" name="example-1-4"></a><span class="p">    [</span><span class="kn">Timeout</span><span class="p">]    </span><span class="s">1 minute 42 seconds</span>
-</span><span id="line-1-5"><a id="example-1-5" name="example-1-5"></a><span class="p">    </span><span class="nf">Some Keyword</span><span class="p">    ${</span><span class="nv">arg</span><span class="p">}</span>
+</span><span id="line-1-3"><a id="example-1-3" name="example-1-3"></a><span class="w">    </span><span class="p">[</span><span class="kn">Arguments</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">arg</span><span class="p">}</span>
+</span><span id="line-1-4"><a id="example-1-4" name="example-1-4"></a><span class="w">    </span><span class="p">[</span><span class="kn">Timeout</span><span class="p">]</span><span class="w">    </span><span class="s">1 minute 42 seconds</span>
+</span><span id="line-1-5"><a id="example-1-5" name="example-1-5"></a><span class="w">    </span><span class="nf">Some Keyword</span><span class="w">    </span><span class="p">${</span><span class="nv">arg</span><span class="p">}</span>
 </span><span id="line-1-6"><a id="example-1-6" name="example-1-6"></a>
 </span><span id="line-1-7"><a id="example-1-7" name="example-1-7"></a><span class="gu">Configurable</span>
-</span><span id="line-1-8"><a id="example-1-8" name="example-1-8"></a><span class="p">    [</span><span class="kn">Arguments</span><span class="p">]    ${</span><span class="nv">arg</span><span class="p">}    ${</span><span class="nv">timeout</span><span class="p">}</span>
-</span><span id="line-1-9"><a id="example-1-9" name="example-1-9"></a><span class="p">    [</span><span class="kn">Timeout</span><span class="p">]    ${</span><span class="nv">timeout</span><span class="p">}</span>
-</span><span id="line-1-10"><a id="example-1-10" name="example-1-10"></a><span class="p">    </span><span class="nf">Some Keyword</span><span class="p">    ${</span><span class="nv">arg</span><span class="p">}</span>
+</span><span id="line-1-8"><a id="example-1-8" name="example-1-8"></a><span class="w">    </span><span class="p">[</span><span class="kn">Arguments</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">arg</span><span class="p">}</span><span class="w">    </span><span class="p">${</span><span class="nv">timeout</span><span class="p">}</span>
+</span><span id="line-1-9"><a id="example-1-9" name="example-1-9"></a><span class="w">    </span><span class="p">[</span><span class="kn">Timeout</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">timeout</span><span class="p">}</span>
+</span><span id="line-1-10"><a id="example-1-10" name="example-1-10"></a><span class="w">    </span><span class="nf">Some Keyword</span><span class="w">    </span><span class="p">${</span><span class="nv">arg</span><span class="p">}</span>
 </span><span id="line-1-11"><a id="example-1-11" name="example-1-11"></a>
 </span><span id="line-1-12"><a id="example-1-12" name="example-1-12"></a><span class="gu">Run Keyword with Timeout</span>
-</span><span id="line-1-13"><a id="example-1-13" name="example-1-13"></a><span class="p">    [</span><span class="kn">Arguments</span><span class="p">]    ${</span><span class="nv">keyword</span><span class="p">}    @{</span><span class="nv">args</span><span class="p">}    &amp;{</span><span class="nv">kwargs</span><span class="p">}    ${</span><span class="nv">timeout</span><span class="p">}</span><span class="s">=1 minute</span>
-</span><span id="line-1-14"><a id="example-1-14" name="example-1-14"></a><span class="p">    [</span><span class="kn">Documentation</span><span class="p">]    </span><span class="s">Wrapper that runs another keyword with a configurable timeout.</span>
-</span><span id="line-1-15"><a id="example-1-15" name="example-1-15"></a><span class="p">    [</span><span class="kn">Timeout</span><span class="p">]    ${</span><span class="nv">timeout</span><span class="p">}</span>
-</span><span id="line-1-16"><a id="example-1-16" name="example-1-16"></a><span class="p">    </span><span class="nf">Run Keyword</span><span class="p">    ${</span><span class="nv">keyword</span><span class="p">}    @{</span><span class="nv">args</span><span class="p">}    &amp;{</span><span class="nv">kwargs</span><span class="p">}</span>
+</span><span id="line-1-13"><a id="example-1-13" name="example-1-13"></a><span class="w">    </span><span class="p">[</span><span class="kn">Arguments</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">keyword</span><span class="p">}</span><span class="w">    </span><span class="p">@{</span><span class="nv">args</span><span class="p">}</span><span class="w">    </span><span class="p">&amp;{</span><span class="nv">kwargs</span><span class="p">}</span><span class="w">    </span><span class="p">${</span><span class="nv">timeout</span><span class="p">}</span><span class="o">=</span><span class="s">1 minute</span>
+</span><span id="line-1-14"><a id="example-1-14" name="example-1-14"></a><span class="w">    </span><span class="p">[</span><span class="kn">Documentation</span><span class="p">]</span><span class="w">    </span><span class="sd">Wrapper that runs another keyword with a configurable timeout.</span>
+</span><span id="line-1-15"><a id="example-1-15" name="example-1-15"></a><span class="w">    </span><span class="p">[</span><span class="kn">Timeout</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">timeout</span><span class="p">}</span>
+</span><span id="line-1-16"><a id="example-1-16" name="example-1-16"></a><span class="w">    </span><span class="nf">Run Keyword</span><span class="w">    </span><span class="p">${</span><span class="nv">keyword</span><span class="p">}</span><span class="w">    </span><span class="p">@{</span><span class="nv">args</span><span class="p">}</span><span class="w">    </span><span class="p">&amp;{</span><span class="nv">kwargs</span><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
 <p>A user keyword timeout is applicable during the execution of that user
 keyword. If the total time of the whole keyword is longer than the
