@@ -10470,7 +10470,7 @@
         <p>Module implementing the command line entry point for executing tests.</p>
 <p>This module can be executed from the command line using the following
 approaches:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">robot</span><span class="o">.</span><span class="n">run</span>
 <span class="n">python</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">robot</span><span class="o">/</span><span class="n">run</span><span class="o">.</span><span class="n">py</span>
 </code></pre></div></td></tr></table></div>
@@ -10529,7 +10529,7 @@ that can be used programmatically. Other code is for internal usage.</p>
 
 
 <a href="#robot.run.run_cli" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">run_cli</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">run_cli</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">arguments</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a><span class="p">)</span>
 </span></code></pre></div>
@@ -10592,7 +10592,7 @@ script itself needs to accept same arguments as accepted by Robot Framework,
 because the script can just pass them forward directly along with the
 possible default values it sets itself.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10613,7 +10613,7 @@ programmatic test execution.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/run.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.run.run_cli--source--example-0-519">519</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.run.run_cli--source--example-0-519">519</a></span>
 <span class="normal"><a href="#robot.run.run_cli--source--example-0-520">520</a></span>
 <span class="normal"><a href="#robot.run.run_cli--source--example-0-521">521</a></span>
 <span class="normal"><a href="#robot.run.run_cli--source--example-0-522">522</a></span>
@@ -10695,7 +10695,7 @@ programmatic test execution.</p>
 
 
 <a href="#robot.run.run" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">run</span><span class="p">(</span><span class="o">*</span><span class="n">sources</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span><span class="p">],</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">])</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">run</span><span class="p">(</span><span class="o">*</span><span class="n">sources</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span><span class="p">],</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">])</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10767,7 +10767,7 @@ with Python <code>None</code>. For example, using <code>log=None</code> is equiv
 <p><code>listener</code>, <code>prerunmodifier</code>, <code>prerebotmodifier</code> and <code>console</code> options
 allow passing values as Python objects in addition to module names these
 command line options support. For example,
-<code class="highlight"><span class="n">run</span><span class="p">(</span><span class="s1">'tests'</span><span class="p">,</span> <span class="n">listener</span><span class="o">=</span><span class="n">MyListener</span><span class="p">())</span></code>.</p>
+<code class="language-py highlight"><span class="n">run</span><span class="p">(</span><span class="s1">'tests'</span><span class="p">,</span> <span class="n">listener</span><span class="o">=</span><span class="n">MyListener</span><span class="p">())</span></code>.</p>
 <p>To capture the standard output and error streams, pass an open file or
 file-like object as special keyword arguments <code>stdout</code> and <code>stderr</code>,
 respectively.</p>
@@ -10776,7 +10776,7 @@ Zero means that tests were executed and no test failed, values up to 250
 denote the number of failed tests, and values between 251-255 are for other
 statuses documented in the Robot Framework User Guide.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10789,7 +10789,7 @@ statuses documented in the Robot Framework User Guide.</p>
     <span class="n">run</span><span class="p">(</span><span class="s1">'t1.robot'</span><span class="p">,</span> <span class="s1">'t2.robot'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Example'</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">stdout</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <p>Equivalent command line usage:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">robot</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">tests</span><span class="o">.</span><span class="n">robot</span>
 <span class="n">robot</span> <span class="o">--</span><span class="n">include</span> <span class="n">tag1</span> <span class="o">--</span><span class="n">include</span> <span class="n">tag2</span> <span class="o">--</span><span class="n">splitlog</span> <span class="n">tests</span><span class="o">.</span><span class="n">robot</span>
@@ -10799,7 +10799,7 @@ statuses documented in the Robot Framework User Guide.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/run.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.run.run--source--example-0-553">553</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.run.run--source--example-0-553">553</a></span>
 <span class="normal"><a href="#robot.run.run--source--example-0-554">554</a></span>
 <span class="normal"><a href="#robot.run.run--source--example-0-555">555</a></span>
 <span class="normal"><a href="#robot.run.run--source--example-0-556">556</a></span>

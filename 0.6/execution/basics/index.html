@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Basic usage (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -11342,7 +11343,7 @@ otherwise <a href="../post_processing/#post-processing-outputs">post-processed</
 <a id="test execution"></a></p>
 <h2 id="starting-test-execution">Starting test execution<a class="headerlink" href="#starting-test-execution" title="Permanent link">&para;</a></h2>
 <h3 id="synopsis">Synopsis<a class="headerlink" href="#synopsis" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a>robot [options] data
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a>python -m robot [options] data
@@ -11369,7 +11370,7 @@ Different execution possibilities
 are illustrated in the examples below. Note that in these examples, as
 well as in other examples in this section, only the <code>robot</code> script
 is used, but other execution approaches could be used similarly.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a>robot tests.robot
 </span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a>robot path/to/my_tests/
@@ -11393,7 +11394,7 @@ the name of the top-level suite in the first example below is
 often quite long and complicated. In most cases, it is thus better to
 use the <code class="option">--name</code> option for overriding it, as in the second
 example below:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a>robot my_tests.robot your_tests.robot
 </span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a>robot --name Example path/to/tests/pattern_*.robot
 </span></code></pre></div></td></tr></table></div>
@@ -11401,7 +11402,7 @@ example below:</p>
 <a href="../../syntax/suites/#suite-initialization-files">test suite initialization file</a> for the automatically created top-level
 suite. The path to the init file is given similarly to the
 test case files:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a>robot __init__.robot my_tests.robot other_tests.robot
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a>robot __init__.robot my_tests.robot other_tests.robot
 </span></code></pre></div></td></tr></table></div>
 <h2 id="using-command-line-options">Using command line options<a class="headerlink" href="#using-command-line-options" title="Permanent link">&para;</a></h2>
 <p>Robot Framework provides a number of command line options that can be
@@ -11412,7 +11413,7 @@ in this chapter.</p>
 <h3 id="using-options">Using options<a class="headerlink" href="#using-options" title="Permanent link">&para;</a></h3>
 <p>When options are used, they must always be given between the runner
 script and the data sources. For example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a>robot -L debug my_tests.robot
 </span><span id="line-4-2"><a id="example-4-2" name="example-4-2"></a>robot --include smoke --variable HOST:10.0.0.42 path/to/tests/
 </span></code></pre></div></td></tr></table></div>
@@ -11471,7 +11472,7 @@ normal status rc.</p>
 <li>Unless noted otherwise, pattern matching is case, space, and underscore insensitive.</li>
 </ul>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span>
 <span class="normal"><a href="#example-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-5-1"><a id="example-5-1" name="example-5-1"></a>--test Example*        # Matches tests with name starting 'Example'.
 </span><span id="line-5-2"><a id="example-5-2" name="example-5-2"></a>--test Example[1-2]    # Matches tests 'Example1' and 'Example2'.
@@ -11501,7 +11502,7 @@ case-insensitive, this works even if tags themselves would be upper case like <c
 <dt><code>AND</code></dt>
 <dd>The whole pattern matches if all individual patterns match:</dd>
 </dl>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
 <span class="normal"><a href="#example-6-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-6-1"><a id="example-6-1" name="example-6-1"></a>--include fooANDbar     # Matches tests containing tags 'foo' and 'bar'.
 </span><span id="line-6-2"><a id="example-6-2" name="example-6-2"></a>--exclude xANDyANDz     # Matches tests containing tags 'x', 'y', and 'z'.
 </span></code></pre></div></td></tr></table></div>
@@ -11509,7 +11510,7 @@ case-insensitive, this works even if tags themselves would be upper case like <c
 <dt><code>OR</code></dt>
 <dd>The whole pattern matches if any individual pattern matches:</dd>
 </dl>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
 <span class="normal"><a href="#example-7-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a>--include fooORbar      # Matches tests containing either tag 'foo' or tag 'bar'.
 </span><span id="line-7-2"><a id="example-7-2" name="example-7-2"></a>--exclude xORyORz       # Matches tests containing any of tags 'x', 'y', or 'z'.
 </span></code></pre></div></td></tr></table></div>
@@ -11519,7 +11520,7 @@ case-insensitive, this works even if tags themselves would be upper case like <c
 but the pattern on the right side does not. If used multiple times, none of
 the patterns after the first <code>NOT</code> can match:</dd>
 </dl>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
 <span class="normal"><a href="#example-8-2">2</a></span>
 <span class="normal"><a href="#example-8-3">3</a></span>
 <span class="normal"><a href="#example-8-4">4</a></span>
@@ -11537,7 +11538,7 @@ the patterns after the first <code>NOT</code> can match:</dd>
 </span></code></pre></div></td></tr></table></div>
 <p>The above operators can also be used together. The operator precedence,
 from highest to lowest, is <code>AND</code>, <code>OR</code> and <code>NOT</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span>
 <span class="normal"><a href="#example-9-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-9-1"><a id="example-9-1" name="example-9-1"></a>--include xANDyORz        # Matches tests containing either tags 'x' and 'y', or tag 'z'.
 </span><span id="line-9-2"><a id="example-9-2" name="example-9-2"></a>--include xORyNOTz        # Matches tests containing either tag 'x' or 'y', but not tag 'z'.
@@ -11564,7 +11565,7 @@ defined as a space separated list and they are placed in front of any
 explicit options on the command line. The main use case for these
 environment variables is setting global default values for certain options to
 avoid the need to repeat them every time tests are run or Rebot used.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span>
 <span class="normal"><a href="#example-10-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-10-1"><a id="example-10-1" name="example-10-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ROBOT_OPTIONS</span><span class="o">=</span><span class="s2">"--outputdir results --tagdoc 'mytag:Example doc with spaces'"</span>
@@ -11578,7 +11579,7 @@ avoid the need to repeat them every time tests are run or Rebot used.</p>
 the command line. All executed test suites and test cases, as well as
 their statuses, are shown there in real time. The example below shows the
 output from executing a simple test suite with only two test cases:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1"> 1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1"> 1</a></span>
 <span class="normal"><a href="#example-11-2"> 2</a></span>
 <span class="normal"><a href="#example-11-3"> 3</a></span>
 <span class="normal"><a href="#example-11-4"> 4</a></span>
@@ -11733,7 +11734,7 @@ but the latter are recommended in this context because they are easier to unders
 Argument files can contain any characters without escaping, but spaces in
 the beginning and end of lines are ignored. Additionally, empty lines and
 lines starting with a hash mark (<code>#</code>) are ignored:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span>
 <span class="normal"><a href="#example-12-2">2</a></span>
 <span class="normal"><a href="#example-12-3">3</a></span>
 <span class="normal"><a href="#example-12-4">4</a></span>
@@ -11747,7 +11748,7 @@ lines starting with a hash mark (<code>#</code>) are ignored:</p>
 space. It is possible to use either an equal
 sign (=) or any number of spaces. As an example, the following three lines are
 identical:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
 <span class="normal"><a href="#example-13-2">2</a></span>
 <span class="normal"><a href="#example-13-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-13-1"><a id="example-13-1" name="example-13-1"></a>--name An Example
 </span><span id="line-13-2"><a id="example-13-2" name="example-13-2"></a>--name=An Example
@@ -11767,7 +11768,7 @@ to opt-out already now by using <code># expandvars: false</code>.</p>
 <p>Environment variables can be used in format <code>$NAME</code> and <code>${NAME}</code>. In addition to
 that, default values are supported like <code>${NAME=default}</code>. If a literal dollar sign
 is needed, it can be escaped by doubling it like <code>$$not_var</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span>
 <span class="normal"><a href="#example-14-2">2</a></span>
 <span class="normal"><a href="#example-14-3">3</a></span>
 <span class="normal"><a href="#example-14-4">4</a></span>
@@ -11780,7 +11781,7 @@ is needed, it can be escaped by doubling it like <code>$$not_var</code>:</p>
 <p>Environment variables are not limited to option values. They can also contain
 option names, both names and values, and using the comment character even enables
 conditional options:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span>
 <span class="normal"><a href="#example-15-2">2</a></span>
 <span class="normal"><a href="#example-15-3">3</a></span>
 <span class="normal"><a href="#example-15-4">4</a></span>
@@ -11801,7 +11802,7 @@ the original list of arguments to the same place where the argument file
 option was. This means that options in argument files can override options
 before it, and its options can be overridden by options after it. It is possible
 to use <code class="option">--argumentfile</code> option multiple times or even recursively:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
 <span class="normal"><a href="#example-16-2">2</a></span>
 <span class="normal"><a href="#example-16-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-16-1"><a id="example-16-1" name="example-16-1"></a>robot --argumentfile all_options_and_arguments.txt
 </span><span id="line-16-2"><a id="example-16-2" name="example-16-2"></a>robot --argumentfile defaults.args --name Example tests.robot
@@ -11811,7 +11812,7 @@ to use <code class="option">--argumentfile</code> option multiple times or even 
 <p>Special argument file name <code>STDIN</code> can be used to read arguments from the
 standard input stream instead of a file. This can be useful when generating
 arguments with a script:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
 <span class="normal"><a href="#example-17-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-17-1"><a id="example-17-1" name="example-17-1"></a>generate_arguments.sh | robot --argumentfile STDIN
 </span><span id="line-17-2"><a id="example-17-2" name="example-17-2"></a>generate_arguments.sh | robot --name Example --argumentfile STDIN tests.robot
 </span></code></pre></div></td></tr></table></div>
@@ -11824,7 +11825,7 @@ and explanation of the available command line options.</p>
 <p>It is also possible to get just the version information with
 the option <code class="option">--version</code>. This information also contains Python
 version and the platform type:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
 <span class="normal"><a href="#example-18-2">2</a></span>
 <span class="normal"><a href="#example-18-3">3</a></span>
 <span class="normal"><a href="#example-18-4">4</a></span>
@@ -11863,7 +11864,7 @@ they are easier to understand than the short names.</p>
 with different browsers and the results combined afterwards using <a href="../post_processing/#rebot">Rebot</a>.
 The script also accepts command line options itself and simply forwards them
 to the <code>robot</code> command using the handy <code>$*</code> variable:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
 <span class="normal"><a href="#example-19-2">2</a></span>
 <span class="normal"><a href="#example-19-3">3</a></span>
 <span class="normal"><a href="#example-19-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-19-1"><a id="example-19-1" name="example-19-1"></a><span class="ch">#!/bin/bash</span>
@@ -11875,7 +11876,7 @@ to the <code>robot</code> command using the handy <code>$*</code> variable:</p>
 <p>Implementing the above shell script example using batch files is not very
 complicated either. Notice that arguments to batch files can be forwarded
 to executed commands using <code>%*</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
+<div class="language-bat highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
 <span class="normal"><a href="#example-20-2">2</a></span>
 <span class="normal"><a href="#example-20-3">3</a></span>
 <span class="normal"><a href="#example-20-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-20-1"><a id="example-20-1" name="example-20-1"></a><span class="p">@</span><span class="k">echo</span> off
@@ -11901,7 +11902,7 @@ accept same command line arguments than the <code>robot</code> and <code>rebot</
 <p>The following example implements the same logic as the earlier shell script
 and batch file examples. In Python arguments to the script itself are
 available in <code>sys.argv</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1">1</a></span>
 <span class="normal"><a href="#example-21-2">2</a></span>
 <span class="normal"><a href="#example-21-3">3</a></span>
 <span class="normal"><a href="#example-21-4">4</a></span>
@@ -11927,7 +11928,7 @@ but in the above example that is fine.</p>
 <p>On UNIX-like operating systems it is possible to make <code class="file">*.robot</code>
 files executable by giving them execution permission and adding a <a href="https://en.wikipedia.org/wiki/Shebang_(Unix)">shebang</a>
 like in this example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
 <span class="normal"><a href="#example-22-2">2</a></span>
 <span class="normal"><a href="#example-22-3">3</a></span>
 <span class="normal"><a href="#example-22-4">4</a></span>
@@ -11942,7 +11943,7 @@ would be executable, it could be executed from the command line like below.
 Starting from Robot Framework 3.2, individually executed files can have any
 extension, or no extension at all, so the same would work also if the file
 would be named just <code class="file">example</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-23-1"><a id="example-23-1" name="example-23-1"></a>./example.robot
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-23-1"><a id="example-23-1" name="example-23-1"></a>./example.robot
 </span></code></pre></div></td></tr></table></div>
 <p>This trick does not work when executing a directory but can be handy when
 executing a single file. It is probably more often useful when
@@ -11986,15 +11987,15 @@ going on. Especially <a href="https://robotframework.org/robotframework/latest/l
 <p>It is also possible to use the <a href="https://docs.python.org/library/pdb.html">pdb</a> module from the Python standard
 library to set a break point and interactively debug a running test.
 The typical way of invoking pdb by inserting:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-24-1"><a id="example-24-1" name="example-24-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pdb</span><span class="p">;</span> <span class="n">pdb</span><span class="o">.</span><span class="n">set_trace</span><span class="p">()</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-24-1"><a id="example-24-1" name="example-24-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pdb</span><span class="p">;</span> <span class="n">pdb</span><span class="o">.</span><span class="n">set_trace</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
 <p>at the location you want to break into debugger will not work correctly
 with Robot Framework, as the standard output stream is
 redirected during keyword execution. Instead, you can use the following:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-25-1"><a id="example-25-1" name="example-25-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pdb</span><span class="p">;</span> <span class="n">pdb</span><span class="o">.</span><span class="n">Pdb</span><span class="p">(</span><span class="n">stdout</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">__stdout__</span><span class="p">)</span><span class="o">.</span><span class="n">set_trace</span><span class="p">()</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-25-1"><a id="example-25-1" name="example-25-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pdb</span><span class="p">;</span> <span class="n">pdb</span><span class="o">.</span><span class="n">Pdb</span><span class="p">(</span><span class="n">stdout</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">__stdout__</span><span class="p">)</span><span class="o">.</span><span class="n">set_trace</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
 <p>from within a python library or alternatively:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-26-1"><a id="example-26-1" name="example-26-1"></a><span class="nf">Evaluate</span><span class="w">    </span><span class="s">pdb.Pdb(stdout=sys.__stdout__).set_trace()</span><span class="w">    </span><span class="s">modules=sys, pdb</span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-26-1"><a id="example-26-1" name="example-26-1"></a><span class="nf">Evaluate</span><span class="w">    </span><span class="s">pdb.Pdb(stdout=sys.__stdout__).set_trace()</span><span class="w">    </span><span class="s">modules=sys, pdb</span>
 </span></code></pre></div></td></tr></table></div>
 <p>can be used directly in a test case.</p>
 

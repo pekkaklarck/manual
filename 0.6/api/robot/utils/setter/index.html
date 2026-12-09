@@ -10495,7 +10495,7 @@
 
 
 <a href="#robot.utils.setter.setter" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">setter</span><span class="p">(</span><span class="n">method</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a></span><span class="p">[[</span><span class="n"><span title="robot.utils.setter.T">T</span></span><span class="p">,</span> <span class="n"><span title="robot.utils.setter.V">V</span></span><span class="p">],</span> <span class="n"><span title="robot.utils.setter.A">A</span></span><span class="p">])</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">setter</span><span class="p">(</span><span class="n">method</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a></span><span class="p">[[</span><span class="n"><span title="robot.utils.setter.T">T</span></span><span class="p">,</span> <span class="n"><span title="robot.utils.setter.V">V</span></span><span class="p">],</span> <span class="n"><span title="robot.utils.setter.A">A</span></span><span class="p">])</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10506,14 +10506,14 @@
 
         <p>Modify instance attributes only when they are set, not when they are get.</p>
 <p>Usage::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@setter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">source</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">Path</span><span class="p">)</span> <span class="k">else</span> <span class="n">Path</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <p>The setter method is called when the attribute is assigned like::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">instance</span><span class="o">.</span><span class="n">source</span> <span class="o">=</span> <span class="s1">'example.txt'</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">instance</span><span class="o">.</span><span class="n">source</span> <span class="o">=</span> <span class="s1">'example.txt'</span>
 </code></pre></div></td></tr></table></div>
 <p>and the returned value is stored in the instance in an attribute like
 <code>_setter__source</code>. When the attribute is accessed, the stored value is
@@ -10521,7 +10521,7 @@ returned.</p>
 <p>The above example is equivalent to using the standard <code>property</code> as
 follows. The main benefit of using <code>setter</code> is that it avoids a dummy
 getter method::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10548,7 +10548,7 @@ attributes needs to be added to <code>__slots__</code> as well. The provided
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/robot/utils/setter.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.setter.setter--source--example-0-57">57</a></span>
+                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.setter.setter--source--example-0-57">57</a></span>
 <span class="normal"><a href="#robot.utils.setter.setter--source--example-0-58">58</a></span>
 <span class="normal"><a href="#robot.utils.setter.setter--source--example-0-59">59</a></span>
 <span class="normal"><a href="#robot.utils.setter.setter--source--example-0-60">60</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.utils.setter.setter--source--line-0-57"><a id="robot.utils.setter.setter--source--example-0-57" name="robot.utils.setter.setter--source--example-0-57"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">T</span><span class="p">,</span> <span class="n">V</span><span class="p">],</span> <span class="n">A</span><span class="p">]):</span>

@@ -11251,7 +11251,7 @@
 
 
 <a href="#robot.model.testsuite.TestSuite" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">TestSuite</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">TestSuite</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">name</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="n">doc</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="n">metadata</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Mapping" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping">Mapping</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -11280,7 +11280,7 @@
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite--source--example-0-59">59</a></span>
+                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite--source--example-0-59">59</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite--source--example-0-60">60</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite--source--example-0-61">61</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite--source--example-0-62">62</a></span>
@@ -11344,7 +11344,7 @@
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.name_from_source" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">name_from_source</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">name_from_source</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">source</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">extension</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Sequence" href="https://docs.python.org/3/library/typing.html#typing.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
 </span></code></pre></div>
@@ -11371,7 +11371,7 @@ if the extension has multiple parts like in <code>tests.robot.zip</code>.
 That problem can be avoided by giving valid file extension or extensions
 as the optional <code>extension</code> argument.</p>
 <p>Examples::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">TestSuite</span><span class="o">.</span><span class="n">name_from_source</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 <span class="n">TestSuite</span><span class="o">.</span><span class="n">name_from_source</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="s1">'.robot.zip'</span><span class="p">)</span>
@@ -11382,7 +11382,7 @@ as the optional <code>extension</code> argument.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.name_from_source--source--example-0-80"> 80</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.name_from_source--source--example-0-80"> 80</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.name_from_source--source--example-0-81"> 81</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.name_from_source--source--example-0-82"> 82</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.name_from_source--source--example-0-83"> 83</a></span>
@@ -11494,7 +11494,7 @@ as the optional <code>extension</code> argument.</p>
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.name" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">name</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">name</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11521,7 +11521,7 @@ name is constructed from child suite names by concatenating them with
 
 
 <a href="#robot.model.testsuite.TestSuite.adjust_source" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">adjust_source</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">adjust_source</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">relative_to</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="n">root</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a><span class="p">)</span>
@@ -11536,7 +11536,7 @@ name is constructed from child suite names by concatenating them with
 :param root: Make given path a new root directory for the source. Raises
     <code>ValueError</code> if suite source is absolute.</p>
 <p>Adjusting the source is especially useful when moving data around as JSON::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -11562,7 +11562,7 @@ name is constructed from child suite names by concatenating them with
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.adjust_source--source--example-0-167">167</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.adjust_source--source--example-0-167">167</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.adjust_source--source--example-0-168">168</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.adjust_source--source--example-0-169">169</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.adjust_source--source--example-0-170">170</a></span>
@@ -11669,7 +11669,7 @@ name is constructed from child suite names by concatenating them with
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.full_name" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">full_name</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">full_name</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11699,7 +11699,7 @@ name is constructed from child suite names by concatenating them with
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.longname" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">longname</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">longname</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11723,7 +11723,7 @@ name is constructed from child suite names by concatenating them with
 
 
 <a href="#robot.model.testsuite.TestSuite.metadata" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">metadata</span><span class="p">(</span><span class="n">metadata</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Mapping" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping">Mapping</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Metadata (robot.model.metadata.Metadata)" href="../metadata/#robot.model.metadata.Metadata">Metadata</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">metadata</span><span class="p">(</span><span class="n">metadata</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Mapping" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping">Mapping</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Metadata (robot.model.metadata.Metadata)" href="../metadata/#robot.model.metadata.Metadata">Metadata</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11733,7 +11733,7 @@ name is constructed from child suite names by concatenating them with
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.metadata--source--example-0-225">225</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.metadata--source--example-0-225">225</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.metadata--source--example-0-226">226</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.metadata--source--example-0-227">227</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.metadata--source--example-0-228">228</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.model.testsuite.TestSuite.metadata--source--line-0-225"><a id="robot.model.testsuite.TestSuite.metadata--source--example-0-225" name="robot.model.testsuite.TestSuite.metadata--source--example-0-225"></a><span class="nd">@setter</span>
@@ -11759,7 +11759,7 @@ name is constructed from child suite names by concatenating them with
 
 
 <a href="#robot.model.testsuite.TestSuite.validate_execution_mode" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">validate_execution_mode</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">|</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">validate_execution_mode</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">|</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11772,7 +11772,7 @@ attribute is <code>None</code>) and child suites have conflicting execution mode
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.validate_execution_mode--source--example-0-230">230</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.validate_execution_mode--source--example-0-230">230</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.validate_execution_mode--source--example-0-231">231</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.validate_execution_mode--source--example-0-232">232</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.validate_execution_mode--source--example-0-233">233</a></span>
@@ -11848,7 +11848,7 @@ attribute is <code>None</code>) and child suites have conflicting execution mode
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.setup" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">setup</span><span class="p">:</span> <span class="n"><span title="robot.model.testsuite.KW">KW</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">setup</span><span class="p">:</span> <span class="n"><span title="robot.model.testsuite.KW">KW</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11858,17 +11858,17 @@ attribute is <code>None</code>) and child suites have conflicting execution mode
 but in that case its truth value is <code>False</code>. The preferred way to
 check does a suite have a setup is using :attr:<code>has_setup</code>.</p>
 <p>Setup can be modified by setting attributes directly::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">suite</span><span class="o">.</span><span class="n">setup</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'Example'</span>
 <span class="n">suite</span><span class="o">.</span><span class="n">setup</span><span class="o">.</span><span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'First'</span><span class="p">,</span> <span class="s1">'Second'</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <p>Alternatively the :meth:<code>config</code> method can be used to set multiple
 attributes in one call::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">suite</span><span class="o">.</span><span class="n">setup</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Example'</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="s1">'First'</span><span class="p">,</span> <span class="s1">'Second'</span><span class="p">))</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">suite</span><span class="o">.</span><span class="n">setup</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Example'</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="s1">'First'</span><span class="p">,</span> <span class="s1">'Second'</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
 <p>The easiest way to reset the whole setup is setting it to <code>None</code>.
 It will automatically recreate the underlying <code>Keyword</code> object::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">suite</span><span class="o">.</span><span class="n">setup</span> <span class="o">=</span> <span class="kc">None</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">suite</span><span class="o">.</span><span class="n">setup</span> <span class="o">=</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
 <p>New in Robot Framework 4.0. Earlier setup was accessed like
 <code>suite.keywords.setup</code>.</p>
@@ -11895,7 +11895,7 @@ It will automatically recreate the underlying <code>Keyword</code> object::</p>
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.has_setup" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">has_setup</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">has_setup</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11931,7 +11931,7 @@ it can have some effect on memory usage.</p>
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.teardown" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">teardown</span><span class="p">:</span> <span class="n"><span title="robot.model.testsuite.KW">KW</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">teardown</span><span class="p">:</span> <span class="n"><span title="robot.model.testsuite.KW">KW</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11961,7 +11961,7 @@ it can have some effect on memory usage.</p>
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.has_teardown" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">has_teardown</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">has_teardown</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11992,7 +11992,7 @@ it can have some effect on memory usage.</p>
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.id" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nb">id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nb">id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12027,7 +12027,7 @@ and in tests get ids like <code>s1-k1</code>, <code>s1-t1-k1</code>, and <code>s
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.all_tests" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">all_tests</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Iterator" href="https://docs.python.org/3/library/typing.html#typing.Iterator">Iterator</a></span><span class="p">[</span><span class="n"><span title="robot.model.testsuite.TC">TC</span></span><span class="p">]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">all_tests</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Iterator" href="https://docs.python.org/3/library/typing.html#typing.Iterator">Iterator</a></span><span class="p">[</span><span class="n"><span title="robot.model.testsuite.TC">TC</span></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12057,7 +12057,7 @@ and in tests get ids like <code>s1-k1</code>, <code>s1-t1-k1</code>, and <code>s
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.test_count" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">test_count</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">test_count</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12082,7 +12082,7 @@ and in tests get ids like <code>s1-k1</code>, <code>s1-t1-k1</code>, and <code>s
 
 
 <a href="#robot.model.testsuite.TestSuite.set_tags" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">set_tags</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">set_tags</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">add</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Sequence" href="https://docs.python.org/3/library/typing.html#typing.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="n">remove</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Sequence" href="https://docs.python.org/3/library/typing.html#typing.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="n">persist</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -12102,7 +12102,7 @@ and in tests get ids like <code>s1-k1</code>, <code>s1-t1-k1</code>, and <code>s
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.set_tags--source--example-0-399">399</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.set_tags--source--example-0-399">399</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.set_tags--source--example-0-400">400</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.set_tags--source--example-0-401">401</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.set_tags--source--example-0-402">402</a></span>
@@ -12158,7 +12158,7 @@ and in tests get ids like <code>s1-k1</code>, <code>s1-t1-k1</code>, and <code>s
 
 
 <a href="#robot.model.testsuite.TestSuite.filter" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">filter</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">filter</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">included_suites</span><span class="p">:</span> <span class="p">(</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>        <span class="n"><span title="robot.model.namepatterns.NamePatterns">NamePatterns</span></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Sequence" href="https://docs.python.org/3/library/typing.html#typing.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="p">)</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -12184,7 +12184,7 @@ a single string.</p>
 <p>Child suites that contain no tests after filtering are automatically
 removed.</p>
 <p>Example::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">suite</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">included_tests</span><span class="o">=</span><span class="p">[</span><span class="s1">'Test 1'</span><span class="p">,</span> <span class="s1">'* Example'</span><span class="p">],</span>
              <span class="n">included_tags</span><span class="o">=</span><span class="s1">'priority-1'</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
@@ -12192,7 +12192,7 @@ removed.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.filter--source--example-0-419">419</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.filter--source--example-0-419">419</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.filter--source--example-0-420">420</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.filter--source--example-0-421">421</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.filter--source--example-0-422">422</a></span>
@@ -12260,7 +12260,7 @@ removed.</p>
 
 
 <a href="#robot.model.testsuite.TestSuite.configure" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">configure</span><span class="p">(</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">configure</span><span class="p">(</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12277,7 +12277,7 @@ one call.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.configure--source--example-0-445">445</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.configure--source--example-0-445">445</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.configure--source--example-0-446">446</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.configure--source--example-0-447">447</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.configure--source--example-0-448">448</a></span>
@@ -12333,7 +12333,7 @@ one call.</p>
 
 
 <a href="#robot.model.testsuite.TestSuite.remove_empty_suites" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">remove_empty_suites</span><span class="p">(</span><span class="n">preserve_direct_children</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">remove_empty_suites</span><span class="p">(</span><span class="n">preserve_direct_children</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12343,7 +12343,7 @@ one call.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.remove_empty_suites--source--example-0-465">465</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.remove_empty_suites--source--example-0-465">465</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.remove_empty_suites--source--example-0-466">466</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.remove_empty_suites--source--example-0-467">467</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.model.testsuite.TestSuite.remove_empty_suites--source--line-0-465"><a id="robot.model.testsuite.TestSuite.remove_empty_suites--source--example-0-465" name="robot.model.testsuite.TestSuite.remove_empty_suites--source--example-0-465"></a><span class="k">def</span><span class="w"> </span><span class="nf">remove_empty_suites</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">preserve_direct_children</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 </span><span id="robot.model.testsuite.TestSuite.remove_empty_suites--source--line-0-466"><a id="robot.model.testsuite.TestSuite.remove_empty_suites--source--example-0-466" name="robot.model.testsuite.TestSuite.remove_empty_suites--source--example-0-466"></a><span class="w">    </span><span class="sd">"""Removes all child suites not containing any tests, recursively."""</span>
@@ -12367,7 +12367,7 @@ one call.</p>
 
 
 <a href="#robot.model.testsuite.TestSuite.visit" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">visit</span><span class="p">(</span><span class="n">visitor</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            SuiteVisitor (robot.model.visitor.SuiteVisitor)" href="../visitor/#robot.model.visitor.SuiteVisitor">SuiteVisitor</a></span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">visit</span><span class="p">(</span><span class="n">visitor</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            SuiteVisitor (robot.model.visitor.SuiteVisitor)" href="../visitor/#robot.model.visitor.SuiteVisitor">SuiteVisitor</a></span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12377,7 +12377,7 @@ one call.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/testsuite.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.visit--source--example-0-469">469</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.visit--source--example-0-469">469</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.visit--source--example-0-470">470</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.visit--source--example-0-471">471</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.model.testsuite.TestSuite.visit--source--line-0-469"><a id="robot.model.testsuite.TestSuite.visit--source--example-0-469" name="robot.model.testsuite.TestSuite.visit--source--example-0-469"></a><span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">visitor</span><span class="p">:</span> <span class="n">SuiteVisitor</span><span class="p">):</span>
 </span><span id="robot.model.testsuite.TestSuite.visit--source--line-0-470"><a id="robot.model.testsuite.TestSuite.visit--source--example-0-470" name="robot.model.testsuite.TestSuite.visit--source--example-0-470"></a><span class="w">    </span><span class="sd">""":mod:`Visitor interface &lt;robot.model.visitor&gt;` entry-point."""</span>
@@ -12405,7 +12405,7 @@ one call.</p>
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.from_dict" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">from_dict</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n"><span title="robot.model.modelobject.DataDict">DataDict</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">from_dict</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n"><span title="robot.model.modelobject.DataDict">DataDict</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12418,7 +12418,7 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/modelobject.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.from_dict--source--example-0-57">57</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.from_dict--source--example-0-57">57</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.from_dict--source--example-0-58">58</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.from_dict--source--example-0-59">59</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.from_dict--source--example-0-60">60</a></span>
@@ -12470,7 +12470,7 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
   </span>
 
 <a href="#robot.model.testsuite.TestSuite.from_json" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">from_json</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes">bytes</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="typing.TextIO" href="https://docs.python.org/3/library/typing.html#typing.TextIO">TextIO</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">from_json</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes">bytes</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="typing.TextIO" href="https://docs.python.org/3/library/typing.html#typing.TextIO">TextIO</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12493,7 +12493,7 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/modelobject.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.from_json--source--example-0-73">73</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.from_json--source--example-0-73">73</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.from_json--source--example-0-74">74</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.from_json--source--example-0-75">75</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.from_json--source--example-0-76">76</a></span>
@@ -12562,14 +12562,14 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
 
 <a href="#robot.model.testsuite.TestSuite.to_json" class="headerlink" title="Permanent link">&para;</a></h3>
           <div class="doc-overloads">
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">to_json</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">to_json</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">file</span><span class="p">:</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="o">*</span><span class="p">,</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="n">ensure_ascii</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 </span><span id="line-0-5"><a id="example-0-5" name="example-0-5" href="#example-0-5"></a>    <span class="n">indent</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
 </span><span id="line-0-6"><a id="example-0-6" name="example-0-6" href="#example-0-6"></a>    <span class="n">separators</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">)</span>
 </span><span id="line-0-7"><a id="example-0-7" name="example-0-7" href="#example-0-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
-</span></code></pre></div><div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">to_json</span><span class="p">(</span>
+</span></code></pre></div><div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">to_json</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">file</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.TextIO" href="https://docs.python.org/3/library/typing.html#typing.TextIO">TextIO</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="o">*</span><span class="p">,</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="n">ensure_ascii</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -12577,7 +12577,7 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
 </span><span id="line-0-6"><a id="example-0-6" name="example-0-6" href="#example-0-6"></a>    <span class="n">separators</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">)</span>
 </span><span id="line-0-7"><a id="example-0-7" name="example-0-7" href="#example-0-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>          </div>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">to_json</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">to_json</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">file</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="typing.TextIO" href="https://docs.python.org/3/library/typing.html#typing.TextIO">TextIO</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="pathlib.Path" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path">Path</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="o">*</span><span class="p">,</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="n">ensure_ascii</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -12609,7 +12609,7 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/modelobject.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.to_json--source--example-0-129">129</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.to_json--source--example-0-129">129</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.to_json--source--example-0-130">130</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.to_json--source--example-0-131">131</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.to_json--source--example-0-132">132</a></span>
@@ -12697,7 +12697,7 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
 
 
 <a href="#robot.model.testsuite.TestSuite.config" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">config</span><span class="p">(</span><span class="o">**</span><span class="n">attributes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">config</span><span class="p">(</span><span class="o">**</span><span class="n">attributes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12710,7 +12710,7 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/modelobject.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.config--source--example-0-165">165</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.config--source--example-0-165">165</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.config--source--example-0-166">166</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.config--source--example-0-167">167</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.config--source--example-0-168">168</a></span>
@@ -12794,7 +12794,7 @@ with <code>robot.result</code> new in Robot Framework 7.0.</p>
 
 
 <a href="#robot.model.testsuite.TestSuite.copy" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">copy</span><span class="p">(</span><span class="o">**</span><span class="n">attributes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">copy</span><span class="p">(</span><span class="o">**</span><span class="n">attributes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12810,7 +12810,7 @@ the copy__ module.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/modelobject.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.copy--source--example-0-199">199</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.copy--source--example-0-199">199</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.copy--source--example-0-200">200</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.copy--source--example-0-201">201</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.copy--source--example-0-202">202</a></span>
@@ -12854,7 +12854,7 @@ the copy__ module.</p>
 
 
 <a href="#robot.model.testsuite.TestSuite.deepcopy" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">deepcopy</span><span class="p">(</span><span class="o">**</span><span class="n">attributes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">deepcopy</span><span class="p">(</span><span class="o">**</span><span class="n">attributes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.model.modelobject.T">T</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -12870,7 +12870,7 @@ the copy__ module.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/model/modelobject.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.deepcopy--source--example-0-213">213</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.model.testsuite.TestSuite.deepcopy--source--example-0-213">213</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.deepcopy--source--example-0-214">214</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.deepcopy--source--example-0-215">215</a></span>
 <span class="normal"><a href="#robot.model.testsuite.TestSuite.deepcopy--source--example-0-216">216</a></span>

@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Creating test cases (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -11414,7 +11415,7 @@ possibly also the subsequent columns contain variable names and a keyword
 name is located after them. In either case, columns after the keyword name
 contain possible arguments to the specified keyword.</p>
 <p><a id="example-tests"></a>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1"> 1</a></span>
 <span class="normal"><a href="#example-0-2"> 2</a></span>
 <span class="normal"><a href="#example-0-3"> 3</a></span>
 <span class="normal"><a href="#example-0-4"> 4</a></span>
@@ -11478,7 +11479,7 @@ deprecated in Robot Framework 3.1 and trying to use something like
 between brackets and the name (e.g. <code>[ Tags ]</code>) are still allowed.</p>
 </div>
 <p>Example test case with settings:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span>
 <span class="normal"><a href="#example-1-4">4</a></span>
@@ -11531,7 +11532,7 @@ error.</p>
 specified as <code>path</code> and <code>source, destination</code>, which means
 that they take one and two arguments, respectively. The last keyword,
 <code class="name">No Operation</code> from <a href="https://robotframework.org/robotframework/latest/libraries/BuiltIn.html">BuiltIn</a>, takes no arguments.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span>
 <span class="normal"><a href="#example-2-4">4</a></span>
@@ -11552,7 +11553,7 @@ with default values.</p>
 <code class="name">Create File</code> keyword which has arguments <code>path, content=,
 encoding=UTF-8</code>. Trying to use it without any arguments or more than
 three arguments would not work.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
 <span class="normal"><a href="#example-3-2">2</a></span>
 <span class="normal"><a href="#example-3-3">3</a></span>
 <span class="normal"><a href="#example-3-4">4</a></span>
@@ -11573,7 +11574,7 @@ name like <code>*varargs</code>.</p>
 the <a href="https://robotframework.org/robotframework/latest/libraries/OperatingSystem.html">OperatingSystem</a> library have arguments <code>*paths</code> and <code>base, *parts</code>,
 respectively. The former can be used with any number of arguments, but
 the latter requires at least one argument.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span>
 <span class="normal"><a href="#example-4-3">3</a></span>
 <span class="normal"><a href="#example-4-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a><span class="gh">*** Test Cases ***</span>
@@ -11626,7 +11627,7 @@ If, for example, a keyword takes a <a href="#variable-number-of-arguments">varia
 <code>@{args}</code> and passes all of them to another keyword using the same <code>@{args}</code>
 syntax, possible <code>named=arg</code> syntax used in the calling side is not recognized.
 This is illustrated by the example below.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span>
 <span class="normal"><a href="#example-5-3">3</a></span>
 <span class="normal"><a href="#example-5-4">4</a></span>
@@ -11666,7 +11667,7 @@ The only exceptions are Python keywords explicitly using <a href="../../extend/l
 <h4 id="named-arguments-example">Named arguments example<a class="headerlink" href="#named-arguments-example" title="Permanent link">&para;</a></h4>
 <p>The following example demonstrates using the named arguments syntax with
 library keywords, user keywords, and when importing the <a href="https://robotframework.org/robotframework/latest/libraries/Telnet.html">Telnet</a> test library.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1"> 1</a></span>
 <span class="normal"><a href="#example-6-2"> 2</a></span>
 <span class="normal"><a href="#example-6-3"> 3</a></span>
 <span class="normal"><a href="#example-6-4"> 4</a></span>
@@ -11718,7 +11719,7 @@ to execute (<code>command</code>), its arguments as <a href="#variable-number-of
 arguments (<code>**configuration</code>). The example below also shows that variables
 work with free keyword arguments exactly like when <a href="#named-arguments-with-variables">using the named argument
 syntax</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
 <span class="normal"><a href="#example-7-2">2</a></span>
 <span class="normal"><a href="#example-7-3">3</a></span>
 <span class="normal"><a href="#example-7-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a><span class="gh">*** Test Cases ***</span>
@@ -11733,7 +11734,7 @@ in your custom test libraries.</p>
 <code>program.py</code> in the above example. The wrapper keyword <code class="name">Run Program</code>
 accepts all positional and named arguments and passes them forward to
 <code class="name">Run Process</code> along with the name of the command to execute.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
 <span class="normal"><a href="#example-8-2">2</a></span>
 <span class="normal"><a href="#example-8-3">3</a></span>
 <span class="normal"><a href="#example-8-4">4</a></span>
@@ -11763,7 +11764,7 @@ the <a href="../../extend/libraries/#creating-keywords">static library API</a> <
 <p>As an example of using the <a href="../user_keywords/#named-only-arguments-with-user-keywords">named-only arguments with user keywords</a>, here
 is a variation of the <code class="name">Run Program</code> in the above <a href="#free-named-argument-examples">free named argument
 examples</a> that only supports configuring <code>shell</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span>
 <span class="normal"><a href="#example-9-3">3</a></span>
 <span class="normal"><a href="#example-9-4">4</a></span>
@@ -11806,7 +11807,7 @@ they can <a href="../../extend/libraries/#html-in-error-messages">contain HTML f
 is enabled by starting the error message with marker string <code>*HTML*</code>.
 This marker will be removed from the final error message shown in reports
 and logs. Using HTML in a custom message is shown in the second example below.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span>
 <span class="normal"><a href="#example-10-4">4</a></span>
@@ -11833,7 +11834,7 @@ and the test teardown.</p>
 <p>Starting from Robot Framework 3.2, possible <a href="../variables/#variables">variables</a> in the test case name
 are resolved so that the final name will contain the variable value. If
 the variable does not exist, its name is left unchanged.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
 <span class="normal"><a href="#example-11-2">2</a></span>
 <span class="normal"><a href="#example-11-3">3</a></span>
 <span class="normal"><a href="#example-11-4">4</a></span>
@@ -11852,7 +11853,7 @@ If documentation gets long, it can be <a href="../data/#dividing-data-to-several
 It is possible to use simple <a href="../../appendix/doc_format/#documentation-formatting">HTML formatting</a> and <a href="../variables/#variables">variables</a> can
 be used to make the documentation dynamic. Possible non-existing
 variables are left unchanged.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1"> 1</a></span>
 <span class="normal"><a href="#example-12-2"> 2</a></span>
 <span class="normal"><a href="#example-12-3"> 3</a></span>
 <span class="normal"><a href="#example-12-4"> 4</a></span>
@@ -11917,7 +11918,7 @@ similarly as <a href="#test-case-name-and-documentation">test case documentation
 <a href="../../appendix/doc_format/#documentation-formatting">HTML formatting</a> and <a href="../variables/#variables">variables</a>, and that longer values can be <a href="../data/#dividing-data-to-several-rows">split into
 multiple rows</a>. A test case can have any number of <code class="setting">[Metadata]</code>
 settings, and each of them adds one name-value pair.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
 <span class="normal"><a href="#example-13-2">2</a></span>
 <span class="normal"><a href="#example-13-3">3</a></span>
 <span class="normal"><a href="#example-13-4">4</a></span>
@@ -11972,7 +11973,7 @@ setting. The <code class="setting">[Tags]</code> setting also allows removing ta
 during the test execution.</dd>
 </dl>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1"> 1</a></span>
 <span class="normal"><a href="#example-14-2"> 2</a></span>
 <span class="normal"><a href="#example-14-3"> 3</a></span>
 <span class="normal"><a href="#example-14-4"> 4</a></span>
@@ -12088,7 +12089,7 @@ The <code class="setting">Default Tags</code> setting will be removed altogether
 functionality introduced in Robot Framework 7.0 provides same underlying
 functionality. The following examples demonstrate the needed changes.</p>
 <p>Old syntax:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1"> 1</a></span>
 <span class="normal"><a href="#example-15-2"> 2</a></span>
 <span class="normal"><a href="#example-15-3"> 3</a></span>
 <span class="normal"><a href="#example-15-4"> 4</a></span>
@@ -12125,7 +12126,7 @@ functionality. The following examples demonstrate the needed changes.</p>
 </span><span id="line-15-18"><a id="example-15-18" name="example-15-18"></a><span class="w">    </span><span class="nf">No Operation</span>
 </span></code></pre></div></td></tr></table></div>
 <p>New syntax:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1"> 1</a></span>
 <span class="normal"><a href="#example-16-2"> 2</a></span>
 <span class="normal"><a href="#example-16-3"> 3</a></span>
 <span class="normal"><a href="#example-16-4"> 4</a></span>
@@ -12220,7 +12221,7 @@ section and they override possible <code class="setting">Test Setup</code> and
 <code class="setting">[Setup]</code> or <code class="setting">[Teardown]</code> setting means having no
 setup or teardown. It is also possible to use value <code>NONE</code> to indicate that
 a test has no setup/teardown.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1"> 1</a></span>
 <span class="normal"><a href="#example-17-2"> 2</a></span>
 <span class="normal"><a href="#example-17-3"> 3</a></span>
 <span class="normal"><a href="#example-17-4"> 4</a></span>
@@ -12305,7 +12306,7 @@ it is not possible to define a template using a variable.</p>
 <p>How a keyword accepting normal positional arguments can be used as a template
 is illustrated by the following example test cases. These two tests are
 functionally fully identical.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
 <span class="normal"><a href="#example-18-2">2</a></span>
 <span class="normal"><a href="#example-18-3">3</a></span>
 <span class="normal"><a href="#example-18-4">4</a></span>
@@ -12337,7 +12338,7 @@ supported normally.</p>
 is applied for all the rows one by one. This
 means that the same keyword is executed multiple times, once with data
 on each row.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
 <span class="normal"><a href="#example-19-2">2</a></span>
 <span class="normal"><a href="#example-19-3">3</a></span>
 <span class="normal"><a href="#example-19-4">4</a></span>
@@ -12382,7 +12383,7 @@ that if the template keyword has variables in its name, they are considered
 placeholders for arguments and replaced with the actual arguments
 used with the template. The resulting keyword is then used without positional
 arguments. This is best illustrated with an example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1"> 1</a></span>
 <span class="normal"><a href="#example-20-2"> 2</a></span>
 <span class="normal"><a href="#example-20-3"> 3</a></span>
 <span class="normal"><a href="#example-20-4"> 4</a></span>
@@ -12414,7 +12415,7 @@ arguments. This is best illustrated with an example:</p>
 the template keyword name must match the number of arguments it is used with.
 The argument names do not need to match the arguments of the original keyword,
 though, and it is also possible to use different arguments altogether:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1"> 1</a></span>
 <span class="normal"><a href="#example-21-2"> 2</a></span>
 <span class="normal"><a href="#example-21-3"> 3</a></span>
 <span class="normal"><a href="#example-21-4"> 4</a></span>
@@ -12452,7 +12453,7 @@ the next section.</p>
 all the steps inside the loop. The continue on failure mode is in use
 also in this case, which means that all the steps are executed with
 all the looped elements even if there are failures.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
 <span class="normal"><a href="#example-22-2">2</a></span>
 <span class="normal"><a href="#example-22-3">3</a></span>
 <span class="normal"><a href="#example-22-4">4</a></span>
@@ -12474,7 +12475,7 @@ all the looped elements even if there are failures.</p>
 <p><a href="../control/#ifelse-structures">IF/ELSE structures</a> can be also used together with templates.
 This can be useful, for example, when used together with <a href="../control/#for-loops">FOR loops</a> to
 filter executed arguments.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
 <span class="normal"><a href="#example-23-2">2</a></span>
 <span class="normal"><a href="#example-23-3">3</a></span>
 <span class="normal"><a href="#example-23-4">4</a></span>
@@ -12513,7 +12514,7 @@ very useful when there is a need to test the same scenario with
 different input and/or output data. It would be possible to repeat the
 same keyword with every test, but the <a href="#test-templates">test template</a> functionality
 allows specifying the keyword to use only once.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1"> 1</a></span>
 <span class="normal"><a href="#example-24-2"> 2</a></span>
 <span class="normal"><a href="#example-24-3"> 3</a></span>
 <span class="normal"><a href="#example-24-4"> 4</a></span>
@@ -12548,7 +12549,7 @@ styles. In the above example separate combinations are named so it is
 easier to see what they test, but having potentially large number of
 these tests may mess-up statistics. Which style to use depends on the
 context and personal preferences.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span>
 <span class="normal"><a href="#example-25-2">2</a></span>
 <span class="normal"><a href="#example-25-3">3</a></span>
 <span class="normal"><a href="#example-25-4">4</a></span>
@@ -12578,7 +12579,7 @@ word <code class="name">Given</code>, the actions are described with keyword sta
 <code class="name">When</code> and the expectations with a keyword starting with <code class="name">Then</code>.
 Keyword starting with <code class="name">And</code> or <code class="name">But</code> may be used if a step has more
 than one action.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
 <span class="normal"><a href="#example-26-2">2</a></span>
 <span class="normal"><a href="#example-26-3">3</a></span>
 <span class="normal"><a href="#example-26-4">4</a></span>

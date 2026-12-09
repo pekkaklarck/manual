@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Creating test libraries (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -12189,7 +12190,7 @@ about the <a href="../dynamic/#dynamic-library-api">dynamic library API</a>.</p>
 <h3 id="library-name">Library name<a class="headerlink" href="#library-name" title="Permanent link">&para;</a></h3>
 <p>As discussed under the <a href="../../syntax/libraries/#using-test-libraries">Using test libraries</a> section, libraries can
 be <a href="../../syntax/libraries/#specifying-library-to-import">imported by name or path</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a><span class="gh">*** Settings ***</span>
@@ -12240,14 +12241,14 @@ the same way as with <a href="#keyword-arguments">keyword arguments</a>. Argumen
 to the library, as well as the library name itself, can be specified
 using variables, so it is possible to alter them, for example, from the
 command line.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a><span class="kn">Library</span><span class="w">    </span><span class="nn">MyLibrary</span><span class="w">     </span><span class="s">10.0.0.1</span><span class="w">    </span><span class="s">8080</span>
 </span><span id="line-1-3"><a id="example-1-3" name="example-1-3"></a><span class="kn">Library</span><span class="w">    </span><span class="nn">AnotherLib</span><span class="w">    </span><span class="p">${</span><span class="nv">ENVIRONMENT</span><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Example implementations for the libraries used in the above example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span>
 <span class="normal"><a href="#example-2-4">4</a></span>
@@ -12265,7 +12266,7 @@ command line.</p>
 </span><span id="line-2-8"><a id="example-2-8" name="example-2-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">send_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
 </span><span id="line-2-9"><a id="example-2-9" name="example-2-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">connection</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
 <span class="normal"><a href="#example-3-2"> 2</a></span>
 <span class="normal"><a href="#example-3-3"> 3</a></span>
 <span class="normal"><a href="#example-3-4"> 4</a></span>
@@ -12287,7 +12288,7 @@ command line.</p>
 </span></code></pre></div></td></tr></table></div>
 <p>If a library is imported multiple times with different arguments within a single
 suite, it needs to be given a <a href="../../syntax/libraries/#setting-custom-name-to-library">custom name</a> or otherwise latter imports are ignored:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span>
 <span class="normal"><a href="#example-4-3">3</a></span>
 <span class="normal"><a href="#example-4-4">4</a></span>
@@ -12362,7 +12363,7 @@ using the same browser in different test cases without having to
 reopen it, and it also has the <code class="name">Close All Browsers</code> keyword for
 easily closing all opened browsers.</p>
 <p>Example library using the <code>SUITE</code> scope:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1"> 1</a></span>
 <span class="normal"><a href="#example-5-2"> 2</a></span>
 <span class="normal"><a href="#example-5-3"> 3</a></span>
 <span class="normal"><a href="#example-5-4"> 4</a></span>
@@ -12400,7 +12401,7 @@ be read from <code>__version__</code> attribute. These attributes must be
 class or module attributes, depending whether the library is
 implemented as a class or a module.</p>
 <p>An example module using <code>__version__</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
 <span class="normal"><a href="#example-6-2">2</a></span>
 <span class="normal"><a href="#example-6-3">3</a></span>
 <span class="normal"><a href="#example-6-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-6-1"><a id="example-6-1" name="example-6-1"></a><span class="n">__version__</span> <span class="o">=</span> <span class="s1">'0.1'</span>
@@ -12421,7 +12422,7 @@ and <code>TEXT</code> (plain text).</p>
 <p>Setting the documentation format is illustrated by the following example that
 uses Markdown. See the <a href="#documenting-libraries">Documenting libraries</a> section and the <a href="../libdoc/#libdoc">Libdoc</a> chapter
 for more information about documenting libraries in general.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1"> 1</a></span>
 <span class="normal"><a href="#example-7-2"> 2</a></span>
 <span class="normal"><a href="#example-7-3"> 3</a></span>
 <span class="normal"><a href="#example-7-4"> 4</a></span>
@@ -12472,7 +12473,7 @@ and <a href="#library-acting-as-listener">listener</a> with optional arguments <
 set the matching <code>ROBOT_LIBRARY_SCOPE</code>, <code>ROBOT_LIBRARY_VERSION</code>,
 <code>ROBOT_LIBRARY_CONVERTERS</code>, <code>ROBOT_LIBRARY_DOC_FORMAT</code> and <code>ROBOT_LIBRARY_LISTENER</code>
 attributes automatically:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
 <span class="normal"><a href="#example-8-2">2</a></span>
 <span class="normal"><a href="#example-8-3">3</a></span>
 <span class="normal"><a href="#example-8-4">4</a></span>
@@ -12492,7 +12493,7 @@ means that it is mandatory to decorate methods with the <a href="#keyword-decora
 to expose them as keywords. If only that behavior is desired and no further
 configuration is needed, the decorator can also be used without parenthesis
 like:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span>
 <span class="normal"><a href="#example-9-3">3</a></span>
 <span class="normal"><a href="#example-9-4">4</a></span>
@@ -12504,7 +12505,7 @@ like:</p>
 </span></code></pre></div></td></tr></table></div>
 <p>If needed, the automatic keyword discovery can be enabled by using the
 <code>auto_keywords</code> argument:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span>
 <span class="normal"><a href="#example-10-4">4</a></span>
@@ -12538,7 +12539,7 @@ a library is new in Robot Framework 7.2.</p>
 a library contains, and considers all functions and methods that do not start
 with an underscore to be keywords. For example, this library implements a single
 keyword <code class="name">My Keyword</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
 <span class="normal"><a href="#example-11-2">2</a></span>
 <span class="normal"><a href="#example-11-3">3</a></span>
 <span class="normal"><a href="#example-11-4">4</a></span>
@@ -12560,7 +12561,7 @@ also methods in possible base classes are considered keywords. When implementing
 a library as a module, functions imported into the module namespace becoming keywords
 is probably even a bigger surprise. For example, this library implements a keyword
 <code class="name">Example Keyword</code>, as expected, but also a keyword <code class="name">Current Thread</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span>
 <span class="normal"><a href="#example-12-2">2</a></span>
 <span class="normal"><a href="#example-12-3">3</a></span>
 <span class="normal"><a href="#example-12-4">4</a></span>
@@ -12581,7 +12582,7 @@ adjusted to avoid this problem:</p>
 <ol>
 <li>
 <p>Import only modules, not functions:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
 <span class="normal"><a href="#example-13-2">2</a></span>
 <span class="normal"><a href="#example-13-3">3</a></span>
 <span class="normal"><a href="#example-13-4">4</a></span>
@@ -12594,7 +12595,7 @@ adjusted to avoid this problem:</p>
 </li>
 <li>
 <p>Use import aliases to prefix imported functions with an underscore:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span>
 <span class="normal"><a href="#example-14-2">2</a></span>
 <span class="normal"><a href="#example-14-3">3</a></span>
 <span class="normal"><a href="#example-14-4">4</a></span>
@@ -12617,7 +12618,7 @@ keywords is using the <a href="#library-decorator">@library decorator</a>. This 
 the automatic keyword discovery and requires keywords to be explicitly marked
 with the <a href="#keyword-decorator">@keyword decorator</a>. For example, this library creates single keyword
 <code class="name">My Keyword</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1"> 1</a></span>
 <span class="normal"><a href="#example-15-2"> 2</a></span>
 <span class="normal"><a href="#example-15-3"> 3</a></span>
 <span class="normal"><a href="#example-15-4"> 4</a></span>
@@ -12644,7 +12645,7 @@ with the <a href="#keyword-decorator">@keyword decorator</a>. For example, this 
 keyword discovery is setting the special <code>ROBOT_AUTO_KEYWORDS</code> attribute to
 <code>False</code>. This is especially useful with module based libraries that cannot
 themselves be decorated:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1"> 1</a></span>
 <span class="normal"><a href="#example-16-2"> 2</a></span>
 <span class="normal"><a href="#example-16-3"> 3</a></span>
 <span class="normal"><a href="#example-16-4"> 4</a></span>
@@ -12672,7 +12673,7 @@ attribute as well.</p>
 <h4 id="using-not_keyword-decorator">Using <code>@not_keyword</code> decorator<a class="headerlink" href="#using-not_keyword-decorator" title="Permanent link">&para;</a></h4>
 <p>Functions in modules and methods in classes can be explicitly marked as
 "not keywords" by using the <code>@not_keyword</code> decorator:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
 <span class="normal"><a href="#example-17-2">2</a></span>
 <span class="normal"><a href="#example-17-3">3</a></span>
 <span class="normal"><a href="#example-17-4">4</a></span>
@@ -12690,7 +12691,7 @@ attribute as well.</p>
 </span></code></pre></div></td></tr></table></div>
 <p>When a library is implemented as a module, this decorator can be explicitly called
 to avoid exposing imported functions as keywords:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
 <span class="normal"><a href="#example-18-2">2</a></span>
 <span class="normal"><a href="#example-18-3">3</a></span>
 <span class="normal"><a href="#example-18-4">4</a></span>
@@ -12712,7 +12713,7 @@ to avoid exposing imported functions as keywords:</p>
 <p>Python modules can define the special <code>__all__</code> attribute to specify what
 <a href="https://docs.python.org/3/reference/simple_stmts.html#import">public names</a> they contain. If a module based library has such an attribute,
 Robot Framework respects it and considers only listed functions as keywords:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
 <span class="normal"><a href="#example-19-2">2</a></span>
 <span class="normal"><a href="#example-19-3">3</a></span>
 <span class="normal"><a href="#example-19-4">4</a></span>
@@ -12731,7 +12732,7 @@ Robot Framework respects it and considers only listed functions as keywords:</p>
 <p>Class based libraries can explicitly tell to Robot Framework which methods are
 keywords by using the special <code>get_keyword_names</code> method  that must return a list
 of exposed method names:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1"> 1</a></span>
 <span class="normal"><a href="#example-20-2"> 2</a></span>
 <span class="normal"><a href="#example-20-3"> 3</a></span>
 <span class="normal"><a href="#example-20-4"> 4</a></span>
@@ -12755,7 +12756,7 @@ of exposed method names:</p>
 as with other static libraries. It is, however, possible to create the actual
 keywords dynamically by utilizing Python's <a href="https://docs.python.org/3/reference/datamodel.html#object.__getattr__"><code>__getattr__</code></a> method that is called
 by Python if a returned method name does not exist:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1"> 1</a></span>
 <span class="normal"><a href="#example-21-2"> 2</a></span>
 <span class="normal"><a href="#example-21-3"> 3</a></span>
 <span class="normal"><a href="#example-21-4"> 4</a></span>
@@ -12818,7 +12819,7 @@ example, the method <code>hello</code> maps to the keyword name
 <code>do_nothing</code> and <code>doNothing</code> methods can be used as the
 <code class="name">Do Nothing</code> keyword in the test data.</p>
 <p>Example library implemented as a module in the <code class="file">MyLibrary.py</code> file:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
 <span class="normal"><a href="#example-22-2">2</a></span>
 <span class="normal"><a href="#example-22-3">3</a></span>
 <span class="normal"><a href="#example-22-4">4</a></span>
@@ -12831,7 +12832,7 @@ example, the method <code>hello</code> maps to the keyword name
 <p>The example below illustrates how the example library above can be
 used. If you want to try this yourself, make sure that the library is
 in the <a href="../../execution/configuration/#module-search-path">module search path</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
 <span class="normal"><a href="#example-23-2">2</a></span>
 <span class="normal"><a href="#example-23-3">3</a></span>
 <span class="normal"><a href="#example-23-4">4</a></span>
@@ -12849,7 +12850,7 @@ in the <a href="../../execution/configuration/#module-search-path">module search
 <p>It is possible to expose a different name for a keyword instead of the
 default keyword name which maps to the method name.  This can be accomplished
 by setting the <code>robot_name</code> attribute on the method to the desired custom name:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
 <span class="normal"><a href="#example-24-2">2</a></span>
 <span class="normal"><a href="#example-24-3">3</a></span>
 <span class="normal"><a href="#example-24-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-24-1"><a id="example-24-1" name="example-24-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password</span><span class="p">):</span>
@@ -12857,7 +12858,7 @@ by setting the <code>robot_name</code> attribute on the method to the desired cu
 </span><span id="line-24-3"><a id="example-24-3" name="example-24-3"></a>
 </span><span id="line-24-4"><a id="example-24-4" name="example-24-4"></a><span class="n">login</span><span class="o">.</span><span class="n">robot_name</span> <span class="o">=</span> <span class="s1">'Login via user panel'</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span>
 <span class="normal"><a href="#example-25-2">2</a></span>
 <span class="normal"><a href="#example-25-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-25-1"><a id="example-25-1" name="example-25-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-25-2"><a id="example-25-2" name="example-25-2"></a><span class="gu">My Test</span>
@@ -12865,7 +12866,7 @@ by setting the <code>robot_name</code> attribute on the method to the desired cu
 </span></code></pre></div></td></tr></table></div>
 <p>Instead of explicitly setting the <code>robot_name</code> attribute like in the above
 example, it is typically easiest to use the <a href="#keyword-decorator">@keyword decorator</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
 <span class="normal"><a href="#example-26-2">2</a></span>
 <span class="normal"><a href="#example-26-3">3</a></span>
 <span class="normal"><a href="#example-26-4">4</a></span>
@@ -12888,7 +12889,7 @@ arguments using the <a href="#embedding-arguments-into-keyword-names">embedded a
 define them by setting the <code>robot_tags</code> attribute on the method to a list
 of desired tags. Similarly as when <a href="#setting-custom-name">setting custom name</a>, it is easiest to
 set this attribute by using the <a href="#keyword-decorator">@keyword decorator</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1">1</a></span>
 <span class="normal"><a href="#example-27-2">2</a></span>
 <span class="normal"><a href="#example-27-3">3</a></span>
 <span class="normal"><a href="#example-27-4">4</a></span>
@@ -12909,7 +12910,7 @@ set this attribute by using the <a href="#keyword-decorator">@keyword decorator<
 <p>Another option for setting tags is listing them as part of the <a href="#documenting-libraries">keyword documentation</a>
 in a <code>Tags:</code> section. Tags must be separated with a comma and they can be listed
 either on the same line as the <code>Tags:</code> header or on subsequent indented lines:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1"> 1</a></span>
 <span class="normal"><a href="#example-28-2"> 2</a></span>
 <span class="normal"><a href="#example-28-3"> 3</a></span>
 <span class="normal"><a href="#example-28-4"> 4</a></span>
@@ -12968,7 +12969,7 @@ keyword with no arguments takes no arguments either, a method
 implementing a keyword with one argument also takes one argument, and
 so on.</p>
 <p>Example keywords taking different numbers of arguments:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1">1</a></span>
 <span class="normal"><a href="#example-29-2">2</a></span>
 <span class="normal"><a href="#example-29-3">3</a></span>
 <span class="normal"><a href="#example-29-4">4</a></span>
@@ -12990,7 +12991,7 @@ default values.</p>
 <p>In Python a method has always exactly one implementation and possible
 default values are specified in the method signature. The syntax,
 which is familiar to all Python programmers, is illustrated below:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1">1</a></span>
 <span class="normal"><a href="#example-30-2">2</a></span>
 <span class="normal"><a href="#example-30-3">3</a></span>
 <span class="normal"><a href="#example-30-4">4</a></span>
@@ -13007,7 +13008,7 @@ and calling the keyword with more than one argument fails. In the
 second example, one argument is always required, but the second and
 the third one have default values, so it is possible to use the keyword
 with one to three arguments.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
 <span class="normal"><a href="#example-31-2">2</a></span>
 <span class="normal"><a href="#example-31-3">3</a></span>
 <span class="normal"><a href="#example-31-4">4</a></span>
@@ -13028,7 +13029,7 @@ arguments.</p>
 <p>Python supports methods accepting any number of arguments. The same
 syntax works in libraries and, as the examples below show, it can also
 be combined with other ways of specifying arguments:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
 <span class="normal"><a href="#example-32-2"> 2</a></span>
 <span class="normal"><a href="#example-32-3"> 3</a></span>
 <span class="normal"><a href="#example-32-4"> 4</a></span>
@@ -13052,7 +13053,7 @@ be combined with other ways of specifying arguments:</p>
 </span><span id="line-32-11"><a id="example-32-11" name="example-32-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">also_defaults</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">def1</span><span class="o">=</span><span class="s2">"default 1"</span><span class="p">,</span> <span class="n">def2</span><span class="o">=</span><span class="s2">"default 2"</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">):</span>
 </span><span id="line-32-12"><a id="example-32-12" name="example-32-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">def1</span><span class="p">,</span> <span class="n">def2</span><span class="p">,</span> <span class="n">rest</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1"> 1</a></span>
 <span class="normal"><a href="#example-33-2"> 2</a></span>
 <span class="normal"><a href="#example-33-3"> 3</a></span>
 <span class="normal"><a href="#example-33-4"> 4</a></span>
@@ -13081,13 +13082,13 @@ cases section</a>. In this section we take a look at how to create such keywords
 <p>If you are already familiar how kwargs work with Python, understanding how
 they work with Robot Framework test libraries is rather simple. The example
 below shows the basic functionality:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1">1</a></span>
 <span class="normal"><a href="#example-34-2">2</a></span>
 <span class="normal"><a href="#example-34-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-34-1"><a id="example-34-1" name="example-34-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">example_keyword</span><span class="p">(</span><span class="o">**</span><span class="n">stuff</span><span class="p">):</span>
 </span><span id="line-34-2"><a id="example-34-2" name="example-34-2"></a>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">stuff</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
 </span><span id="line-34-3"><a id="example-34-3" name="example-34-3"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-35-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-35-1">1</a></span>
 <span class="normal"><a href="#example-35-2">2</a></span>
 <span class="normal"><a href="#example-35-3">3</a></span>
 <span class="normal"><a href="#example-35-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-35-1"><a id="example-35-1" name="example-35-1"></a><span class="gh">*** Test Cases ***</span>
@@ -13102,7 +13103,7 @@ value like <code>foo=quux</code> as a free keyword argument, it must be <a href=
 like <code>foo\=quux</code>.</p>
 <p>The following example illustrates how normal arguments, varargs, and kwargs
 work together:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-36-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-36-1">1</a></span>
 <span class="normal"><a href="#example-36-2">2</a></span>
 <span class="normal"><a href="#example-36-3">3</a></span>
 <span class="normal"><a href="#example-36-4">4</a></span>
@@ -13116,7 +13117,7 @@ work together:</p>
 </span><span id="line-36-6"><a id="example-36-6" name="example-36-6"></a>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
 </span><span id="line-36-7"><a id="example-36-7" name="example-36-7"></a>        <span class="nb">print</span><span class="p">(</span><span class="s1">'kwarg:'</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-37-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-37-1"> 1</a></span>
 <span class="normal"><a href="#example-37-2"> 2</a></span>
 <span class="normal"><a href="#example-37-3"> 3</a></span>
 <span class="normal"><a href="#example-37-4"> 4</a></span>
@@ -13161,7 +13162,7 @@ are specified after possible <code>*varargs</code> or after a dedicated <code>*<
 <code>*varargs</code> are not needed. Possible <code>**kwargs</code> are specified after keyword-only
 arguments.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-38-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-38-1"> 1</a></span>
 <span class="normal"><a href="#example-38-2"> 2</a></span>
 <span class="normal"><a href="#example-38-3"> 3</a></span>
 <span class="normal"><a href="#example-38-4"> 4</a></span>
@@ -13181,7 +13182,7 @@ arguments.</p>
 </span><span id="line-38-9"><a id="example-38-9" name="example-38-9"></a>        <span class="n">word</span> <span class="o">=</span> <span class="n">word</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span>
 </span><span id="line-38-10"><a id="example-38-10" name="example-38-10"></a>    <span class="k">return</span> <span class="n">word</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-39-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-39-1">1</a></span>
 <span class="normal"><a href="#example-39-2">2</a></span>
 <span class="normal"><a href="#example-39-3">3</a></span>
 <span class="normal"><a href="#example-39-4">4</a></span>
@@ -13196,12 +13197,12 @@ arguments.</p>
 specify that an argument can only be given as a <a href="../../syntax/tests/#positional-argument">positional argument</a>, not as
 a <a href="../../syntax/tests/#named-argument">named argument</a> like <code>name=value</code>. Positional-only arguments are specified
 before normal arguments and a special <code>/</code> marker must be used after them:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-40-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-40-1">1</a></span>
 <span class="normal"><a href="#example-40-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-40-1"><a id="example-40-1" name="example-40-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">keyword</span><span class="p">(</span><span class="n">posonly</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">normal</span><span class="p">):</span>
 </span><span id="line-40-2"><a id="example-40-2" name="example-40-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Got positional-only argument </span><span class="si">{</span><span class="n">posonly</span><span class="si">}</span><span class="s2"> and normal argument </span><span class="si">{</span><span class="n">normal</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The above keyword could be used like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-41-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-41-1">1</a></span>
 <span class="normal"><a href="#example-41-2">2</a></span>
 <span class="normal"><a href="#example-41-3">3</a></span>
 <span class="normal"><a href="#example-41-4">4</a></span>
@@ -13218,7 +13219,7 @@ like <code>example=usage</code>, it is not considered to mean <a href="../../syn
 even if the part before the <code>=</code> would match the argument name. This rule
 only applies if the positional-only argument is used in its correct position
 without other arguments using the name argument syntax before it, though.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-42-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-42-1">1</a></span>
 <span class="normal"><a href="#example-42-2">2</a></span>
 <span class="normal"><a href="#example-42-3">3</a></span>
 <span class="normal"><a href="#example-42-4">4</a></span>
@@ -13257,7 +13258,7 @@ argument was a string. Nowadays it is done regardless the argument type.</p>
 <p>If no type information is specified to Robot Framework, all arguments not
 passed as <a href="../../syntax/variables/#variables">variables</a> are given to keywords as Unicode strings. This includes
 cases like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-43-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-43-1">1</a></span>
 <span class="normal"><a href="#example-43-2">2</a></span>
 <span class="normal"><a href="#example-43-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-43-1"><a id="example-43-1" name="example-43-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-43-2"><a id="example-43-2" name="example-43-2"></a><span class="gu">Example</span>
@@ -13270,7 +13271,7 @@ with Boolean values, care must be taken because all non-empty strings,
 including string <code>False</code>, are considered true by Python. Robot Framework's own
 <code>robot.utils.is_truthy()</code> utility handles this nicely as it considers strings
 like <code>FALSE</code>, <code>NO</code> and <code>NONE</code> (case-insensitively) to be false:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-44-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-44-1">1</a></span>
 <span class="normal"><a href="#example-44-2">2</a></span>
 <span class="normal"><a href="#example-44-3">3</a></span>
 <span class="normal"><a href="#example-44-4">4</a></span>
@@ -13286,7 +13287,7 @@ like <code>FALSE</code>, <code>NO</code> and <code>NONE</code> (case-insensitive
 the <a href="https://robot-framework.readthedocs.io/en/stable/autodoc/robot.running.arguments.html#robot.running.arguments.typeinfo.TypeInfo">robot.api.TypeInfo</a> class and its <code>convert</code> method. This can be useful
 if the needed conversion logic is more complicated or the are needs for better
 error reporting than what simply using, for example, <code>int()</code> provides.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-45-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-45-1">1</a></span>
 <span class="normal"><a href="#example-45-2">2</a></span>
 <span class="normal"><a href="#example-45-3">3</a></span>
 <span class="normal"><a href="#example-45-4">4</a></span>
@@ -13314,7 +13315,7 @@ converted if argument type information is available and the type is recognized.
 The most natural way to specify types is using Python <a href="https://www.python.org/dev/peps/pep-3107/">function annotations</a>.
 For example, the keyword in the previous example could be implemented as
 follows and arguments would be converted automatically:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-46-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-46-1">1</a></span>
 <span class="normal"><a href="#example-46-2">2</a></span>
 <span class="normal"><a href="#example-46-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-46-1"><a id="example-46-1" name="example-46-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">example_keyword</span><span class="p">(</span><span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">case_insensitive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 </span><span id="line-46-2"><a id="example-46-2" name="example-46-2"></a>    <span class="k">if</span> <span class="n">case_insensitive</span><span class="p">:</span>
@@ -13340,7 +13341,7 @@ it accepts an optional <code>types</code> argument that can be used to specify a
 types either as a dictionary mapping argument names to types or as a list
 mapping arguments to types based on position. These approaches are shown
 below implementing the same keyword as in earlier examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-47-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-47-1"> 1</a></span>
 <span class="normal"><a href="#example-47-2"> 2</a></span>
 <span class="normal"><a href="#example-47-3"> 3</a></span>
 <span class="normal"><a href="#example-47-4"> 4</a></span>
@@ -13367,7 +13368,7 @@ types for all arguments. When specifying types as a list, it is possible
 to use <code>None</code> to mark that a certain argument does not have type information
 and arguments at the end can be omitted altogether. For example, both of these
 keywords specify the type only for the second argument:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-48-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-48-1">1</a></span>
 <span class="normal"><a href="#example-48-2">2</a></span>
 <span class="normal"><a href="#example-48-3">3</a></span>
 <span class="normal"><a href="#example-48-4">4</a></span>
@@ -13394,7 +13395,7 @@ type information got from <a href="#implicit-argument-types-based-on-default-val
 decorator, Robot Framework 3.1 and newer tries to get it based on possible
 argument default value. In this example <code>count</code> and <code>case_insensitive</code> get
 types <code>int</code> and <code>bool</code>, respectively:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-49-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-49-1">1</a></span>
 <span class="normal"><a href="#example-49-2">2</a></span>
 <span class="normal"><a href="#example-49-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-49-1"><a id="example-49-1" name="example-49-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">example_keyword</span><span class="p">(</span><span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">case_insensitive</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
 </span><span id="line-49-2"><a id="example-49-2" name="example-49-2"></a>    <span class="k">if</span> <span class="n">case_insensitive</span><span class="p">:</span>
@@ -13702,7 +13703,7 @@ succeeds, the whole conversion fails.</p>
 <h5 id="union-syntax">Union syntax<a class="headerlink" href="#union-syntax" title="Permanent link">&para;</a></h5>
 <p>When using function annotations, the natural syntax to specify that an argument
 has multiple possible types is using a <a href="https://docs.python.org/3/library/typing.html#typing.Union">Union</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-50-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-50-1">1</a></span>
 <span class="normal"><a href="#example-50-2">2</a></span>
 <span class="normal"><a href="#example-50-3">3</a></span>
 <span class="normal"><a href="#example-50-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-50-1"><a id="example-50-1" name="example-50-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span>
@@ -13712,14 +13713,14 @@ has multiple possible types is using a <a href="https://docs.python.org/3/librar
 </span></code></pre></div></td></tr></table></div>
 <p>When using Python 3.10 or newer, it is possible to use the <a href="https://peps.python.org/pep-0604/">native union syntax</a>
 like <code>int | float</code> instead:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-51-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-51-1">1</a></span>
 <span class="normal"><a href="#example-51-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-51-1"><a id="example-51-1" name="example-51-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">example</span><span class="p">(</span><span class="n">length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="n">padding</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 </span><span id="line-51-2"><a id="example-51-2" name="example-51-2"></a>    <span class="o">...</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Robot Framework 7.0 enhanced the support for the union syntax so that also
 "stringly typed" unions like <code>"int | float"</code> work. This syntax works also
 with older Python versions:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-52-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-52-1">1</a></span>
 <span class="normal"><a href="#example-52-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-52-1"><a id="example-52-1" name="example-52-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">example</span><span class="p">(</span><span class="n">length</span><span class="p">:</span> <span class="s2">"int | float"</span><span class="p">,</span> <span class="n">padding</span><span class="p">:</span> <span class="s2">"int | str | None"</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 </span><span id="line-52-2"><a id="example-52-2" name="example-52-2"></a>    <span class="o">...</span>
 </span></code></pre></div></td></tr></table></div>
@@ -13727,7 +13728,7 @@ with older Python versions:</p>
 <p>An alternative is specifying types as a tuple. It is not recommended with annotations,
 because that syntax is not supported by other tools, but it works well with
 the <code>@keyword</code> decorator:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-53-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-53-1">1</a></span>
 <span class="normal"><a href="#example-53-2">2</a></span>
 <span class="normal"><a href="#example-53-3">3</a></span>
 <span class="normal"><a href="#example-53-4">4</a></span>
@@ -13747,7 +13748,7 @@ like <code>length: int | float</code> is used with a floating point number <code
 converted to an integer. Notice that using non-string values like floats as an
 argument requires using variables as these examples giving different values to
 the <code>length</code> argument demonstrate:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-54-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-54-1">1</a></span>
 <span class="normal"><a href="#example-54-2">2</a></span>
 <span class="normal"><a href="#example-54-3">3</a></span>
 <span class="normal"><a href="#example-54-4">4</a></span>
@@ -13763,7 +13764,7 @@ the <code>length</code> argument demonstrate:</p>
 then no conversion is done if the given argument is a string. As the following
 examples giving different values to the <code>padding</code> argument demonstrate, also in
 these cases passing other types is possible using variables:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-55-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-55-1">1</a></span>
 <span class="normal"><a href="#example-55-2">2</a></span>
 <span class="normal"><a href="#example-55-3">3</a></span>
 <span class="normal"><a href="#example-55-4">4</a></span>
@@ -13824,7 +13825,7 @@ handled like this:</p>
 </ul>
 <p>For example, with the following keyword string <code>"7"</code> would be converted to an integer,
 but string <code>"something"</code> would be used as-is:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-56-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-56-1">1</a></span>
 <span class="normal"><a href="#example-56-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-56-1"><a id="example-56-1" name="example-56-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">example</span><span class="p">(</span><span class="n">argument</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Unrecognized</span><span class="p">):</span>
 </span><span id="line-56-2"><a id="example-56-2" name="example-56-2"></a>    <span class="o">...</span>
 </span></code></pre></div></td></tr></table></div>
@@ -13875,7 +13876,7 @@ generic names like <code>int</code>. It also allows using simple names like <cod
 instead of complex type expressions like <code>WebElement | str | list[WebElement | str]</code>.</p>
 <p>Python has two ways to create <a href="https://typing.python.org/en/latest/spec/aliases.html">type aliases</a>. The old approach is simply assigning
 types or type expressions to variables:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-57-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-57-1">1</a></span>
 <span class="normal"><a href="#example-57-2">2</a></span>
 <span class="normal"><a href="#example-57-3">3</a></span>
 <span class="normal"><a href="#example-57-4">4</a></span>
@@ -13899,7 +13900,7 @@ execution, but library documentation generated with <a href="../libdoc/#libdoc">
 the underlying types like <code>int</code> instead of the type alias name like <code>ID</code>.</p>
 <p>Both of the above problems can be resolved by using <code>type</code> statements introduced
 in Python 3.12:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-58-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-58-1">1</a></span>
 <span class="normal"><a href="#example-58-2">2</a></span>
 <span class="normal"><a href="#example-58-3">3</a></span>
 <span class="normal"><a href="#example-58-4">4</a></span>
@@ -13930,7 +13931,7 @@ encapsulates values so that they are not shown in log files. If the <code>Secret
 type is used as an argument type, only <code>Secret</code> objects are accepted and trying
 to use, for example, literal strings fails. The encapsulated value is available
 in the <code>value</code> attribute so keywords can access it easily:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-59-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-59-1">1</a></span>
 <span class="normal"><a href="#example-59-2">2</a></span>
 <span class="normal"><a href="#example-59-3">3</a></span>
 <span class="normal"><a href="#example-59-4">4</a></span>
@@ -13943,7 +13944,7 @@ in the <code>value</code> attribute so keywords can access it easily:</p>
 <p>The <a href="../../syntax/variables/#secret-variables">Secret variables</a> section explains how to create <code>Secret</code> objects
 in the data, on the command line, and elsewhere. In the data that involves
 using <a href="../../syntax/variables/#variable-type-conversion">variable type conversion</a> and, for example, <a href="../../syntax/variables/#environment-variables">environment variables</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-60-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-60-1">1</a></span>
 <span class="normal"><a href="#example-60-2">2</a></span>
 <span class="normal"><a href="#example-60-3">3</a></span>
 <span class="normal"><a href="#example-60-4">4</a></span>
@@ -13959,7 +13960,7 @@ using <a href="../../syntax/variables/#variable-type-conversion">variable type c
 </span></code></pre></div></td></tr></table></div>
 <p>Keywords can also accept <code>Secret</code> objects in addition to strings by using
 the union syntax like <code>str | Secret</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-61-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-61-1">1</a></span>
 <span class="normal"><a href="#example-61-2">2</a></span>
 <span class="normal"><a href="#example-61-3">3</a></span>
 <span class="normal"><a href="#example-61-4">4</a></span>
@@ -13986,7 +13987,7 @@ value is not shown in that string representation either.</p>
 <p>Using the <code>Secret</code> type in complex type hints works similarly as with other types.
 The following example is similar to the example above, but uses a <a href="https://docs.python.org/library/typing.html#typing.TypedDict">TypedDict</a>
 with a <code>Secret</code> item:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-62-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-62-1"> 1</a></span>
 <span class="normal"><a href="#example-62-2"> 2</a></span>
 <span class="normal"><a href="#example-62-3"> 3</a></span>
 <span class="normal"><a href="#example-62-4"> 4</a></span>
@@ -14006,7 +14007,7 @@ with a <code>Secret</code> item:</p>
 </span><span id="line-62-9"><a id="example-62-9" name="example-62-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">login_to_sut</span><span class="p">(</span><span class="n">credentials</span><span class="p">:</span> <span class="n">Credential</span><span class="p">):</span>
 </span><span id="line-62-10"><a id="example-62-10" name="example-62-10"></a>    <span class="n">SUT</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">credentials</span><span class="p">[</span><span class="s2">"user"</span><span class="p">],</span> <span class="n">credentials</span><span class="p">[</span><span class="s2">"token"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-63-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-63-1">1</a></span>
 <span class="normal"><a href="#example-63-2">2</a></span>
 <span class="normal"><a href="#example-63-3">3</a></span>
 <span class="normal"><a href="#example-63-4">4</a></span>
@@ -14065,7 +14066,7 @@ Both of these approaches are illustrated by examples in the following sections.<
 <p>Let's assume we wanted to create a keyword that accepts <a href="https://docs.python.org/library/datetime.html#datetime.date">date</a> objects for
 users in Finland where the commonly used date format is <code>dd.mm.yyyy</code>.
 The usage could look something like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-64-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-64-1">1</a></span>
 <span class="normal"><a href="#example-64-2">2</a></span>
 <span class="normal"><a href="#example-64-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-64-1"><a id="example-64-1" name="example-64-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-64-2"><a id="example-64-2" name="example-64-2"></a><span class="gu">Example</span>
@@ -14074,7 +14075,7 @@ The usage could look something like this:</p>
 <p><a href="#supported-conversions">Automatic argument conversion</a> supports dates, but it expects them
 to be in <code>yyyy-mm-dd</code> format so it will not work. A solution is creating
 a custom converter and registering it to handle <a href="https://docs.python.org/library/datetime.html#datetime.date">date</a> conversion:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-65-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-65-1"> 1</a></span>
 <span class="normal"><a href="#example-65-2"> 2</a></span>
 <span class="normal"><a href="#example-65-3"> 3</a></span>
 <span class="normal"><a href="#example-65-4"> 4</a></span>
@@ -14103,7 +14104,7 @@ a custom converter and registering it to handle <a href="https://docs.python.org
 <h5 id="conversion-errors">Conversion errors<a class="headerlink" href="#conversion-errors" title="Permanent link">&para;</a></h5>
 <p>If we try using the above keyword with invalid argument like <code>invalid</code>, it
 fails with this error:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-66-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-66-1"><a id="example-66-1" name="example-66-1"></a>ValueError: Argument 'arg' got value 'invalid' that cannot be converted to date: not enough values to unpack (expected 3, got 1)
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-66-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-66-1"><a id="example-66-1" name="example-66-1"></a>ValueError: Argument 'arg' got value 'invalid' that cannot be converted to date: not enough values to unpack (expected 3, got 1)
 </span></code></pre></div></td></tr></table></div>
 <p>This error is not too informative and does not tell anything about the expected
 format. Robot Framework cannot provide more information automatically, but
@@ -14113,7 +14114,7 @@ In this particular case there would be several ways to validate the input, but
 using <a href="https://en.wikipedia.org/wiki/Regular_expression">regular expressions</a> makes it possible to validate both that the input
 has dots (<code>.</code>) in correct places and that date parts contain correct amount
 of digits:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-67-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-67-1"> 1</a></span>
 <span class="normal"><a href="#example-67-2"> 2</a></span>
 <span class="normal"><a href="#example-67-3"> 3</a></span>
 <span class="normal"><a href="#example-67-4"> 4</a></span>
@@ -14145,7 +14146,7 @@ of digits:</p>
 </span></code></pre></div></td></tr></table></div>
 <p>With the above converter code, using the keyword with argument <code>invalid</code> fails
 with a lot more helpful error message:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-68-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-68-1"><a id="example-68-1" name="example-68-1"></a>ValueError: Argument 'arg' got value 'invalid' that cannot be converted to date: Expected date in format 'dd.mm.yyyy', got 'invalid'.
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-68-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-68-1"><a id="example-68-1" name="example-68-1"></a>ValueError: Argument 'arg' got value 'invalid' that cannot be converted to date: Expected date in format 'dd.mm.yyyy', got 'invalid'.
 </span></code></pre></div></td></tr></table></div>
 <h5 id="restricting-value-types">Restricting value types<a class="headerlink" href="#restricting-value-types" title="Permanent link">&para;</a></h5>
 <p>By default Robot Framework tries to use converters with all given arguments
@@ -14153,26 +14154,26 @@ regardless their type. This means that if the earlier example keyword would
 be used with a variable containing something else than a string, conversion
 code would fail in the <code>re.match</code> call. For example, trying to use it with
 argument <code>${42}</code> would fail like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-69-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-69-1"><a id="example-69-1" name="example-69-1"></a>ValueError: Argument 'arg' got value '42' (integer) that cannot be converted to date: TypeError: expected string or bytes-like object
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-69-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-69-1"><a id="example-69-1" name="example-69-1"></a>ValueError: Argument 'arg' got value '42' (integer) that cannot be converted to date: TypeError: expected string or bytes-like object
 </span></code></pre></div></td></tr></table></div>
 <p>This error situation could naturally handled in the converter code by checking
 the value type, but if the converter only accepts certain types, it is typically
 easier to just restrict the value to that type. Doing it requires only adding
 appropriate type hint to the converter:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-70-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-70-1">1</a></span>
 <span class="normal"><a href="#example-70-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-70-1"><a id="example-70-1" name="example-70-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">parse_fi_date</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 </span><span id="line-70-2"><a id="example-70-2" name="example-70-2"></a>    <span class="o">...</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Notice that this type hint <em>is not</em> used for converting the value before calling
 the converter, it is used for strictly restricting which types can be used.
 With the above addition calling the keyword with <code>${42}</code> would fail like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-71-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-71-1"><a id="example-71-1" name="example-71-1"></a>ValueError: Argument 'arg' got value '42' (integer) that cannot be converted to date.
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-71-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-71-1"><a id="example-71-1" name="example-71-1"></a>ValueError: Argument 'arg' got value '42' (integer) that cannot be converted to date.
 </span></code></pre></div></td></tr></table></div>
 <p>If the converter can accept multiple types, it is possible to specify types
 as a <a href="https://docs.python.org/3/library/typing.html#typing.Union">Union</a>. For example, if we wanted to enhance our keyword to accept also
 integers so that they would be considered seconds since the <a href="https://en.wikipedia.org/wiki/Unix_time">Unix epoch</a>,
 we could change the converter like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-72-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-72-1"> 1</a></span>
 <span class="normal"><a href="#example-72-2"> 2</a></span>
 <span class="normal"><a href="#example-72-3"> 3</a></span>
 <span class="normal"><a href="#example-72-4"> 4</a></span>
@@ -14214,7 +14215,7 @@ we could change the converter like this:</p>
 <p>A problem with the earlier example is that <a href="https://docs.python.org/library/datetime.html#datetime.date">date</a> objects could only be given
 in <code>dd.mm.yyyy</code> format. It would not work if there was a need to
 support dates in different formats like in this example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-73-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-73-1">1</a></span>
 <span class="normal"><a href="#example-73-2">2</a></span>
 <span class="normal"><a href="#example-73-3">3</a></span>
 <span class="normal"><a href="#example-73-4">4</a></span>
@@ -14226,7 +14227,7 @@ support dates in different formats like in this example:</p>
 </span></code></pre></div></td></tr></table></div>
 <p>A solution to this problem is creating custom types instead of overriding
 the default <a href="https://docs.python.org/library/datetime.html#datetime.date">date</a> conversion:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-74-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-74-1"> 1</a></span>
 <span class="normal"><a href="#example-74-2"> 2</a></span>
 <span class="normal"><a href="#example-74-3"> 3</a></span>
 <span class="normal"><a href="#example-74-4"> 4</a></span>
@@ -14337,7 +14338,7 @@ the default <a href="https://docs.python.org/library/datetime.html#datetime.date
 begin with. It is thus easy to enable strict type validation with a custom
 converter that does not accept any value. For example, the <code class="name">Example</code>
 keyword accepts only <code>StrictType</code> instances:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-75-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-75-1"> 1</a></span>
 <span class="normal"><a href="#example-75-2"> 2</a></span>
 <span class="normal"><a href="#example-75-3"> 3</a></span>
 <span class="normal"><a href="#example-75-4"> 4</a></span>
@@ -14360,7 +14361,7 @@ keyword accepts only <code>StrictType</code> instances:</p>
 <p>As a convenience, Robot Framework allows setting converter to <code>None</code> to get
 the same effect. For example, this code behaves exactly the same way as
 the code above:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-76-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-76-1">1</a></span>
 <span class="normal"><a href="#example-76-2">2</a></span>
 <span class="normal"><a href="#example-76-3">3</a></span>
 <span class="normal"><a href="#example-76-4">4</a></span>
@@ -14385,7 +14386,7 @@ instance from a converter function. This allows defining dynamic type conversion
 that depend on the library state. For example, if the library can be configured to
 test particular locale, you might use the library state to determine how a date
 should be parsed like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-77-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-77-1"> 1</a></span>
 <span class="normal"><a href="#example-77-2"> 2</a></span>
 <span class="normal"><a href="#example-77-3"> 3</a></span>
 <span class="normal"><a href="#example-77-4"> 4</a></span>
@@ -14437,7 +14438,7 @@ automatically linked to all keywords using these types.</p>
 not have any documentation, documentation is got from the type. Both of these
 approaches to add documentation to converters in the previous example thus
 produce the same result:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-78-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-78-1"> 1</a></span>
 <span class="normal"><a href="#example-78-2"> 2</a></span>
 <span class="normal"><a href="#example-78-3"> 3</a></span>
 <span class="normal"><a href="#example-78-4"> 4</a></span>
@@ -14527,7 +14528,7 @@ can be passed to the keyword as normal positional or named arguments.
 Argument names do not need to match the embedded argument names, but that
 is generally a good convention.</p>
 <p>Keywords accepting embedded arguments:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-79-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-79-1">1</a></span>
 <span class="normal"><a href="#example-79-2">2</a></span>
 <span class="normal"><a href="#example-79-3">3</a></span>
 <span class="normal"><a href="#example-79-4">4</a></span>
@@ -14546,7 +14547,7 @@ is generally a good convention.</p>
 </span><span id="line-79-9"><a id="example-79-9" name="example-79-9"></a>    <span class="o">...</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Tests using the above keywords:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-80-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-80-1">1</a></span>
 <span class="normal"><a href="#example-80-2">2</a></span>
 <span class="normal"><a href="#example-80-3">3</a></span>
 <span class="normal"><a href="#example-80-4">4</a></span>
@@ -14564,7 +14565,7 @@ is generally a good convention.</p>
 </span></code></pre></div></td></tr></table></div>
 <p>If type information is specified, automatic <a href="#argument-conversion">argument conversion</a> works also
 with embedded arguments:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-81-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-81-1">1</a></span>
 <span class="normal"><a href="#example-81-2">2</a></span>
 <span class="normal"><a href="#example-81-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-81-1"><a id="example-81-1" name="example-81-1"></a><span class="nd">@keyword</span><span class="p">(</span><span class="s1">'Add $</span><span class="si">{quantity}</span><span class="s1"> copies of $</span><span class="si">{item}</span><span class="s1"> to cart'</span><span class="p">)</span>
 </span><span id="line-81-2"><a id="example-81-2" name="example-81-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">add_copies_to_cart</span><span class="p">(</span><span class="n">quantity</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
@@ -14584,7 +14585,7 @@ in Robot Framework 7.0.</p>
 <h3 id="asynchronous-keywords">Asynchronous keywords<a class="headerlink" href="#asynchronous-keywords" title="Permanent link">&para;</a></h3>
 <p>Starting from Robot Framework 6.1, it is possible to run native asynchronous
 functions (created by <code>async def</code>) just like normal functions:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-82-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-82-1">1</a></span>
 <span class="normal"><a href="#example-82-2">2</a></span>
 <span class="normal"><a href="#example-82-3">3</a></span>
 <span class="normal"><a href="#example-82-4">4</a></span>
@@ -14605,7 +14606,7 @@ impossible to run any further coroutines. If you have any function or resource t
 requires the event loop, even though <code>await</code> is not used explicitly, you have to define
 your function as async to have the event loop available.</p>
 <p>More examples of functionality:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-83-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-83-1"> 1</a></span>
 <span class="normal"><a href="#example-83-2"> 2</a></span>
 <span class="normal"><a href="#example-83-3"> 3</a></span>
 <span class="normal"><a href="#example-83-4"> 4</a></span>
@@ -14678,7 +14679,7 @@ Actual message</code>.</p>
 exception type as a prefix to failure message also with non generic exceptions.
 This is done by adding a special <code>ROBOT_SUPPRESS_NAME</code> attribute with
 value <code>True</code> to your exception.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-84-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-84-1">1</a></span>
 <span class="normal"><a href="#example-84-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-84-1"><a id="example-84-1" name="example-84-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
 </span><span id="line-84-2"><a id="example-84-2" name="example-84-2"></a>    <span class="n">ROBOT_SUPPRESS_NAME</span> <span class="o">=</span> <span class="kc">True</span>
 </span></code></pre></div></td></tr></table></div>
@@ -14687,7 +14688,7 @@ informative as possible.</p>
 <h4 id="html-in-error-messages">HTML in error messages<a class="headerlink" href="#html-in-error-messages" title="Permanent link">&para;</a></h4>
 <p>It is also possible to have HTML formatted
 error messages by starting the message with text <code>*HTML*</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-85-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-85-1"><a id="example-85-1" name="example-85-1"></a><span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"*HTML* &lt;a href='robotframework.org'&gt;Robot Framework&lt;/a&gt; rulez!!"</span><span class="p">)</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-85-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-85-1"><a id="example-85-1" name="example-85-1"></a><span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"*HTML* &lt;a href='robotframework.org'&gt;Robot Framework&lt;/a&gt; rulez!!"</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>This method can be used both when raising an exception in a library, like
 in the example above, and <a href="../../syntax/tests/#failures">when users provide an error message in the test data</a>.</p>
@@ -14737,7 +14738,7 @@ by other means in earlier versions.</p>
 <p>It is possible to <a href="../../execution/tests/#continue-on-failure">continue test execution even when there are failures</a>.
 The easiest way to do that is using the <a href="#exceptions-provided-by-robot-framework">provided</a> <code>robot.api.ContinuableFailure</code>
 exception:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-86-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-86-1">1</a></span>
 <span class="normal"><a href="#example-86-2">2</a></span>
 <span class="normal"><a href="#example-86-3">3</a></span>
 <span class="normal"><a href="#example-86-4">4</a></span>
@@ -14752,14 +14753,14 @@ exception:</p>
 <p>An alternative is creating a custom exception that has a special
 <code>ROBOT_CONTINUE_ON_FAILURE</code> attribute set to a <code>True</code> value.
 This is demonstrated by the example below.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-87-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-87-1">1</a></span>
 <span class="normal"><a href="#example-87-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-87-1"><a id="example-87-1" name="example-87-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyContinuableError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
 </span><span id="line-87-2"><a id="example-87-2" name="example-87-2"></a>    <span class="n">ROBOT_CONTINUE_ON_FAILURE</span> <span class="o">=</span> <span class="kc">True</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="skipping-tests">Skipping tests<a class="headerlink" href="#skipping-tests" title="Permanent link">&para;</a></h3>
 <p>It is possible to <a href="../../execution/tests/#skip">skip</a> tests with a library keyword. The easiest way to
 do that is using the <a href="#exceptions-provided-by-robot-framework">provided</a> <code>robot.api.SkipExecution</code> exception:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-88-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-88-1">1</a></span>
 <span class="normal"><a href="#example-88-2">2</a></span>
 <span class="normal"><a href="#example-88-3">3</a></span>
 <span class="normal"><a href="#example-88-4">4</a></span>
@@ -14774,7 +14775,7 @@ do that is using the <a href="#exceptions-provided-by-robot-framework">provided<
 <p>An alternative is creating a custom exception that has a special
 <code>ROBOT_SKIP_EXECUTION</code> attribute set to a <code>True</code> value.
 This is demonstrated by the example below.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-89-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-89-1">1</a></span>
 <span class="normal"><a href="#example-89-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-89-1"><a id="example-89-1" name="example-89-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MySkippingError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
 </span><span id="line-89-2"><a id="example-89-2" name="example-89-2"></a>    <span class="n">ROBOT_SKIP_EXECUTION</span> <span class="o">=</span> <span class="kc">True</span>
 </span></code></pre></div></td></tr></table></div>
@@ -14782,7 +14783,7 @@ This is demonstrated by the example below.</p>
 <p>It is possible to fail a test case so that <a href="../../execution/tests/#stopping-test-execution-gracefully">the whole test execution is
 stopped</a>. The easiest way to accomplish this is using the <a href="#exceptions-provided-by-robot-framework">provided</a>
 <code>robot.api.FatalError</code> exception:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-90-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-90-1">1</a></span>
 <span class="normal"><a href="#example-90-2">2</a></span>
 <span class="normal"><a href="#example-90-3">3</a></span>
 <span class="normal"><a href="#example-90-4">4</a></span>
@@ -14797,7 +14798,7 @@ stopped</a>. The easiest way to accomplish this is using the <a href="#exception
 <p>In addition to using the <code>robot.api.FatalError</code> exception, it is possible create
 a custom exception that has a special <code>ROBOT_EXIT_ON_FAILURE</code> attribute set to
 a <code>True</code> value. This is illustrated by the example below.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-91-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-91-1">1</a></span>
 <span class="normal"><a href="#example-91-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-91-1"><a id="example-91-1" name="example-91-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyFatalError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
 </span><span id="line-91-2"><a id="example-91-2" name="example-91-2"></a>    <span class="n">ROBOT_EXIT_ON_FAILURE</span> <span class="o">=</span> <span class="kc">True</span>
 </span></code></pre></div></td></tr></table></div>
@@ -14852,7 +14853,7 @@ longer running keywords can be problematic.</p>
 they log if there is a need. The timestamp must be given as milliseconds
 since the <a href="https://en.wikipedia.org/wiki/Unix_time">Unix epoch</a> and it must be placed after the <a href="#using-log-levels">log level</a>
 separated from it with a colon:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-92-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-92-1">1</a></span>
 <span class="normal"><a href="#example-92-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-92-1"><a id="example-92-1" name="example-92-1"></a>*INFO:1308435758660* Message with timestamp
 </span><span id="line-92-2"><a id="example-92-2" name="example-92-2"></a>*HTML:1308435758661* &lt;b&gt;HTML&lt;/b&gt; message with timestamp
 </span></code></pre></div></td></tr></table></div>
@@ -14860,7 +14861,7 @@ separated from it with a colon:</p>
 It is, however, even easier to get accurate timestamps using the
 <a href="#programmatic-logging-apis">programmatic logging APIs</a>. A big benefit of adding timestamps explicitly
 is that this approach works also with the <a href="../remote/#remote-library-interface">remote library interface</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-93-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-93-1">1</a></span>
 <span class="normal"><a href="#example-93-2">2</a></span>
 <span class="normal"><a href="#example-93-3">3</a></span>
 <span class="normal"><a href="#example-93-4">4</a></span>
@@ -14878,7 +14879,7 @@ console. Both of these options have a limitation that the messages end
 up to the console only after the currently executing keyword finishes.</p>
 <p>Starting from Robot Framework 6.1, libraries can use a pseudo log level
 <code>CONSOLE</code> for logging messages <em>both</em> to the log file and to the console:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-94-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-94-1">1</a></span>
 <span class="normal"><a href="#example-94-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-94-1"><a id="example-94-1" name="example-94-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">my_keyword</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span>
 </span><span id="line-94-2"><a id="example-94-2" name="example-94-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'*CONSOLE* Message both to log and to console.'</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
@@ -14888,7 +14889,7 @@ are logged to the console only after the keyword execution ends.</p>
 <p>Another option is writing messages to <code>sys.__stdout__</code> or <code>sys.__stderr__</code>.
 When using this approach, messages are written to the console immediately
 and are not written to the log file at all:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-95-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-95-1">1</a></span>
 <span class="normal"><a href="#example-95-2">2</a></span>
 <span class="normal"><a href="#example-95-3">3</a></span>
 <span class="normal"><a href="#example-95-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-95-1"><a id="example-95-1" name="example-95-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -14898,7 +14899,7 @@ and are not written to the log file at all:</p>
 </span></code></pre></div></td></tr></table></div>
 <p>The final option is using the <a href="#public-logging-api">public logging API</a>. Also in with this approach
 messages are written to the console immediately:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-96-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-96-1">1</a></span>
 <span class="normal"><a href="#example-96-2">2</a></span>
 <span class="normal"><a href="#example-96-3">3</a></span>
 <span class="normal"><a href="#example-96-4">4</a></span>
@@ -14922,7 +14923,7 @@ kind of formatting is needed. Level <code>CONSOLE</code> can be used when the
 message needs to shown both in console and in the log file.</p>
 <p>The following examples clarify how logging with different levels
 works.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-97-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-97-1"> 1</a></span>
 <span class="normal"><a href="#example-97-2"> 2</a></span>
 <span class="normal"><a href="#example-97-3"> 3</a></span>
 <span class="normal"><a href="#example-97-4"> 4</a></span>
@@ -15007,7 +15008,7 @@ API has a benefit that the log messages have accurate <a href="#timestamps">time
 <p>The public logging API <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.api.html#module-robot.api.logger">is thoroughly documented</a> as part of the API
 documentation at <a href="https://robot-framework.readthedocs.org">https://robot-framework.readthedocs.org</a>. Below is
 a simple usage example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-98-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-98-1">1</a></span>
 <span class="normal"><a href="#example-98-2">2</a></span>
 <span class="normal"><a href="#example-98-3">3</a></span>
 <span class="normal"><a href="#example-98-4">4</a></span>
@@ -15035,7 +15036,7 @@ but logging HTML messages or writing messages to the console are not
 supported. A big benefit, illustrated also by the simple example
 below, is that using this logging API creates no dependency to Robot
 Framework.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-99-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-99-1">1</a></span>
 <span class="normal"><a href="#example-99-2">2</a></span>
 <span class="normal"><a href="#example-99-3">3</a></span>
 <span class="normal"><a href="#example-99-4">4</a></span>
@@ -15064,7 +15065,7 @@ section in the log file.</p>
 <a href="#logging-information">standard output and error streams</a> and the <a href="#programmatic-logging-apis">programmatic logging APIs</a>.
 Both of these are demonstrated below.</p>
 <p>Library logging using the logging API during import:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-100-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-100-1">1</a></span>
 <span class="normal"><a href="#example-100-2">2</a></span>
 <span class="normal"><a href="#example-100-3">3</a></span>
 <span class="normal"><a href="#example-100-4">4</a></span>
@@ -15093,7 +15094,7 @@ one value is assigned into one <a href="../../syntax/variables/#scalar-variables
 the example below. This example
 also illustrates that it is possible to return any objects and to use
 <a href="../../syntax/variables/#extended-variable-syntax">extended variable syntax</a> to access object attributes.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-101-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-101-1">1</a></span>
 <span class="normal"><a href="#example-101-2">2</a></span>
 <span class="normal"><a href="#example-101-3">3</a></span>
 <span class="normal"><a href="#example-101-4">4</a></span>
@@ -15107,7 +15108,7 @@ also illustrates that it is possible to return any objects and to use
 </span><span id="line-101-6"><a id="example-101-6" name="example-101-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">return_object</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
 </span><span id="line-101-7"><a id="example-101-7" name="example-101-7"></a>    <span class="k">return</span> <span class="n">MyObject</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-102-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-102-1">1</a></span>
 <span class="normal"><a href="#example-102-2">2</a></span>
 <span class="normal"><a href="#example-102-3">3</a></span>
 <span class="normal"><a href="#example-102-4">4</a></span>
@@ -15123,7 +15124,7 @@ also illustrates that it is possible to return any objects and to use
 several <a href="../../syntax/variables/#scalar-variables">scalar variables</a> at once, into <a href="../../syntax/variables/#list-variables">a list variable</a>, or
 into scalar variables and a list variable. All these usages require
 that returned values are lists or list-like objects.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-103-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-103-1">1</a></span>
 <span class="normal"><a href="#example-103-2">2</a></span>
 <span class="normal"><a href="#example-103-3">3</a></span>
 <span class="normal"><a href="#example-103-4">4</a></span>
@@ -15133,7 +15134,7 @@ that returned values are lists or list-like objects.</p>
 </span><span id="line-103-4"><a id="example-103-4" name="example-103-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">return_multiple_values</span><span class="p">():</span>
 </span><span id="line-103-5"><a id="example-103-5" name="example-103-5"></a>    <span class="k">return</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'list'</span><span class="p">,</span> <span class="s1">'of'</span><span class="p">,</span> <span class="s1">'strings'</span><span class="p">]</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-104-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-104-1"> 1</a></span>
 <span class="normal"><a href="#example-104-2"> 2</a></span>
 <span class="normal"><a href="#example-104-3"> 3</a></span>
 <span class="normal"><a href="#example-104-4"> 4</a></span>
@@ -15162,7 +15163,7 @@ and <code>dry_run_active</code> properties of the BuiltIn library. A relatively 
 use case is that library initializers may want to avoid doing some work if
 the library is not used during execution but is initialized, for example,
 by <a href="../libdoc/#libdoc">Libdoc</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-105-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-105-1">1</a></span>
 <span class="normal"><a href="#example-105-2">2</a></span>
 <span class="normal"><a href="#example-105-3">3</a></span>
 <span class="normal"><a href="#example-105-4">4</a></span>
@@ -15208,7 +15209,7 @@ contains and what those keywords do is rather useless. To ease
 maintenance, it is highly recommended that library documentation is
 included in the source code and generated from it. Basically, that
 means using <a href="https://www.python.org/dev/peps/pep-0257">docstrings</a> as in the example below.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-106-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-106-1"> 1</a></span>
 <span class="normal"><a href="#example-106-2"> 2</a></span>
 <span class="normal"><a href="#example-106-3"> 3</a></span>
 <span class="normal"><a href="#example-106-4"> 4</a></span>
@@ -15325,7 +15326,7 @@ section in log files</a>. The deprecation warning starts with text <code>Keyword
 '&lt;name&gt;' is deprecated.</code> and has rest of the <a href="#documenting-libraries">short documentation</a> after
 the deprecation marker, if any, afterwards. For example, if the following
 keyword is executed, there will be a warning like shown below in the log file.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-107-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-107-1">1</a></span>
 <span class="normal"><a href="#example-107-2">2</a></span>
 <span class="normal"><a href="#example-107-3">3</a></span>
 <span class="normal"><a href="#example-107-4">4</a></span>
@@ -15361,7 +15362,7 @@ exception that can occur any time during a keyword execution. If a keyword
 wants to make sure possible cleanup activities are always done, it needs to
 handle these exceptions. Probably the simplest way to handle exceptions is
 using Python's <code>try/finally</code> structure:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-108-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-108-1">1</a></span>
 <span class="normal"><a href="#example-108-2">2</a></span>
 <span class="normal"><a href="#example-108-3">3</a></span>
 <span class="normal"><a href="#example-108-4">4</a></span>
@@ -15375,7 +15376,7 @@ using Python's <code>try/finally</code> structure:</p>
 If there is a need to handle timeouts specially, it is possible to catch
 <code>TimeoutExceeded</code> explicitly. In that case it is important to re-raise the
 original exception afterwards:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-109-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-109-1">1</a></span>
 <span class="normal"><a href="#example-109-2">2</a></span>
 <span class="normal"><a href="#example-109-3">3</a></span>
 <span class="normal"><a href="#example-109-4">4</a></span>
@@ -15395,7 +15396,7 @@ original exception afterwards:</p>
 it is not caught by code handling <a href="https://docs.python.org/3/library/exceptions.html#Exception">Exception</a> and its subtypes. The motivation is
 to avoid timeouts being accidentally disabled if code catches all normal exceptions
 like in this example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-110-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-110-1">1</a></span>
 <span class="normal"><a href="#example-110-2">2</a></span>
 <span class="normal"><a href="#example-110-3">3</a></span>
 <span class="normal"><a href="#example-110-4">4</a></span>
@@ -15427,7 +15428,7 @@ not work. Well behaving keywords should thus avoid long blocking calls that
 cannot be interrupted.</p>
 <p>As an example, <a href="https://docs.python.org/3/library/subprocess.html#subprocess.run">subprocess.run</a> cannot be interrupted on Windows, so
 the following simple keyword cannot be stopped by timeouts there:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-111-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-111-1">1</a></span>
 <span class="normal"><a href="#example-111-2">2</a></span>
 <span class="normal"><a href="#example-111-3">3</a></span>
 <span class="normal"><a href="#example-111-4">4</a></span>
@@ -15440,7 +15441,7 @@ the following simple keyword cannot be stopped by timeouts there:</p>
 <p>This problem can be avoided by using the lower level <a href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen">subprocess.Popen</a>
 and handling waiting in a loop with short timeouts. This adds quite a lot
 of complexity, though, so it may not be worth the effort in all cases.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-112-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-112-1"> 1</a></span>
 <span class="normal"><a href="#example-112-2"> 2</a></span>
 <span class="normal"><a href="#example-112-3"> 3</a></span>
 <span class="normal"><a href="#example-112-4"> 4</a></span>
@@ -15486,7 +15487,7 @@ available variables. The following example demonstrates how to get
 variables</a>. It is also possible to set new variables from libraries
 using <code>set_test_variable</code>, <code>set_suite_variable</code> and
 <code>set_global_variable</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-113-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-113-1"> 1</a></span>
 <span class="normal"><a href="#example-113-2"> 2</a></span>
 <span class="normal"><a href="#example-113-3"> 3</a></span>
 <span class="normal"><a href="#example-113-4"> 4</a></span>
@@ -15543,7 +15544,7 @@ probably work better.</p>
 <p>Another straightforward way to extend an existing library is using
 inheritance. This is illustrated by the example below that adds new
 <code class="name">Title Should Start With</code> keyword to the <a href="https://github.com/robotframework/SeleniumLibrary">SeleniumLibrary</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-114-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-114-1"> 1</a></span>
 <span class="normal"><a href="#example-114-2"> 2</a></span>
 <span class="normal"><a href="#example-114-3"> 3</a></span>
 <span class="normal"><a href="#example-114-4"> 4</a></span>
@@ -15595,7 +15596,7 @@ typically used in test libraries directly by importing the <code class="name">Bu
 library class <a href="#using-robot-frameworks-internal-modules">as discussed earlier</a>. The following example illustrates
 how to implement the same <code class="name">Title Should Start With</code> keyword as in
 the earlier example about <a href="#using-inheritance">using inheritance</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-115-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-115-1">1</a></span>
 <span class="normal"><a href="#example-115-2">2</a></span>
 <span class="normal"><a href="#example-115-3">3</a></span>
 <span class="normal"><a href="#example-115-4">4</a></span>
@@ -15615,7 +15616,7 @@ inheritance is that you can use the original library normally and use
 the new library in addition to it when needed. That is demonstrated in
 the example below where the code from the previous examples is
 expected to be available in a new library <code class="name">SeLibExtensions</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-116-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-116-1">1</a></span>
 <span class="normal"><a href="#example-116-2">2</a></span>
 <span class="normal"><a href="#example-116-3">3</a></span>
 <span class="normal"><a href="#example-116-4">4</a></span>

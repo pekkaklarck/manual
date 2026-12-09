@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Post-processing (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -10785,7 +10786,7 @@ and merging results.</p>
 <a id="post-process outputs"></a></p>
 <h2 id="using-rebot">Using Rebot<a class="headerlink" href="#using-rebot" title="Permanent link">&para;</a></h2>
 <h3 id="synopsis">Synopsis<a class="headerlink" href="#synopsis" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a>rebot [options] outputs
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a>python -m robot.rebot [options] outputs
@@ -10816,7 +10817,7 @@ are created automatically during the test execution. Of course, it is
 not sensible to create the exactly same files, but, for example,
 having one report with all test cases and another with only some
 subset of tests can be useful:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a>rebot output.xml
 </span><span id="line-1-2"><a id="example-1-2" name="example-1-2"></a>rebot path/to/output_file.xml
@@ -10831,7 +10832,7 @@ to a central place, and reports and logs created there.</p>
 create them by using the <code class="option">--output (-o)</code> option. Log and report
 are created by default, but they can be disabled by using value <code>NONE</code>
 (case-insensitive) if they are not needed:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a>rebot --include smoke --output smoke.xml --log none --report none original.xml
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a>rebot --include smoke --output smoke.xml --log none --report none original.xml
 </span></code></pre></div></td></tr></table></div>
 <h2 id="combining-results">Combining results<a class="headerlink" href="#combining-results" title="Permanent link">&para;</a></h2>
 <p>An important feature in Rebot is its ability to combine
@@ -10840,7 +10841,7 @@ for example, running the same test cases on different environments and
 generating an overall report from all outputs. Combining results is
 extremely easy, all that needs to be done is giving several output
 files as arguments:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
 <span class="normal"><a href="#example-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a>rebot output1.xml output2.xml
 </span><span id="line-3-2"><a id="example-3-2" name="example-3-2"></a>rebot outputs/*.xml
 </span></code></pre></div></td></tr></table></div>
@@ -10852,7 +10853,7 @@ suite is created by joining child suite names with an ampersand (&amp;)
 and spaces. These automatically generated names are not that good, and
 it is often a good idea to use <code class="option">--name</code> to give a more
 meaningful name:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a>rebot --name "Browser Compatibility" firefox.xml opera.xml safari.xml ie.xml
 </span><span id="line-4-2"><a id="example-4-2" name="example-4-2"></a>rebot --include smoke --name Smoke c:\results\*.xml
 </span></code></pre></div></td></tr></table></div>
@@ -10863,7 +10864,7 @@ test suite. In these cases it is typically better to merge results instead.
 Merging is done by using <code class="option">--merge (-R)</code> option which changes the way how
 Rebot combines two or more output files. This option itself takes no
 arguments and all other command line options can be used with it normally:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-5-1"><a id="example-5-1" name="example-5-1"></a>rebot --merge original.xml merged.xml
 </span><span id="line-5-2"><a id="example-5-2" name="example-5-2"></a>rebot --merge --name Example first.xml second.xml third.xml
 </span></code></pre></div></td></tr></table></div>
@@ -10893,7 +10894,7 @@ An exception to this rule is that <a href="../tests/#skipped">skipped</a> tests 
 and original tests preserved.</p>
 <p>This usage is best illustrated by a practical example using
 <code class="option">--rerunfailed</code> and <code class="option">--merge</code> together:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
 <span class="normal"><a href="#example-6-2">2</a></span>
 <span class="normal"><a href="#example-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-6-1"><a id="example-6-1" name="example-6-1"></a>robot --output original.xml tests                          # first execute all tests
 </span><span id="line-6-2"><a id="example-6-2" name="example-6-2"></a>robot --rerunfailed original.xml --output rerun.xml tests  # then re-execute failing
@@ -10913,7 +10914,7 @@ section.</p>
 <p>Another important use case for the <code class="option">--merge</code> option is merging results
 got when running a test suite in pieces using, for example, <code class="option">--include</code>
 and <code class="option">--exclude</code> options:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
 <span class="normal"><a href="#example-7-2">2</a></span>
 <span class="normal"><a href="#example-7-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a>robot --include smoke --output smoke.xml tests   # first run some tests
 </span><span id="line-7-2"><a id="example-7-2" name="example-7-2"></a>robot --exclude smoke --output others.xml tests  # then run others
@@ -10928,16 +10929,16 @@ be same in all outputs.</p>
 <p>Rebot can create and process output files also in the <a href="https://json.org">JSON</a> format.
 Creating JSON output files is done using the normal <code class="option">--output</code> option
 so that the specified file has a <code class="file">.json</code> extension:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-8-1"><a id="example-8-1" name="example-8-1"></a>rebot --output output.json output.xml
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-8-1"><a id="example-8-1" name="example-8-1"></a>rebot --output output.json output.xml
 </span></code></pre></div></td></tr></table></div>
 <p>When reading output files, JSON files are automatically recognized by
 the extension:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-9-1"><a id="example-9-1" name="example-9-1"></a>rebot output.json
 </span><span id="line-9-2"><a id="example-9-2" name="example-9-2"></a>rebot output1.json output2.json
 </span></code></pre></div></td></tr></table></div>
 <p>When combining or merging results, it is possible to mix JSON and XML output files:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-10-1"><a id="example-10-1" name="example-10-1"></a>rebot output1.xml output2.json
 </span><span id="line-10-2"><a id="example-10-2" name="example-10-2"></a>rebot --merge original.xml rerun.json
 </span></code></pre></div></td></tr></table></div>

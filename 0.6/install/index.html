@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Install (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -10771,7 +10772,7 @@
 <p>These instructions cover installing <a href="https://robotframework.org">Robot Framework</a> and its preconditions on
 different operating systems. If you already have <a href="https://python.org">Python</a> installed, you can
 install Robot Framework using the standard package manager <a href="https://pip.pypa.io">pip</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">pip</span> <span class="n">install</span> <span class="n">robotframework</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">pip</span> <span class="n">install</span> <span class="n">robotframework</span>
 </code></pre></div></td></tr></table></div>
 <h2 id="python-installation">Python installation<a class="headerlink" href="#python-installation" title="Permanent link">&para;</a></h2>
 <p><a href="https://robotframework.org">Robot Framework</a> is implemented using <a href="https://python.org">Python</a>, and a precondition to install
@@ -10790,7 +10791,7 @@ to learn how to install them. This is also true if you want to use some other
 Python version than the one provided by your distribution by default.</p>
 <p>To check what Python version you have installed, you can run <code>python --version</code>
 command in a terminal:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a>$ python --version
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a>Python 3.12.7
 </span></code></pre></div></td></tr></table></div>
@@ -10799,7 +10800,7 @@ may use that. To use Python 3, you can use <code>python3</code> command or even 
 specific command like <code>python3.12</code>. You need to use these version specific variants
 also if you have multiple Python 3 versions installed and need to pinpoint which
 one to use:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span>
 <span class="normal"><a href="#example-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a>$ python3.11 --version
@@ -10826,7 +10827,7 @@ execute from the command line. When using the
 you just need to select the <code>Add Python 3.x to PATH</code> checkbox on the first dialog.</p>
 <p>To make sure Python installation has been successful and Python has been
 added to <code>PATH</code>, you can open the command prompt and execute <code>python --version</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a>C:\&gt;python --version
 </span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a>Python 3.11.9
 </span></code></pre></div></td></tr></table></div>
@@ -10834,7 +10835,7 @@ added to <code>PATH</code>, you can open the command prompt and execute <code>py
 when you execute <code>python</code> is the one first in <code>PATH</code>. If you need to use others,
 the easiest way is using the official
 <a href="https://docs.python.org/3/using/windows.html#launcher">py launcher</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
 <span class="normal"><a href="#example-3-2">2</a></span>
 <span class="normal"><a href="#example-3-3">3</a></span>
 <span class="normal"><a href="#example-3-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a>C:\&gt;py --version
@@ -10914,7 +10915,7 @@ This is typically easiest done by running <code>python -m pip</code> and substit
 <code>python</code> with the Python version you want to use.</p>
 <p>To make sure you have pip available, you can run <code>pip --version</code> or equivalent.</p>
 <p>Examples on Linux:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span>
 <span class="normal"><a href="#example-4-3">3</a></span>
 <span class="normal"><a href="#example-4-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a>$ pip --version
@@ -10923,7 +10924,7 @@ This is typically easiest done by running <code>python -m pip</code> and substit
 </span><span id="line-4-4"><a id="example-4-4" name="example-4-4"></a>pip 24.2 from ... (python 3.12)
 </span></code></pre></div></td></tr></table></div>
 <p>Examples on Windows:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span>
 <span class="normal"><a href="#example-5-3">3</a></span>
 <span class="normal"><a href="#example-5-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-5-1"><a id="example-5-1" name="example-5-1"></a>C:\&gt; pip --version
@@ -10938,7 +10939,7 @@ need to use some of the other approaches explained above in your environment.</p
 installs from the <a href="https://pypi.org/project/robotframework">Python Package Index (PyPI)</a>, but it can also install
 packages downloaded from the PyPI separately. The most common usages are
 shown below and <a href="https://pip.pypa.io">pip</a> documentation has more information and examples.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1"> 1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1"> 1</a></span>
 <span class="normal"><a href="#example-6-2"> 2</a></span>
 <span class="normal"><a href="#example-6-3"> 3</a></span>
 <span class="normal"><a href="#example-6-4"> 4</a></span>
@@ -10987,7 +10988,7 @@ package from <a href="https://pypi.org/project/robotframework">PyPI</a> and extr
 <a href="https://github.com/robotframework/robotframework">GitHub repository</a> and
 checking out the appropriate release tag.</p>
 <p>Once you have the source code, you can install it with the following command:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a>python setup.py install
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a>python setup.py install
 </span></code></pre></div></td></tr></table></div>
 <p>The <code>setup.py</code> script accepts several arguments allowing, for example,
 installation into a non-default location that does not require administrative
@@ -10996,7 +10997,7 @@ rights. It is also used for creating different distribution packages. Run
 <h2 id="verifying-installation">Verifying installation<a class="headerlink" href="#verifying-installation" title="Permanent link">&para;</a></h2>
 <p>To make sure that the correct Robot Framework version has been installed, run
 the following command:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
 <span class="normal"><a href="#example-8-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-8-1"><a id="example-8-1" name="example-8-1"></a>$ robot --version
 </span><span id="line-8-2"><a id="example-8-2" name="example-8-2"></a>Robot Framework 7.1 (Python 3.12.7 on linux)
 </span></code></pre></div></td></tr></table></div>
@@ -11005,7 +11006,7 @@ or recognized, a good first step is double-checking the <a href="#configuring-pa
 <p>If you have installed Robot Framework under multiple Python versions, running
 <code>robot</code> will execute the one first in <a href="#configuring-path">PATH</a>. To select explicitly, you can
 run <code>python -m robot</code> and substitute <code>python</code> with the right Python version.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span>
 <span class="normal"><a href="#example-9-3">3</a></span>
 <span class="normal"><a href="#example-9-4">4</a></span>

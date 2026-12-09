@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Doc format (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -11157,7 +11158,7 @@ documentation format that is used.</p>
 <h3 id="newlines">Newlines<a class="headerlink" href="#newlines" title="Permanent link">&para;</a></h3>
 <p>When documenting and adding metadata to suites, tests and keywords, newlines can
 be created by using the <code>\n</code> <a href="../../syntax/data/#escape-sequence">escape sequence</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a><span class="kn">Documentation</span><span class="w">    </span><span class="sd">First line.</span><span class="se">\n\n</span><span class="sd">Second paragraph. This time</span><span class="se">\n</span><span class="sd">with multiple lines.</span>
@@ -11175,7 +11176,7 @@ characters also make the documentation harder to read. This can be avoided,
 though, as newlines are inserted automatically
 between <a href="../../syntax/data/#dividing-data-to-several-rows">continued documentation and metadata lines</a>. In practice this
 means that the above example could be written also as follows:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
 <span class="normal"><a href="#example-1-2"> 2</a></span>
 <span class="normal"><a href="#example-1-3"> 3</a></span>
 <span class="normal"><a href="#example-1-4"> 4</a></span>
@@ -11199,7 +11200,7 @@ means that the above example could be written also as follows:</p>
 </span></code></pre></div></td></tr></table></div>
 <p>No automatic newline is added if a line already ends with a literal newline
 or if it ends with an <a href="../../syntax/data/#escaping">escaping backslash</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span>
 <span class="normal"><a href="#example-2-4">4</a></span>
@@ -11219,7 +11220,7 @@ or if it ends with an <a href="../../syntax/data/#escaping">escaping backslash</
 <p>Unlike elsewhere in Robot Framework data, leading spaces and consecutive internal
 spaces are preserved in documentation and metadata. This makes it possible, for example,
 to split list items to multiple rows and have preformatted text with spaces:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
 <span class="normal"><a href="#example-3-2"> 2</a></span>
 <span class="normal"><a href="#example-3-3"> 3</a></span>
 <span class="normal"><a href="#example-3-4"> 4</a></span>
@@ -11262,7 +11263,7 @@ the newline is added manually or automatically. Multiple paragraphs can be separ
 with an empty line (i.e. two newlines) and also tables, lists, and other
 specially formatted blocks end paragraphs.</p>
 <p>For example, this documentation:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span>
 <span class="normal"><a href="#example-4-3">3</a></span>
 <span class="normal"><a href="#example-4-4">4</a></span>
@@ -11353,14 +11354,14 @@ brackets and the pipe character between the parts are mandatory in all cases.</p
 <p>If neither <code>link</code> nor <code>content</code> is an image, the end result is
 a normal link where <code>link</code> is the link target and <code>content</code>
 the visible text:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-5-1"><a id="example-5-1" name="example-5-1"></a>[file.html|this file] -&gt; &lt;a href="file.html"&gt;this file&lt;/a&gt;
 </span><span id="line-5-2"><a id="example-5-2" name="example-5-2"></a>[http://host|that host] -&gt; &lt;a href="http://host"&gt;that host&lt;/a&gt;
 </span></code></pre></div></td></tr></table></div>
 <h4 id="link-with-image-content">Link with image content<a class="headerlink" href="#link-with-image-content" title="Permanent link">&para;</a></h4>
 <p>If <code>content</code> is an image, you get a link where the link content is an
 image. Link target is created by <code>link</code> and it can be either text or image:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
 <span class="normal"><a href="#example-6-2">2</a></span>
 <span class="normal"><a href="#example-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-6-1"><a id="example-6-1" name="example-6-1"></a>[robot.html|robot.png] -&gt; &lt;a href="robot.html"&gt;&lt;img src="robot.png"&gt;&lt;/a&gt;
 </span><span id="line-6-2"><a id="example-6-2" name="example-6-2"></a>[robot.html|data:image/png;base64,oooxxx=] -&gt; &lt;a href="robot.html"&gt;&lt;img src="data:image/png;base64,oooxxx="&gt;&lt;/a&gt;
@@ -11370,7 +11371,7 @@ image. Link target is created by <code>link</code> and it can be either text or 
 <p>If <code>link</code> is an image but <code>content</code> is not, the syntax creates an
 image where the <code>content</code> is the title text shown when mouse is over
 the image:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
 <span class="normal"><a href="#example-7-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a>[robot.jpeg|Robot rocks!] -&gt; &lt;img src="robot.jpeg" title="Robot rocks!"&gt;
 </span><span id="line-7-2"><a id="example-7-2" name="example-7-2"></a>[data:image/png;base64,oooxxx=|Robot rocks!] -&gt; &lt;img src="data:image/png;base64,oooxxx=" title="Robot rocks!"&gt;
 </span></code></pre></div></td></tr></table></div>
@@ -11378,7 +11379,7 @@ the image:</p>
 <p>If documentation gets longer, it is often a good idea to split it into sections.
 It is possible to separate sections with headers using syntax <code>= My Header =</code>,
 where the number of equal signs denotes the header level:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1"> 1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1"> 1</a></span>
 <span class="normal"><a href="#example-8-2"> 2</a></span>
 <span class="normal"><a href="#example-8-3"> 3</a></span>
 <span class="normal"><a href="#example-8-4"> 4</a></span>
@@ -11412,7 +11413,7 @@ as column separators and newlines as row separators. Header
 cells can be created by surrounding the cell content with equal signs
 and optional spaces like <code>= Header =</code> or <code>=Header=</code>. Tables
 cells can also contain links and formatting such as bold and italics:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span>
 <span class="normal"><a href="#example-9-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-9-1"><a id="example-9-1" name="example-9-1"></a>| =A= |  =B=  | = C =  |
 </span><span id="line-9-2"><a id="example-9-2" name="example-9-2"></a>| _1_ | Hello | world! |
@@ -11434,7 +11435,7 @@ formatted like this in HTML:</p>
 List items can be split into multiple lines by indenting continuing lines with
 one or more spaces. A line that does not start with <code class="codesc">-</code> and is not
 indented ends the list:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span>
 <span class="normal"><a href="#example-10-4">4</a></span>
@@ -11463,7 +11464,7 @@ The starting <code class="codesc">|</code> sequence will be removed from the res
 but all other whitespace is preserved.</p>
 <p>In the following documentation, the two middle lines form a preformatted
 block when converted to HTML:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
 <span class="normal"><a href="#example-11-2">2</a></span>
 <span class="normal"><a href="#example-11-3">3</a></span>
 <span class="normal"><a href="#example-11-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-11-1"><a id="example-11-1" name="example-11-1"></a>Doc before block:
@@ -11482,7 +11483,7 @@ block when converted to HTML:</p>
 <p>Horizontal rulers (the <code>&lt;hr&gt;</code> tag) make it possible to separate larger
 sections from each others, and they can be created by having three or more
 hyphens alone on a line:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span>
 <span class="normal"><a href="#example-12-2">2</a></span>
 <span class="normal"><a href="#example-12-3">3</a></span>
 <span class="normal"><a href="#example-12-4">4</a></span>
@@ -11541,10 +11542,10 @@ that are not documented here.</p>
 <h3 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h3>
 <p><a href="https://python-markdown.github.io/">Python-Markdown</a> is an optional dependency and users need to <a href="https://python-markdown.github.io/install/">install</a> it
 themselves. That is typically done by running:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-13-1"><a id="example-13-1" name="example-13-1"></a>pip install markdown
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-13-1"><a id="example-13-1" name="example-13-1"></a>pip install markdown
 </span></code></pre></div></td></tr></table></div>
 <p>If syntax highlighting is needed, also <a href="https://pygments.org/">Pygments</a> needs to be installed:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-14-1"><a id="example-14-1" name="example-14-1"></a>pip install pygments
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-14-1"><a id="example-14-1" name="example-14-1"></a>pip install pygments
 </span></code></pre></div></td></tr></table></div>
 <h3 id="inline-styles_1">Inline styles<a class="headerlink" href="#inline-styles_1" title="Permanent link">&para;</a></h3>
 <p>Markdown supports inline styles <strong>bold</strong>, <em>italics</em> and <code>code</code>. Bold text can
@@ -11558,7 +11559,7 @@ Asterisks or underscores do not have a special meaning inside backticks,
 so something like <code class="codesc">`__str__`</code> is formatted as code with <code>__str__</code>
 and not as bold code with only <code>str</code>.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-15-1"><a id="example-15-1" name="example-15-1"></a>Here we have some <span class="gs">**bold text**</span>, some <span class="ge">*italics*</span> and finally some <span class="sb">`code`</span>.
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-15-1"><a id="example-15-1" name="example-15-1"></a>Here we have some <span class="gs">**bold text**</span>, some <span class="ge">*italics*</span> and finally some <span class="sb">`code`</span>.
 </span></code></pre></div></td></tr></table></div>
 <h3 id="linking">Linking<a class="headerlink" href="#linking" title="Permanent link">&para;</a></h3>
 <h4 id="inline-links">Inline links<a class="headerlink" href="#inline-links" title="Permanent link">&para;</a></h4>
@@ -11566,7 +11567,7 @@ and not as bold code with only <code>str</code>.</p>
 <code>[an example](http://example.com)</code>. This link syntax supports also optional
 title text like <code>[an example](http://example.com "Optional title")</code>.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
 <span class="normal"><a href="#example-16-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-16-1"><a id="example-16-1" name="example-16-1"></a>[<span class="nt">Robot Framework</span>](<span class="na">https://robotframework.org</span>) development is supported by
 </span><span id="line-16-2"><a id="example-16-2" name="example-16-2"></a>[<span class="nt">Robot Framework Foundation</span>](<span class="na">https://robotframework.org/foundation "Join us!"</span>).
 </span></code></pre></div></td></tr></table></div>
@@ -11577,7 +11578,7 @@ times. Using this style requires the reference to be created separately using
 syntax <code>[reference]: http://example.com "Optional title"</code> somewhere in the
 document.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
 <span class="normal"><a href="#example-17-2">2</a></span>
 <span class="normal"><a href="#example-17-3">3</a></span>
 <span class="normal"><a href="#example-17-4">4</a></span>
@@ -11593,7 +11594,7 @@ like <code>[reference]</code>, but this syntax is not supported by all Markdown 
 Reference matching is case-insensitive in general and in with Robot Framework
 also spaces and underscores are ignored.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
 <span class="normal"><a href="#example-18-2">2</a></span>
 <span class="normal"><a href="#example-18-3">3</a></span>
 <span class="normal"><a href="#example-18-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-18-1"><a id="example-18-1" name="example-18-1"></a>[Robot Framework] development is supported by [Robot Framework Foundation].
@@ -11607,10 +11608,10 @@ and argument types available as link targets automatically.</p>
 <h4 id="autolinks">Autolinks<a class="headerlink" href="#autolinks" title="Permanent link">&para;</a></h4>
 <p>URLs and email addresses inside <code>&lt;</code> and <code>&gt;</code> are automatically made clickable
 links and the surrounding angle brackets are removed:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-19-1"><a id="example-19-1" name="example-19-1"></a>Our website is at &lt;http://example.com&gt;. You can reach us via &lt;info@example.com&gt;.
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-19-1"><a id="example-19-1" name="example-19-1"></a>Our website is at &lt;http://example.com&gt;. You can reach us via &lt;info@example.com&gt;.
 </span></code></pre></div></td></tr></table></div>
 <p>URLs are recognized also without special formatting:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-20-1"><a id="example-20-1" name="example-20-1"></a>Robot Framework website is at https://robotframework.org.
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-20-1"><a id="example-20-1" name="example-20-1"></a>Robot Framework website is at https://robotframework.org.
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -11623,7 +11624,7 @@ convenience.</p>
 separating headers from rest of the table. The whole table can be surrounded
 with pipes as well, but that is not required.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1">1</a></span>
 <span class="normal"><a href="#example-21-2">2</a></span>
 <span class="normal"><a href="#example-21-3">3</a></span>
 <span class="normal"><a href="#example-21-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-21-1"><a id="example-21-1" name="example-21-1"></a>Header 1 | Header 2 | Header 3
@@ -11635,7 +11636,7 @@ with pipes as well, but that is not required.</p>
 be controlled by starting or ending the hyphen line with a colon like <code>:---</code> (left),
 <code>---:</code> (right) and <code>:--:</code> (center), but this then affects the whole column.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
 <span class="normal"><a href="#example-22-2">2</a></span>
 <span class="normal"><a href="#example-22-3">3</a></span>
 <span class="normal"><a href="#example-22-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-22-1"><a id="example-22-1" name="example-22-1"></a>| Left   |  Center  |  Right |
@@ -11658,14 +11659,14 @@ syntax is somewhat widely used, though.</p>
 <h4 id="unordered-lists">Unordered lists<a class="headerlink" href="#unordered-lists" title="Permanent link">&para;</a></h4>
 <p>Unordered lists can be created using <code>*</code>, <code>+</code> or <code>-</code> as the list marker followed
 with one or more spaces:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
 <span class="normal"><a href="#example-23-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-23-1"><a id="example-23-1" name="example-23-1"></a><span class="k">-</span><span class="w"> </span>First item.
 </span><span id="line-23-2"><a id="example-23-2" name="example-23-2"></a><span class="k">-</span><span class="w"> </span>Second item.
 </span></code></pre></div></td></tr></table></div>
 <h4 id="ordered-lists">Ordered lists<a class="headerlink" href="#ordered-lists" title="Permanent link">&para;</a></h4>
 <p>Ordered lists are created with a number followed by a period and one or more
 spaces:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
 <span class="normal"><a href="#example-24-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-24-1"><a id="example-24-1" name="example-24-1"></a><span class="k">1.</span> First item.
 </span><span id="line-24-2"><a id="example-24-2" name="example-24-2"></a><span class="k">2.</span> Second item.
 </span></code></pre></div></td></tr></table></div>
@@ -11673,7 +11674,7 @@ spaces:</p>
 <p>If a list item is long, it can be split to multiple lines. Indenting lines
 is not necessary, but it makes the syntax easier to read.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span>
 <span class="normal"><a href="#example-25-2">2</a></span>
 <span class="normal"><a href="#example-25-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-25-1"><a id="example-25-1" name="example-25-1"></a><span class="k">-</span><span class="w"> </span>This list item is pretty long. It is thus
 </span><span id="line-25-2"><a id="example-25-2" name="example-25-2"></a>  split to multiple lines.
@@ -11683,7 +11684,7 @@ is not necessary, but it makes the syntax easier to read.</p>
 <p>Nested lists are supported, but they <em>must be indented by four spaces</em>.
 Empty rows can be added between lists, but they are not mandatory.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
 <span class="normal"><a href="#example-26-2">2</a></span>
 <span class="normal"><a href="#example-26-3">3</a></span>
 <span class="normal"><a href="#example-26-4">4</a></span>
@@ -11699,7 +11700,7 @@ Empty rows can be added between lists, but they are not mandatory.</p>
 <em>must be indented with four spaces</em>. The initial content can be aligned to
 the same level to avoid inconsistent alignment.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1"> 1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1"> 1</a></span>
 <span class="normal"><a href="#example-27-2"> 2</a></span>
 <span class="normal"><a href="#example-27-3"> 3</a></span>
 <span class="normal"><a href="#example-27-4"> 4</a></span>
@@ -11736,7 +11737,7 @@ markup with different tools if you have strict interoperability needs.</p>
 of hash characters specifies the header level. This syntax supports up to
 six header levels.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1"> 1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1"> 1</a></span>
 <span class="normal"><a href="#example-28-2"> 2</a></span>
 <span class="normal"><a href="#example-28-3"> 3</a></span>
 <span class="normal"><a href="#example-28-4"> 4</a></span>
@@ -11761,7 +11762,7 @@ six header levels.</p>
 <p>Alternatively headers can be underlined with <code>=</code> (level 1) and <code>-</code> (level 2).
 This syntax supports only two header levels.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1"> 1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1"> 1</a></span>
 <span class="normal"><a href="#example-29-2"> 2</a></span>
 <span class="normal"><a href="#example-29-3"> 3</a></span>
 <span class="normal"><a href="#example-29-4"> 4</a></span>
@@ -11790,7 +11791,7 @@ This syntax supports only two header levels.</p>
 automatically based on the used <a href="../../syntax/data/#test-data-sections">section headers</a> so that the two highest
 level headers are included.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1"> 1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1"> 1</a></span>
 <span class="normal"><a href="#example-30-2"> 2</a></span>
 <span class="normal"><a href="#example-30-3"> 3</a></span>
 <span class="normal"><a href="#example-30-4"> 4</a></span>
@@ -11843,7 +11844,7 @@ tilde (<code>~~~</code>) characters and are closed with a matching fence. The op
 fence can also contain the language name and possible other information
 for the underlying Markdown engine.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
 <span class="normal"><a href="#example-31-2">2</a></span>
 <span class="normal"><a href="#example-31-3">3</a></span>
 <span class="normal"><a href="#example-31-4">4</a></span>
@@ -11870,7 +11871,7 @@ elements.</p>
 the code will be syntax highlighted. Pygments supports also Robot Framework
 out-of-the-box which makes creating examples easy.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
 <span class="normal"><a href="#example-32-2"> 2</a></span>
 <span class="normal"><a href="#example-32-3"> 3</a></span>
 <span class="normal"><a href="#example-32-4"> 4</a></span>
@@ -11896,7 +11897,7 @@ out-of-the-box which makes creating examples easy.</p>
 starts with shebang like <code>#!python</code> or with three colons followed by
 the language name like <code>:::robotframework</code>.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1">1</a></span>
 <span class="normal"><a href="#example-33-2">2</a></span>
 <span class="normal"><a href="#example-33-3">3</a></span>
 <span class="normal"><a href="#example-33-4">4</a></span>
@@ -11914,7 +11915,7 @@ the language name like <code>:::robotframework</code>.</p>
 <p>Admonitions, also known as alerts or callouts, make it easy to create notes,
 tips and warnings that stand out from the normal text. Robot Framework supports
 them using the following syntax:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1">1</a></span>
 <span class="normal"><a href="#example-34-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-34-1"><a id="example-34-1" name="example-34-1"></a><span class="k">&gt; </span><span class="ge">[!TYPE] Optional title</span>
 </span><span id="line-34-2"><a id="example-34-2" name="example-34-2"></a><span class="k">&gt; </span><span class="ge">Admonition text. Can contain multiple paragraphs and normal *formatting*.</span>
 </span></code></pre></div></td></tr></table></div>
@@ -11935,7 +11936,7 @@ supports the same types that GitHub does:</p>
 <p>If a type is not recognized, it is treated the same way as the <code>NOTE</code> type.
 If the optional title is omitted, the capitalized type name is used instead.</p>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-35-1">1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-35-1">1</a></span>
 <span class="normal"><a href="#example-35-2">2</a></span>
 <span class="normal"><a href="#example-35-3">3</a></span>
 <span class="normal"><a href="#example-35-4">4</a></span>

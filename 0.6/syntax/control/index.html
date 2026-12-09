@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Control structures (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -11518,7 +11519,7 @@ a separator, and finally the values to iterate. These values can contain
 ends with <code>END</code> (case-sensitive) on its own row. Keywords inside the loop
 do not need to be indented, but that is highly recommended to make the syntax
 easier to read.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1"> 1</a></span>
 <span class="normal"><a href="#example-0-2"> 2</a></span>
 <span class="normal"><a href="#example-0-3"> 3</a></span>
 <span class="normal"><a href="#example-0-4"> 4</a></span>
@@ -11553,7 +11554,7 @@ loop is run altogether ten times.</p>
 illustrated by the example below, where <code>@{ELEMENTS}</code> contains
 an arbitrarily long list of elements and keyword <code class="name">Start Element</code> is
 used with all of them one by one.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span>
 <span class="normal"><a href="#example-1-4">4</a></span>
@@ -11568,7 +11569,7 @@ used with all of them one by one.</p>
 The marker to start the loop was <code>:FOR</code> instead of <code>FOR</code> and loop contents needed
 to be explicitly marked with a backslash instead of using the <code>END</code> marker to end
 the loop. The first example above would look like this using the old syntax:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span>
 <span class="normal"><a href="#example-2-4">4</a></span>
@@ -11585,7 +11586,7 @@ removed altogether in Robot Framework 4.0.</p>
 <h3 id="nesting-for-loops">Nesting <code>FOR</code> loops<a class="headerlink" href="#nesting-for-loops" title="Permanent link">&para;</a></h3>
 <p>Starting from Robot Framework 4.0, it is possible to use nested <code>FOR</code> loops
 simply by adding a loop inside another loop:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
 <span class="normal"><a href="#example-3-2">2</a></span>
 <span class="normal"><a href="#example-3-3">3</a></span>
 <span class="normal"><a href="#example-3-4">4</a></span>
@@ -11603,7 +11604,7 @@ simply by adding a loop inside another loop:</p>
 </span></code></pre></div></td></tr></table></div>
 <p>There can be multiple nesting levels and loops can also be combined with
 other control structures:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1"> 1</a></span>
 <span class="normal"><a href="#example-4-2"> 2</a></span>
 <span class="normal"><a href="#example-4-3"> 3</a></span>
 <span class="normal"><a href="#example-4-4"> 4</a></span>
@@ -11639,7 +11640,7 @@ dividable by the number of variables. Each iteration consumes as many
 values as there are variables.</p>
 <p>If there are lot of values to iterate, it is often convenient to organize
 them below the loop variables, as in the first loop of the example below:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1"> 1</a></span>
 <span class="normal"><a href="#example-5-2"> 2</a></span>
 <span class="normal"><a href="#example-5-3"> 3</a></span>
 <span class="normal"><a href="#example-5-4"> 4</a></span>
@@ -11683,7 +11684,7 @@ is negative, it is used as decrement.</p>
 with the range limits. This is especially useful when the limits are
 specified with variables. Start, end and step are typically given as
 integers, but using float values is possible as well.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1"> 1</a></span>
 <span class="normal"><a href="#example-6-2"> 2</a></span>
 <span class="normal"><a href="#example-6-3"> 3</a></span>
 <span class="normal"><a href="#example-6-4"> 4</a></span>
@@ -11766,7 +11767,7 @@ except that the separator between variables and values is <code>IN ENUMERATE</co
 variable before any other loop-variables. By default the index has a value <code>0</code>
 on the first iteration, <code>1</code> on the second, and so on.</p>
 <p>For example, the following two test cases do the same thing:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1"> 1</a></span>
 <span class="normal"><a href="#example-7-2"> 2</a></span>
 <span class="normal"><a href="#example-7-3"> 3</a></span>
 <span class="normal"><a href="#example-7-4"> 4</a></span>
@@ -11799,7 +11800,7 @@ on the first iteration, <code>1</code> on the second, and so on.</p>
 <p>Starting from Robot Framework 4.0, it is possible to specify a custom start index
 by using <code>start=&lt;index&gt;</code> syntax as the last item of the <code>FOR ... IN ENUMERATE ...</code>
 header:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1"> 1</a></span>
 <span class="normal"><a href="#example-8-2"> 2</a></span>
 <span class="normal"><a href="#example-8-3"> 3</a></span>
 <span class="normal"><a href="#example-8-4"> 4</a></span>
@@ -11833,7 +11834,7 @@ itself come from a variable. If the last actual item to enumerate would start wi
 <p>Just like with regular <code>FOR</code> loops, you can loop over multiple values per loop
 iteration as long as the number of values in your list is evenly divisible by
 the number of loop-variables (excluding the index variable):</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span>
 <span class="normal"><a href="#example-9-3">3</a></span>
 <span class="normal"><a href="#example-9-4">4</a></span>
@@ -11851,7 +11852,7 @@ the number of loop-variables (excluding the index variable):</p>
 </span></code></pre></div></td></tr></table></div>
 <p>If you only use one loop variable with <code>FOR-IN-ENUMERATE</code> loops, that variable
 will become a Python tuple containing the index and the iterated value:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span>
 <span class="normal"><a href="#example-10-4">4</a></span>
@@ -11873,7 +11874,7 @@ feature in Robot Framework 3.2.</p>
 Robot Framework has a shortcut for this case: <code>FOR ... IN ZIP ...</code>, which
 is derived from the <a href="https://docs.python.org/library/functions.html#zip">Python built-in zip() function</a>.</p>
 <p>This may be easiest to show with an example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1"> 1</a></span>
 <span class="normal"><a href="#example-11-2"> 2</a></span>
 <span class="normal"><a href="#example-11-3"> 3</a></span>
 <span class="normal"><a href="#example-11-4"> 4</a></span>
@@ -11910,7 +11911,7 @@ Values used with <code>FOR-IN-ZIP</code> loops must be lists or list-like object
 <code>${items}</code> or as <a href="../variables/#list-variables">list variables</a> like <code>@{lists}</code> that yield the actual
 iterated lists. The former approach is more common and it was already
 demonstrated above. The latter approach works like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1"> 1</a></span>
 <span class="normal"><a href="#example-12-2"> 2</a></span>
 <span class="normal"><a href="#example-12-3"> 3</a></span>
 <span class="normal"><a href="#example-12-4"> 4</a></span>
@@ -11933,7 +11934,7 @@ demonstrated above. The latter approach works like this:</p>
 <p>The number of lists to iterate over is not limited, but it must match
 the number of loop variables. Alternatively, there can be just one loop
 variable that then becomes a Python tuple getting items from all lists.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1"> 1</a></span>
 <span class="normal"><a href="#example-13-2"> 2</a></span>
 <span class="normal"><a href="#example-13-3"> 3</a></span>
 <span class="normal"><a href="#example-13-4"> 4</a></span>
@@ -11982,7 +11983,7 @@ This can be changed by using the <code>mode</code> option that has three possibl
   <code>fill</code>.</li>
 </ul>
 <p>All these modes are illustrated by the following examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1"> 1</a></span>
 <span class="normal"><a href="#example-14-2"> 2</a></span>
 <span class="normal"><a href="#example-14-3"> 3</a></span>
 <span class="normal"><a href="#example-14-4"> 4</a></span>
@@ -12055,7 +12056,7 @@ values to be a <a href="../variables/#dictionary-variable">dictionary variable</
 It is possible to use multiple dictionary variables and to give additional
 items in <code>key=value</code> syntax. Items are iterated in the order they are defined
 and if same key gets multiple values the last value will be used.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1"> 1</a></span>
 <span class="normal"><a href="#example-15-2"> 2</a></span>
 <span class="normal"><a href="#example-15-3"> 3</a></span>
 <span class="normal"><a href="#example-15-4"> 4</a></span>
@@ -12101,7 +12102,7 @@ a tuple containing the key and the value. If only one variable is used with
 the value. Two variables with <code>FOR-IN-ENUMERATE</code> loops means assigning the index
 to the first variable and making the second variable a tuple containing the key
 and the value.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1"> 1</a></span>
 <span class="normal"><a href="#example-16-2"> 2</a></span>
 <span class="normal"><a href="#example-16-3"> 3</a></span>
 <span class="normal"><a href="#example-16-4"> 4</a></span>
@@ -12134,7 +12135,7 @@ and the value.</p>
 <p>In addition to iterating over names and values in dictionaries, it is possible
 to iterate over keys and then possibly fetch the value based on it. This syntax
 requires using dictionaries as <a href="../variables/#list-variables">list variables</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
 <span class="normal"><a href="#example-17-2">2</a></span>
 <span class="normal"><a href="#example-17-3">3</a></span>
 <span class="normal"><a href="#example-17-4">4</a></span>
@@ -12153,7 +12154,7 @@ over dictionary keys like the last example above demonstrates.</p>
 <h3 id="loop-variable-conversion">Loop variable conversion<a class="headerlink" href="#loop-variable-conversion" title="Permanent link">&para;</a></h3>
 <p><a href="../variables/#variable-type-conversion">Variable type conversion</a> works also with FOR loop variables. The desired type
 can be added to any loop variable by using the familiar <code>${name: type}</code> syntax.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1"> 1</a></span>
 <span class="normal"><a href="#example-18-2"> 2</a></span>
 <span class="normal"><a href="#example-18-3"> 3</a></span>
 <span class="normal"><a href="#example-18-4"> 4</a></span>
@@ -12191,7 +12192,7 @@ repeat a single keyword. In these cases it is often easier to use
 keyword and how many times to repeat it as arguments. The times to
 repeat the keyword can have an optional postfix <code>times</code> or <code>x</code>
 to make the syntax easier to read.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
 <span class="normal"><a href="#example-19-2">2</a></span>
 <span class="normal"><a href="#example-19-3">3</a></span>
 <span class="normal"><a href="#example-19-4">4</a></span>
@@ -12213,7 +12214,7 @@ alternative to <a href="#for-loops">FOR loops</a>.</p>
 <p><code>WHILE</code> loops are new in Robot Framework 5.0.</p>
 </div>
 <h3 id="basic-while-syntax">Basic <code>WHILE</code> syntax<a class="headerlink" href="#basic-while-syntax" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
 <span class="normal"><a href="#example-20-2">2</a></span>
 <span class="normal"><a href="#example-20-3">3</a></span>
 <span class="normal"><a href="#example-20-4">4</a></span>
@@ -12253,7 +12254,7 @@ or <code>x</code> suffix after the value like <code>100 times</code>. When the l
 it is possible to use <a href="../../appendix/time_format/#time-format">time strings</a> like <code>10 s</code> or <code>1 hour 10 minutes</code>.
 The limit can also be disabled altogether by using <code>NONE</code> (case-insensitive).
 All these options are illustrated by the examples below.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1"> 1</a></span>
 <span class="normal"><a href="#example-21-2"> 2</a></span>
 <span class="normal"><a href="#example-21-3"> 3</a></span>
 <span class="normal"><a href="#example-21-4"> 4</a></span>
@@ -12309,7 +12310,7 @@ and <code>fail</code>, case insensitively. If the value is <code>pass</code>, th
 normally when the limit is reached and the status of the <code>WHILE</code> loop will be <code>PASS</code>.
 The value <code>fail</code> works similarly as the default behavior, e.g. the loop and the
 test will fail if the limit is exceeded.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1"> 1</a></span>
 <span class="normal"><a href="#example-22-2"> 2</a></span>
 <span class="normal"><a href="#example-22-3"> 3</a></span>
 <span class="normal"><a href="#example-22-4"> 4</a></span>
@@ -12340,7 +12341,7 @@ test will fail if the limit is exceeded.</p>
 seconds. Use the 'limit' argument to increase or remove the limit if
 needed.</code>. Starting from Robot Framework 6.1, the error message can be changed
 with the <code>on_limit_message</code> configuration parameter.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
 <span class="normal"><a href="#example-23-2">2</a></span>
 <span class="normal"><a href="#example-23-3">3</a></span>
 <span class="normal"><a href="#example-23-4">4</a></span>
@@ -12356,7 +12357,7 @@ with the <code>on_limit_message</code> configuration parameter.</p>
 </div>
 <h3 id="nesting-while-loops">Nesting <code>WHILE</code> loops<a class="headerlink" href="#nesting-while-loops" title="Permanent link">&para;</a></h3>
 <p><code>WHILE</code> loops can be nested and also combined with other control structures:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1"> 1</a></span>
 <span class="normal"><a href="#example-24-2"> 2</a></span>
 <span class="normal"><a href="#example-24-3"> 3</a></span>
 <span class="normal"><a href="#example-24-4"> 4</a></span>
@@ -12402,7 +12403,7 @@ or <a href="#tryexcept-syntax">TRY/EXCEPT</a> structures, and especially the <a 
 convenient with them. These statements must be used in the loop body,
 possibly inside the aforementioned control structures, and using them in
 keyword called in the loop body is invalid.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1"> 1</a></span>
 <span class="normal"><a href="#example-25-2"> 2</a></span>
 <span class="normal"><a href="#example-25-3"> 3</a></span>
 <span class="normal"><a href="#example-25-4"> 4</a></span>
@@ -12510,7 +12511,7 @@ own rows between the <code>IF</code> and <code>END</code> markers. Indenting key
 highly recommended but not mandatory.</p>
 <p>In the following example keywords <code class="name">Some keyword</code> and <code class="name">Another keyword</code>
 are executed if <code>${rc}</code> is greater than zero:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
 <span class="normal"><a href="#example-26-2">2</a></span>
 <span class="normal"><a href="#example-26-3">3</a></span>
 <span class="normal"><a href="#example-26-4">4</a></span>
@@ -12538,7 +12539,7 @@ syntax also supports <code>ELSE</code> branches that are executed if the <code>I
 not true.</p>
 <p>In this example <code class="name">Some keyword</code> is executed if <code>${rc}</code> is greater than
 zero and <code class="name">Another keyword</code> is executed otherwise:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1">1</a></span>
 <span class="normal"><a href="#example-27-2">2</a></span>
 <span class="normal"><a href="#example-27-3">3</a></span>
 <span class="normal"><a href="#example-27-4">4</a></span>
@@ -12561,7 +12562,7 @@ and remaining <code>ELSE IF</code> branches are ignored. An optional <code>ELSE<
 <code>ELSE IF</code> branches and it is executed if all conditions are false.</p>
 <p>In the following example different keyword is executed depending on is <code>${rc}</code> positive,
 negative, zero, or something else like a string or <code>None</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1"> 1</a></span>
 <span class="normal"><a href="#example-28-2"> 2</a></span>
 <span class="normal"><a href="#example-28-3"> 3</a></span>
 <span class="normal"><a href="#example-28-4"> 4</a></span>
@@ -12592,7 +12593,7 @@ a single statement. An alternative to it is using inline <code>IF</code> syntax 
 the statement to execute follows the <code>IF</code> marker and condition directly and
 no <code>END</code> marker is needed. For example, the following two keywords are
 equivalent:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1"> 1</a></span>
 <span class="normal"><a href="#example-29-2"> 2</a></span>
 <span class="normal"><a href="#example-29-3"> 3</a></span>
 <span class="normal"><a href="#example-29-4"> 4</a></span>
@@ -12617,7 +12618,7 @@ equivalent:</p>
 </span><span id="line-29-12"><a id="example-29-12" name="example-29-12"></a><span class="w">    </span><span class="k">IF</span><span class="w">    </span><span class="p">$</span><span class="nv">condition2</span><span class="w">    </span><span class="k">RETURN</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The inline <code>IF</code> syntax supports also <code>ELSE</code> and <code>ELSE IF</code> branches:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1">1</a></span>
 <span class="normal"><a href="#example-30-2">2</a></span>
 <span class="normal"><a href="#example-30-3">3</a></span>
 <span class="normal"><a href="#example-30-4">4</a></span>
@@ -12640,7 +12641,7 @@ structure needs to be used instead.</p>
 to assign must be before the starting <code>IF</code>. Otherwise the logic is exactly
 the same as when <a href="../variables/#return-values-from-keywords">assigning variables</a> based on keyword return values. If
 assignment is used and no branch is run, the variable gets value <code>None</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
 <span class="normal"><a href="#example-31-2">2</a></span>
 <span class="normal"><a href="#example-31-3">3</a></span>
 <span class="normal"><a href="#example-31-4">4</a></span>
@@ -12661,7 +12662,7 @@ assignment is used and no branch is run, the variable gets value <code>None</cod
 This is illustrated by the following example using advanced features such
 as <a href="#for-in-enumerate-loop">FOR-IN-ENUMERATE loop</a>, <a href="../user_keywords/#named-only-arguments-with-user-keywords">named-only arguments with user keywords</a> and
 <a href="../variables/#inline-python-evaluation">inline Python evaluation</a> syntax (<code>${{len(${items})}}</code>):</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
 <span class="normal"><a href="#example-32-2"> 2</a></span>
 <span class="normal"><a href="#example-32-3"> 3</a></span>
 <span class="normal"><a href="#example-32-4"> 4</a></span>
@@ -12767,7 +12768,7 @@ that <a href="../../execution/tests/#stopping-test-execution-gracefully">stop th
 <h3 id="catching-exceptions-with-except">Catching exceptions with <code>EXCEPT</code><a class="headerlink" href="#catching-exceptions-with-except" title="Permanent link">&para;</a></h3>
 <p>The basic <code>TRY/EXCEPT</code> syntax can be used to handle failures based on
 error messages:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1">1</a></span>
 <span class="normal"><a href="#example-33-2">2</a></span>
 <span class="normal"><a href="#example-33-3">3</a></span>
 <span class="normal"><a href="#example-33-4">4</a></span>
@@ -12795,7 +12796,7 @@ by one and the first matching branch is executed. One <code>EXCEPT</code> can al
 multiple messages to match, and such a branch is executed if any of its messages
 match. In all these cases messages can be specified using variables in addition
 to literal strings.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1"> 1</a></span>
 <span class="normal"><a href="#example-34-2"> 2</a></span>
 <span class="normal"><a href="#example-34-3"> 3</a></span>
 <span class="normal"><a href="#example-34-4"> 4</a></span>
@@ -12834,7 +12835,7 @@ to literal strings.</p>
 <p>It is also possible to have an <code>EXCEPT</code> without messages, in which case it matches
 any error. There can be only one such <code>EXCEPT</code> and it must follow possible
 other <code>EXCEPT</code> branches:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-35-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-35-1"> 1</a></span>
 <span class="normal"><a href="#example-35-2"> 2</a></span>
 <span class="normal"><a href="#example-35-3"> 3</a></span>
 <span class="normal"><a href="#example-35-4"> 4</a></span>
@@ -12875,7 +12876,7 @@ to match only the beginning of the error, respectively. Using value
 <code>LITERAL</code> has the same effect as the default behavior. If an <code>EXCEPT</code> has multiple
 messages, this option applies to all of them. The value of the option
 can be defined with a variable as well.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-36-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-36-1"> 1</a></span>
 <span class="normal"><a href="#example-36-2"> 2</a></span>
 <span class="normal"><a href="#example-36-3"> 3</a></span>
 <span class="normal"><a href="#example-36-4"> 4</a></span>
@@ -12961,7 +12962,7 @@ messages to match any error, it is often useful to know the actual error that
 occurred. Robot Framework supports that by making it possible to capture
 the error message into a variable by adding <code>AS  ${var}</code> at the
 end of the <code>EXCEPT</code> statement:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-37-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-37-1"> 1</a></span>
 <span class="normal"><a href="#example-37-2"> 2</a></span>
 <span class="normal"><a href="#example-37-3"> 3</a></span>
 <span class="normal"><a href="#example-37-4"> 4</a></span>
@@ -12987,7 +12988,7 @@ end of the <code>EXCEPT</code> statement:</p>
 <p>Optional <code>ELSE</code> branches make it possible to execute keywords if there is no error.
 There can be only one <code>ELSE</code> branch and it is allowed only after one or more
 <code>EXCEPT</code> branches:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-38-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-38-1"> 1</a></span>
 <span class="normal"><a href="#example-38-2"> 2</a></span>
 <span class="normal"><a href="#example-38-3"> 3</a></span>
 <span class="normal"><a href="#example-38-4"> 4</a></span>
@@ -13018,7 +13019,7 @@ If <code>Some Keyword</code> fail any other way, <code>EXCEPT</code> and <code>E
 and the <code>TRY/EXCEPT/ELSE</code> structure fails.</p>
 <p>To handle both the case when there is any error and when there is no error,
 it is possible to use an <code>EXCEPT</code> without any message in combination with an <code>ELSE</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-39-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-39-1">1</a></span>
 <span class="normal"><a href="#example-39-2">2</a></span>
 <span class="normal"><a href="#example-39-3">3</a></span>
 <span class="normal"><a href="#example-39-4">4</a></span>
@@ -13042,7 +13043,7 @@ is an error and when there is not. They are thus suitable for cleaning up
 after a keyword execution somewhat similarly as <a href="../tests/#test-setup-and-teardown">teardowns</a>. There can be only one
 <code>FINALLY</code> branch and it must always be last. They can be used in combination with
 <code>EXCEPT</code> and <code>ELSE</code> branches and having also <code>TRY/FINALLY</code> structure is possible:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-40-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-40-1"> 1</a></span>
 <span class="normal"><a href="#example-40-2"> 2</a></span>
 <span class="normal"><a href="#example-40-3"> 3</a></span>
 <span class="normal"><a href="#example-40-4"> 4</a></span>
@@ -13117,7 +13118,7 @@ after a keyword execution somewhat similarly as <a href="../tests/#test-setup-an
 </ul>
 <h2 id="group-syntax"><code>GROUP</code> syntax<a class="headerlink" href="#group-syntax" title="Permanent link">&para;</a></h2>
 <p>The <code>GROUP</code> syntax allows grouping related keywords and control structures together:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-41-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-41-1"> 1</a></span>
 <span class="normal"><a href="#example-41-2"> 2</a></span>
 <span class="normal"><a href="#example-41-3"> 3</a></span>
 <span class="normal"><a href="#example-41-4"> 4</a></span>
@@ -13198,7 +13199,7 @@ cause a huge mess.</p>
 </div>
 <h3 id="group-with-templates"><code>GROUP</code> with templates<a class="headerlink" href="#group-with-templates" title="Permanent link">&para;</a></h3>
 <p>The <code>GROUP</code> syntax can be used for grouping iterations with <a href="../tests/#test-templates">test templates</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-42-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-42-1"> 1</a></span>
 <span class="normal"><a href="#example-42-2"> 2</a></span>
 <span class="normal"><a href="#example-42-3"> 3</a></span>
 <span class="normal"><a href="#example-42-4"> 4</a></span>
@@ -13252,7 +13253,7 @@ tests and user keywords programmatically. For example, the following
 <a href="../../execution/configuration/#pre-run-modifier">pre-run modifier</a> adds a group with two keywords at the end of each modified
 test. Groups can be added also by <a href="../../extend/listeners/#listener-interface">listeners</a> that use the
 <a href="../../extend/listeners/#listener-version-3">listener API version 3</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-43-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-43-1">1</a></span>
 <span class="normal"><a href="#example-43-2">2</a></span>
 <span class="normal"><a href="#example-43-3">3</a></span>
 <span class="normal"><a href="#example-43-4">4</a></span>

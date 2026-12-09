@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Dynamic library API (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -10884,7 +10885,7 @@ The <code>robot.api.deco.keyword</code> decorator allows an easy way to do this 
 creates a <a href="../libraries/#setting-custom-name">custom 'robot_name' attribute</a> on the decorated method.
 This allows generating the list of keywords just by checking for the <code>robot_name</code>
 attribute on every method in the library during <code>get_keyword_names</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1"> 1</a></span>
 <span class="normal"><a href="#example-0-2"> 2</a></span>
 <span class="normal"><a href="#example-0-3"> 3</a></span>
 <span class="normal"><a href="#example-0-4"> 4</a></span>
@@ -10920,9 +10921,10 @@ attribute on every method in the library during <code>get_keyword_names</code>.<
 </span><span id="line-0-16"><a id="example-0-16" name="example-0-16"></a>
 </span><span id="line-0-17"><a id="example-0-17" name="example-0-17"></a>    <span class="nd">@keyword</span>
 </span><span id="line-0-18"><a id="example-0-18" name="example-0-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">keyword_method</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="line-0-19"><a id="example-0-19" name="example-0-19"></a>        <span class="o">.&lt;</span><span class="n">a</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"setting-custom-name-running-dynamic-keywords"</span><span class="o">&gt;&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
+</span><span id="line-0-19"><a id="example-0-19" name="example-0-19"></a>        <span class="o">...</span>
 </span></code></pre></div></td></tr></table></div>
-<p><a id="running-dynamic-keywords"></a></p>
+<p><a id="setting-custom-name-running-dynamic-keywords"></a>
+<a id="running-dynamic-keywords"></a></p>
 <h2 id="running-keywords">Running keywords<a class="headerlink" href="#running-keywords" title="Permanent link">&para;</a></h2>
 <p>Dynamic libraries have a special <code>run_keyword</code> (alias <code>runKeyword</code>)
 method for executing their keywords. When a keyword from a dynamic
@@ -10952,7 +10954,7 @@ the return statement in <code>run_keyword</code> for returning something.</p>
 <code>run_keyword</code> methods but rest of the methods in the dynamic
 API are optional. The example below shows a working, albeit
 trivial, dynamic library.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span>
 <span class="normal"><a href="#example-1-4">4</a></span>
@@ -11168,7 +11170,7 @@ that has an argument specification <code>[a, b=d1, c=d2]</code>. The comment on 
 shows how <code>run_keyword</code> would be called in these cases if it has two arguments
 (i.e. signature is <code>name, args</code>) and if it has three arguments (i.e.
 <code>name, args, kwargs</code>).</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1"> 1</a></span>
 <span class="normal"><a href="#example-2-2"> 2</a></span>
 <span class="normal"><a href="#example-2-3"> 3</a></span>
 <span class="normal"><a href="#example-2-4"> 4</a></span>
@@ -11223,7 +11225,7 @@ recognized to accept free named arguments.</p>
 by the following examples. All the examples use a keyword <code class="name">Dynamic</code>
 that has an argument specification <code>[a=d1, b=d2, **named]</code>. The comment shows
 the arguments that the <code>run_keyword</code> method is actually called with.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
 <span class="normal"><a href="#example-3-2"> 2</a></span>
 <span class="normal"><a href="#example-3-3"> 3</a></span>
 <span class="normal"><a href="#example-3-4"> 4</a></span>
@@ -11282,7 +11284,7 @@ by the following examples. All the examples use a keyword <code class="name">Dyn
 that has been specified to have argument specification
 <code>[positional=default, *varargs, named, named2=default, **free]</code>. The comment
 shows the arguments that the <code>run_keyword</code> method is actually called with.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1"> 1</a></span>
 <span class="normal"><a href="#example-4-2"> 2</a></span>
 <span class="normal"><a href="#example-4-3"> 3</a></span>
 <span class="normal"><a href="#example-4-4"> 4</a></span>
