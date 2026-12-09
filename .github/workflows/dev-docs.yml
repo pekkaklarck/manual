@@ -7,6 +7,11 @@ on:
 permissions:
   contents: write
 
+# Both docs workflows push to gh-pages; run them one at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

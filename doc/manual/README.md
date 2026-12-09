@@ -146,6 +146,43 @@ cover on page 1, the chapter introductions with their contents, Install, the
 links back, the tabs and search in the header, and the headings in the right
 sidebar.
 
+## llms.txt
+
+[mkdocs-llmstxt](https://github.com/pawamoy/mkdocs-llmstxt) writes
+[`llms.txt`](https://llmstxt.org/), `llms-full.txt` and a Markdown version of
+each page (`syntax/tests/index.md` next to `syntax/tests/index.html`). It
+converts the rendered HTML, so generated pages are included. It has the
+pages of the print page, without the API reference and the Libdoc keyword
+references; the cover and the chapter contents are print only.
+
+- `llms/llmstxt.py` builds the `llms.txt` sections from the top-level `nav:`
+  entries, so a new page needs no extra configuration, and leaves out what
+  the `print-site` plugin's `exclude` leaves out. It sets the base URL of the
+  absolute links to the mike version being deployed; the canonical URLs of
+  the HTML pages point to `latest/`.
+- `llms/code_fences.py` makes markdownify use a longer fence for code that
+  contains a fenced block. It replaces a markdownify method, so markdownify
+  is pinned in `requirements.txt`; after raising the pin, check the Markdown
+  example on the Libdoc page.
+- `llms/preprocess.py` cleans up each page before the conversion: admonitions
+  become quotes with a bold title, definition lists become lists with a bold
+  term (markdownify turns their second paragraph into a code block), and
+  links with a fragment point to the Markdown page (or the HTML page for the
+  API reference).
+- `pymdownx.highlight` has `pygments_lang_class` on; without it the line
+  number tables have no language and the fences in the Markdown none either.
+- `overrides/main.html` adds `<link rel="alternate" type="text/markdown">` to
+  each page that has a Markdown version.
+- The release workflow copies `llms.txt` and `llms-full.txt` of the released
+  version to the root of `gh-pages`, where tools look for them, and pushes
+  that separately from the deploy. Until the first release, only the version
+  directories have them. Both docs workflows share a `concurrency` group, as
+  both push to `gh-pages`.
+
+To check a change, build and read `site/llms.txt`, `site/llms-full.txt` and a
+few pages' `index.md`: code fences with their language, callouts, tables and
+links.
+
 ## Rendered log examples
 
 HTML log tables in `execution/basics.md` and `extend/libraries.md` need both
