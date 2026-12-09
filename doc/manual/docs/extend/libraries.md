@@ -433,22 +433,22 @@ adjusted to avoid this problem:
 1. Import only modules, not functions:
 
     ```python
-import threading
+    import threading
 
-def example_keyword():
-    name = threading.current_thread().name
-    print(f"Running in thread '{name}'.")
-```
+    def example_keyword():
+        name = threading.current_thread().name
+        print(f"Running in thread '{name}'.")
+    ```
 
 2. Use import aliases to prefix imported functions with an underscore:
 
     ```python
-from threading import current_thread as _current_thread
+    from threading import current_thread as _current_thread
 
-def example_keyword():
-    name = _current_thread().name
-    print(f"Running in thread '{name}'.")
-```
+    def example_keyword():
+        name = _current_thread().name
+        print(f"Running in thread '{name}'.")
+    ```
 
 Although both of these solutions are simple, they are not very explicit and
 there is a risk that someone refactors the code so that functions are exposed

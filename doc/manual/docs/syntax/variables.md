@@ -262,13 +262,13 @@ those places where list variables are not supported.
 
 ```robotframework
 *** Settings ***
-Library         ExampleLibrary      @{LIB ARGS}    # This works
-Library         ${LIBRARY}          @{LIB ARGS}    # This works
-Library         @{LIBRARY AND ARGS}                # This does not work
-Suite Setup     Some Keyword        @{KW ARGS}     # This works
-Suite Setup     ${KEYWORD}          @{KW ARGS}     # This works
-Suite Setup     @{KEYWORD AND ARGS}                # This does not work
-Test Tags       @{TAGS}                            # This works
+Library          ExampleLibrary      @{LIB ARGS}    # This works
+Library          ${LIBRARY}          @{LIB ARGS}    # This works
+Library          @{LIBRARY AND ARGS}                # This does not work
+Suite Setup      Some Keyword        @{KW ARGS}     # This works
+Test Setup       ${KEYWORD}          @{KW ARGS}     # This works
+Test Teardown    @{KEYWORD AND ARGS}                # This does not work
+Test Tags        @{TAGS}                            # This works
 ```
 
 <a id="dictionary-variable"></a>
@@ -1876,6 +1876,26 @@ Main usages for this pretty advanced functionality are:
 
 - Accessing constants and other useful attributes in Python modules
   (`${{math.pi}}`, `${{platform.system()}}`).
+
+```robotframework
+*** Test Cases ***
+Inline Python evaluation
+    VAR    @{var}    1    2    3    4
+    VAR    ${sum}         ${{1 + 2}}
+    VAR    @{list}        @{{['a', 'list']}}
+    VAR    ${spaced}      ${{ 1 + 2 }}
+    VAR    ${spaced}      ${{ ['a', 'list'] }}
+    VAR    &{dict}        &{{ {'a': 1, 'b': 2} }}
+    Should Be True        ${{len('$var') > 3}}
+    VAR    ${first}       ${{$var[0] if $var is not None else None}}
+    VAR    ${decimal}     ${{decimal.Decimal('0.11')}}
+    VAR    ${date}        ${{datetime.date(2019, 11, 5)}}
+    VAR    ${random}      ${{random.randint(0, 100)}}
+    VAR    ${today}       ${{datetime.date.today()}}
+    VAR    ${numbers}     ${{[1, 2, 3, 4]}}
+    VAR    ${nested}      ${{ {'id': 1, 'name': 'Example', 'children': [7, 9]} }}
+    Log Many              ${{math.pi}}    ${{platform.system()}}
+```
 
 This is somewhat similar functionality than the [extended variable syntax](#extended-variable-syntax)
 discussed earlier. As the examples above illustrate, this syntax is even more

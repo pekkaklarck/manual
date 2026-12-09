@@ -42,7 +42,23 @@ The dark scheme applies on the screen only: the `slate` blocks in `theme.css`
 and `highlight-dark.css` are in `@media screen`, so printing is light in either
 scheme. The print block at the end of `theme.css` holds every print colour;
 `print.css` uses its tokens. Regenerate the highlight files with
-`generate_highlight_css.py`, which writes these media queries.
+`generate_highlight_css.py`, which writes these media queries. The styles are
+`default` for light and `material` for dark.
+
+## Robot Framework lexer
+
+Robot code blocks use the rewritten lexer from
+[robotframework/pygmentslexer](https://github.com/robotframework/pygmentslexer),
+because the one built into Pygments marks newer syntax such as `Test Tags` or
+`VAR` as errors. Version 2.0 is not on PyPI yet, so its wheel lies next to
+`requirements.txt`, which installs it by relative path: run `pip install -r
+requirements.txt` from the repository root. The plugin registers the alias
+`robot`; `extend_pygments_lang` in `properdocs.yml` sends `robotframework`
+fences to it too, as Pygments would pick its built-in lexer for that name.
+
+To update, build a wheel with a higher version (pip skips a reinstall of the
+same version), replace the file and its line in `requirements.txt`. Once 2.0
+is released, require `robotframeworklexer>=2.0` and delete the wheel.
 
 ## External links
 
