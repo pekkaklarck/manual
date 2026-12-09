@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Remote library interface (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -10793,7 +10794,7 @@ otherwise importing it and using keywords that it provides is no
 different to how other libraries are used. If you need to use the Remote
 library multiple times in a suite, or just want to give it a more
 descriptive name, you can give it an <a href="../../syntax/libraries/#setting-custom-name-to-library">alias when importing it</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a><span class="gh">*** Settings ***</span>
@@ -11019,7 +11020,7 @@ from the info dictionary altogether.</p>
 to be used with <a href="../libdoc/#libdoc">Libdoc</a>. It is done by including special <code>__intro__</code> and <code>__init__</code>
 entries into the returned library information dictionary.</p>
 <p>For example, a Python library like</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
 <span class="normal"><a href="#example-1-2"> 2</a></span>
 <span class="normal"><a href="#example-1-3"> 3</a></span>
 <span class="normal"><a href="#example-1-4"> 4</a></span>
@@ -11042,7 +11043,7 @@ entries into the returned library information dictionary.</p>
 </span><span id="line-1-11"><a id="example-1-11" name="example-1-11"></a>    <span class="k">pass</span>
 </span></code></pre></div></td></tr></table></div>
 <p>could be mapped into this kind of library information dictionary:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span>
 <span class="normal"><a href="#example-2-4">4</a></span>
@@ -11129,11 +11130,11 @@ to the <code>run_keyword</code> method only when they have been used in the test
 <p>In practice <code>run_keyword</code> should look something like the following
 Python and Java examples, depending on how the language handles optional
 arguments.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
 <span class="normal"><a href="#example-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_keyword</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 </span><span id="line-3-2"><a id="example-3-2" name="example-3-2"></a>    <span class="c1"># ...</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span>
 <span class="normal"><a href="#example-4-3">3</a></span>
 <span class="normal"><a href="#example-4-4">4</a></span>

@@ -10689,7 +10689,7 @@
 
 
 <a href="#robot.utils.connectioncache.ConnectionCache" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">ConnectionCache</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">ConnectionCache</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">no_current_msg</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s2">"No open connection."</span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a><span class="p">)</span>
 </span></code></pre></div>
@@ -10717,7 +10717,7 @@ SSHLibrary, etc. Backwards compatibility is thus important when doing changes.</
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/robot/utils/connectioncache.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache--source--example-0-35">35</a></span>
+                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache--source--example-0-35">35</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache--source--example-0-36">36</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache--source--example-0-37">37</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache--source--example-0-38">38</a></span>
@@ -10747,7 +10747,7 @@ SSHLibrary, etc. Backwards compatibility is thus important when doing changes.</
 
 
 <a href="#robot.utils.connectioncache.ConnectionCache.register" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">register</span><span class="p">(</span><span class="n">connection</span><span class="p">:</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span><span class="p">,</span> <span class="n">alias</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">register</span><span class="p">(</span><span class="n">connection</span><span class="p">:</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span><span class="p">,</span> <span class="n">alias</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10762,7 +10762,7 @@ insensitive.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/connectioncache.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.register--source--example-0-57">57</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.register--source--example-0-57">57</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.register--source--example-0-58">58</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.register--source--example-0-59">59</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.register--source--example-0-60">60</a></span>
@@ -10814,7 +10814,7 @@ insensitive.</p>
 
 
 <a href="#robot.utils.connectioncache.ConnectionCache.switch" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">switch</span><span class="p">(</span><span class="n">identifier</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">switch</span><span class="p">(</span><span class="n">identifier</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10827,7 +10827,7 @@ Raises an error if no matching connection is found.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/connectioncache.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.switch--source--example-0-75">75</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.switch--source--example-0-75">75</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.switch--source--example-0-76">76</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.switch--source--example-0-77">77</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.switch--source--example-0-78">78</a></span>
@@ -10865,7 +10865,7 @@ Raises an error if no matching connection is found.</p>
 
 
 <a href="#robot.utils.connectioncache.ConnectionCache.get_connection" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">get_connection</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">get_connection</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">identifier</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span>
 </span></code></pre></div>
@@ -10881,7 +10881,7 @@ Raises an error also if no matching connection is found.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/connectioncache.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection--source--example-0-86"> 86</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection--source--example-0-86"> 86</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection--source--example-0-87"> 87</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection--source--example-0-88"> 88</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection--source--example-0-89"> 89</a></span>
@@ -10939,7 +10939,7 @@ Raises an error also if no matching connection is found.</p>
 
 
 <a href="#robot.utils.connectioncache.ConnectionCache.get_connection_index" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">get_connection_index</span><span class="p">(</span><span class="n">identifier</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">get_connection_index</span><span class="p">(</span><span class="n">identifier</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><span title="robot.utils.connectioncache.C">C</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10953,7 +10953,7 @@ with earlier versions.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/connectioncache.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection_index--source--example-0-107">107</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection_index--source--example-0-107">107</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection_index--source--example-0-108">108</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection_index--source--example-0-109">109</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.get_connection_index--source--example-0-110">110</a></span>
@@ -11011,7 +11011,7 @@ with earlier versions.</p>
 
 
 <a href="#robot.utils.connectioncache.ConnectionCache.resolve_alias_or_index" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">resolve_alias_or_index</span><span class="p">(</span><span class="n">alias_or_index</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">resolve_alias_or_index</span><span class="p">(</span><span class="n">alias_or_index</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11021,7 +11021,7 @@ with earlier versions.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/connectioncache.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.resolve_alias_or_index--source--example-0-128">128</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.resolve_alias_or_index--source--example-0-128">128</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.resolve_alias_or_index--source--example-0-129">129</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.resolve_alias_or_index--source--example-0-130">130</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.resolve_alias_or_index--source--example-0-131">131</a></span>
@@ -11053,7 +11053,7 @@ with earlier versions.</p>
 
 
 <a href="#robot.utils.connectioncache.ConnectionCache.close_all" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">close_all</span><span class="p">(</span><span class="n">closer_method</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s1">'close'</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">close_all</span><span class="p">(</span><span class="n">closer_method</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s1">'close'</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11066,7 +11066,7 @@ connections, clients should close connections themselves and use
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/connectioncache.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.close_all--source--example-0-136">136</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.close_all--source--example-0-136">136</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.close_all--source--example-0-137">137</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.close_all--source--example-0-138">138</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.close_all--source--example-0-139">139</a></span>
@@ -11106,7 +11106,7 @@ connections, clients should close connections themselves and use
 
 
 <a href="#robot.utils.connectioncache.ConnectionCache.empty_cache" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">empty_cache</span><span class="p">()</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">empty_cache</span><span class="p">()</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -11117,7 +11117,7 @@ connections, clients should close connections themselves and use
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/connectioncache.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.empty_cache--source--example-0-148">148</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.empty_cache--source--example-0-148">148</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.empty_cache--source--example-0-149">149</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.empty_cache--source--example-0-150">150</a></span>
 <span class="normal"><a href="#robot.utils.connectioncache.ConnectionCache.empty_cache--source--example-0-151">151</a></span>

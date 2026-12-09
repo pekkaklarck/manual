@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Configuring execution (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -11611,7 +11612,7 @@ on the extension:</p>
 <li>Files supported by <a href="#using-custom-parsers">custom parsers</a> are parsed by a matching parser.</li>
 </ul>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span>
@@ -11655,7 +11656,7 @@ has slightly different semantics depending on the value it is used with:</p>
 </li>
 </ul>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span>
 <span class="normal"><a href="#example-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a>robot --parseinclude example.robot tests       # Parse `example.robot` files anywhere under `tests`.
@@ -11701,12 +11702,12 @@ parsed by default</a> by using the <code class="option">--extension (-F)</code> 
 Matching extensions is case insensitive and the leading dot can be omitted.
 If there is a need to parse more than one kind of files, it is possible to
 use a colon <code>:</code> to separate extensions:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a>robot --extension rst path/to/tests    # Parse only *.rst files.
 </span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a>robot -F robot:rst path/to/tests       # Parse *.robot and *.rst files.
 </span></code></pre></div></td></tr></table></div>
 <p>The above is equivalent to the following <code class="option">--parseinclude</code> usage:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
 <span class="normal"><a href="#example-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a>robot --parseinclude *.rst path/to/tests
 </span><span id="line-3-2"><a id="example-3-2" name="example-3-2"></a>robot -I *.robot -I *.rst path/to/tests
 </span></code></pre></div></td></tr></table></div>
@@ -11729,7 +11730,7 @@ tasks</a> and when post-processing outputs with <a href="../post_processing/#reb
 selecting tests by their names. Given names are case, space and underscore
 insensitive and they also support <a href="../basics/#simple-patterns">simple patterns</a>. The option can be
 used multiple times to match multiple tests:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span>
 <span class="normal"><a href="#example-4-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a>--test Example                   # Match only tests with name 'Example'.
 </span><span id="line-4-2"><a id="example-4-2" name="example-4-2"></a>--test example*                  # Match tests starting with 'example'.
@@ -11737,7 +11738,7 @@ used multiple times to match multiple tests:</p>
 </span></code></pre></div></td></tr></table></div>
 <p>To pinpoint a test more precisely, it is possible to prefix the test name
 with a suite name:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span>
 <span class="normal"><a href="#example-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-5-1"><a id="example-5-1" name="example-5-1"></a>--test mysuite.mytest            # Match test 'mytest' in suite 'mysuite'.
 </span><span id="line-5-2"><a id="example-5-2" name="example-5-2"></a>--test root.sub.test             # Match test 'test' in suite 'sub' in suite 'root'.
@@ -11760,7 +11761,7 @@ as with <code class="option">--test</code>, given names are case, space and unde
 insensitive and support <a href="../basics/#simple-patterns">simple patterns</a>. To pinpoint a suite
 more precisely, it is possible to prefix the name with the parent suite
 name:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
 <span class="normal"><a href="#example-6-2">2</a></span>
 <span class="normal"><a href="#example-6-3">3</a></span>
 <span class="normal"><a href="#example-6-4">4</a></span>
@@ -11782,13 +11783,13 @@ be prefixed with a wildcard if this behavior is desired nowadays.</p>
 </div>
 <p>If both <code class="option">--suite</code> and <code class="option">--test</code> options are used, only the
 specified tests in specified suites are selected:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a>--suite mysuite --test mytest    # Match test 'mytest' if its inside suite 'mysuite'.
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-7-1"><a id="example-7-1" name="example-7-1"></a>--suite mysuite --test mytest    # Match test 'mytest' if its inside suite 'mysuite'.
 </span></code></pre></div></td></tr></table></div>
 <p>Using the <code class="option">--suite</code> option is more or less the same as executing
 the appropriate suite file or directory directly. The main difference is
 that if a file or directory is run directly, possible higher level
 <a href="../../syntax/suites/#suite-initialization-files">suite initialization files</a> are ignored:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
 <span class="normal"><a href="#example-8-2">2</a></span>
 <span class="normal"><a href="#example-8-3">3</a></span>
 <span class="normal"><a href="#example-8-4">4</a></span>
@@ -11813,7 +11814,7 @@ tag are selected, and with the <code class="option">--exclude</code> option test
 matching tag are not. If both are used, only tests with a tag
 matching the former option, and not with a tag matching the latter,
 are selected:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span>
 <span class="normal"><a href="#example-9-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-9-1"><a id="example-9-1" name="example-9-1"></a>--include example
 </span><span id="line-9-2"><a id="example-9-2" name="example-9-2"></a>--exclude not_ready
@@ -11827,7 +11828,7 @@ that matches any excluded tags.</p>
 <a href="../basics/#tag-patterns">tag patterns</a> where <code>*</code> and <code>?</code> are wildcards and
 <code>AND</code>, <code>OR</code>, and <code>NOT</code> operators can be used for
 combining individual tags or patterns together:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span>
 <span class="normal"><a href="#example-10-4">4</a></span>
@@ -11840,7 +11841,7 @@ combining individual tags or patterns together:</p>
 <p>Another way to exclude tests by tags is using the <code>robot:exclude</code> <a href="../../syntax/tests/#reserved-tags">reserved tag</a>.
 This tag can also be set using a variable, which allows excluding test
 dynamically during execution.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1"> 1</a></span>
 <span class="normal"><a href="#example-11-2"> 2</a></span>
 <span class="normal"><a href="#example-11-3"> 3</a></span>
 <span class="normal"><a href="#example-11-4"> 4</a></span>
@@ -11889,7 +11890,7 @@ many interesting possibilities:</p>
 <p>Options <code class="option">--include</code> and <code class="option">--exclude</code> can be used in combination
 with <code class="option">--suite</code> and <code class="option">--test</code> discussed in the previous section.
 In that case tests that are selected must match all selection criteria:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span>
 <span class="normal"><a href="#example-12-2">2</a></span>
 <span class="normal"><a href="#example-12-3">3</a></span>
 <span class="normal"><a href="#example-12-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-12-1"><a id="example-12-1" name="example-12-1"></a>--suite example --include tag    # Match test if it is in suite 'example' and has tag 'tag'.
@@ -11919,7 +11920,7 @@ Robot Framework 7.0.1.</p>
 tests from an earlier <a href="../results/#output-file">output file</a> for re-execution. This option is useful,
 for example, if running all tests takes a lot of time and one wants to
 iteratively fix failing test cases.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
 <span class="normal"><a href="#example-13-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-13-1"><a id="example-13-1" name="example-13-1"></a>robot tests                             # first execute all tests
 </span><span id="line-13-2"><a id="example-13-2" name="example-13-2"></a>robot --rerunfailed output.xml tests    # then re-execute failing
 </span></code></pre></div></td></tr></table></div>
@@ -11952,7 +11953,7 @@ fine-tune the list of selected tests by using <code class="option">--test</code>
 <h3 id="when-no-tests-match-selection">When no tests match selection<a class="headerlink" href="#when-no-tests-match-selection" title="Permanent link">&para;</a></h3>
 <p>By default when no tests match the selection criteria test execution fails
 with an error like:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-14-1"><a id="example-14-1" name="example-14-1"></a>[ ERROR ] Suite 'Example' contains no tests matching tag 'xxx'.
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-14-1"><a id="example-14-1" name="example-14-1"></a>[ ERROR ] Suite 'Example' contains no tests matching tag 'xxx'.
 </span></code></pre></div></td></tr></table></div>
 <p>Because no outputs are generated, this behavior can be problematic if tests
 are executed and results processed automatically. Luckily a command line
@@ -11981,7 +11982,7 @@ or newer.</p>
 from file and directory names. The name of the top-level test suite
 can, however, be overridden with the command line option
 <code class="option">--name (-N)</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-15-1"><a id="example-15-1" name="example-15-1"></a>robot --name "Custom name" tests.robot
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-15-1"><a id="example-15-1" name="example-15-1"></a>robot --name "Custom name" tests.robot
 </span></code></pre></div></td></tr></table></div>
 <p><a id="sets-the-documentation"></a></p>
 <h3 id="setting-suite-documentation">Setting suite documentation<a class="headerlink" href="#setting-suite-documentation" title="Permanent link">&para;</a></h3>
@@ -11994,7 +11995,7 @@ file, the actual documentation will be read from that file. This is especially
 convenient if the externally specified documentation is long or contains multiple
 lines.</p>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
 <span class="normal"><a href="#example-16-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-16-1"><a id="example-16-1" name="example-16-1"></a>robot --doc "Example documentation" tests.robot
 </span><span id="line-16-2"><a id="example-16-2" name="example-16-2"></a>robot --doc doc.txt tests.robot    # Documentation read from doc.txt if it exits.
 </span></code></pre></div></td></tr></table></div>
@@ -12018,7 +12019,7 @@ convenient if the value is long or contains multiple lines.
 If the value should be a path to an existing file, not read from that file,
 the value must be separated with a space from the <code>name:</code> part.</p>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
 <span class="normal"><a href="#example-17-2">2</a></span>
 <span class="normal"><a href="#example-17-3">3</a></span>
 <span class="normal"><a href="#example-17-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-17-1"><a id="example-17-1" name="example-17-1"></a>robot --metadata Name:Value tests.robot
@@ -12078,7 +12079,7 @@ contains both colons and semicolons, it is split from semicolons. Paths
 can also be <a href="https://en.wikipedia.org/wiki/Glob_(programming)">glob patterns</a> matching multiple paths, but they typically
 need to be escaped when used on the console.</p>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
 <span class="normal"><a href="#example-18-2">2</a></span>
 <span class="normal"><a href="#example-18-3">3</a></span>
 <span class="normal"><a href="#example-18-4">4</a></span>
@@ -12104,7 +12105,7 @@ using the <code class="option">--variable (-v)</code> option or through <a href=
 with the <code class="option">--variablefile (-V)</code> option. Variables and variable
 files are explained in separate chapters, but the following examples
 illustrate how to use these options:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
 <span class="normal"><a href="#example-19-2">2</a></span>
 <span class="normal"><a href="#example-19-3">3</a></span>
 <span class="normal"><a href="#example-19-4">4</a></span>
@@ -12155,7 +12156,7 @@ If no seed is given, it is generated randomly. The executed top level test
 suite automatically gets <a href="../../syntax/suites/#free-suite-metadata">metadata</a> named <code class="name">Randomized</code> that tells both
 what was randomized and what seed was used.</p>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
 <span class="normal"><a href="#example-20-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-20-1"><a id="example-20-1" name="example-20-1"></a>robot --randomize tests my_test.robot
 </span><span id="line-20-2"><a id="example-20-2" name="example-20-2"></a>robot --randomize all:12345 path/to/tests
 </span></code></pre></div></td></tr></table></div>
@@ -12213,7 +12214,7 @@ section for more information and examples.</p>
 executed test suite structure. In this example only every Xth tests is
 preserved, and the X is given from the command line along with an optional
 start index.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1"> 1</a></span>
 <span class="normal"><a href="#example-21-2"> 2</a></span>
 <span class="normal"><a href="#example-21-3"> 3</a></span>
 <span class="normal"><a href="#example-21-4"> 4</a></span>
@@ -12265,7 +12266,7 @@ start index.</p>
 </span></code></pre></div></td></tr></table></div>
 <p>If the above pre-run modifier is in a file <code class="file">SelectEveryXthTest.py</code> and
 the file is in the <a href="#module-search-path">module search path</a>, it could be used like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
 <span class="normal"><a href="#example-22-2">2</a></span>
 <span class="normal"><a href="#example-22-3">3</a></span>
 <span class="normal"><a href="#example-22-4">4</a></span>
@@ -12279,7 +12280,7 @@ the file is in the <a href="#module-search-path">module search path</a>, it coul
 <p>Also the second example removes tests, this time based on a given name pattern.
 In practice it works like a negative version of the built-in <code class="option">--test</code>
 option.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1"> 1</a></span>
 <span class="normal"><a href="#example-23-2"> 2</a></span>
 <span class="normal"><a href="#example-23-3"> 3</a></span>
 <span class="normal"><a href="#example-23-4"> 4</a></span>
@@ -12341,7 +12342,7 @@ option.</p>
 </span></code></pre></div></td></tr></table></div>
 <p>Assuming the above modifier is in a file named <code class="file">ExcludeTests.py</code>, it
 could be used like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
 <span class="normal"><a href="#example-24-2">2</a></span>
 <span class="normal"><a href="#example-24-3">3</a></span>
 <span class="normal"><a href="#example-24-4">4</a></span>
@@ -12355,7 +12356,7 @@ could be used like this:</p>
 <p>Sometimes when debugging tests it can be useful to disable setups or teardowns.
 This can be accomplished by editing the test data, but pre-run modifiers make
 it easy to do that temporarily for a single run:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1"> 1</a></span>
 <span class="normal"><a href="#example-25-2"> 2</a></span>
 <span class="normal"><a href="#example-25-3"> 3</a></span>
 <span class="normal"><a href="#example-25-4"> 4</a></span>
@@ -12412,7 +12413,7 @@ it easy to do that temporarily for a single run:</p>
 <p>Assuming that the above modifiers are all in a file named <code class="file">disable.py</code>
 and this file is in the <a href="#module-search-path">module search path</a>, setups and teardowns could be
 disabled, for example, as follows:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1">1</a></span>
 <span class="normal"><a href="#example-26-2">2</a></span>
 <span class="normal"><a href="#example-26-3">3</a></span>
 <span class="normal"><a href="#example-26-4">4</a></span>
@@ -12453,7 +12454,7 @@ failures during execution even if there would be a lot of tests.</dd>
 <p>Separate convenience options <code class="option">--dotted (-.)</code> and <code class="option">--quiet</code>
 are shortcuts for <code>--console dotted</code> and <code>--console quiet</code>, respectively.</p>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1">1</a></span>
 <span class="normal"><a href="#example-27-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-27-1"><a id="example-27-1" name="example-27-1"></a>robot --console quiet tests.robot
 </span><span id="line-27-2"><a id="example-27-2" name="example-27-2"></a>robot --dotted tests.robot
 </span></code></pre></div></td></tr></table></div>
@@ -12463,7 +12464,7 @@ accepts a path or name of a custom console logger class or module. The argument
 format is the same as with <code class="option">--listener</code>: a path to a Python file, a
 module name, or a dotted class name, with optional arguments separated by colons.</p>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1">1</a></span>
 <span class="normal"><a href="#example-28-2">2</a></span>
 <span class="normal"><a href="#example-28-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-28-1"><a id="example-28-1" name="example-28-1"></a>robot --console path/to/myconsole.py tests.robot
 </span><span id="line-28-2"><a id="example-28-2" name="example-28-2"></a>robot --console MyConsole --pythonpath /path/to/consoles tests.robot
@@ -12487,7 +12488,7 @@ would take effect, but this behavior may change without notice. Use the
 view with elapsed time and a running pass/fail counter — useful in CI pipelines
 or when the verbose output is too noisy but <code>dotted</code> does not provide enough
 context:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1"> 1</a></span>
 <span class="normal"><a href="#example-29-2"> 2</a></span>
 <span class="normal"><a href="#example-29-3"> 3</a></span>
 <span class="normal"><a href="#example-29-4"> 4</a></span>
@@ -12570,7 +12571,7 @@ context:</p>
 <h4 id="programmatic-usage">Programmatic usage<a class="headerlink" href="#programmatic-usage" title="Permanent link">&para;</a></h4>
 <p>When using the <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.html#module-robot.run">programmatic API</a>, the <code>console</code> option also accepts
 a pre-instantiated Python object:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1">1</a></span>
 <span class="normal"><a href="#example-30-2">2</a></span>
 <span class="normal"><a href="#example-30-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-30-1"><a id="example-30-1" name="example-30-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>
 </span><span id="line-30-2"><a id="example-30-2" name="example-30-2"></a>
@@ -12582,7 +12583,7 @@ loggers</a>. The built-in loggers are exposed via the <a href="https://robot-fra
 and their API docs provide more information.</p>
 <p>Here is a very simple example of custom console logger that extends the
 <code>DottedConsole</code> and disables writing result file paths to the console:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
 <span class="normal"><a href="#example-31-2">2</a></span>
 <span class="normal"><a href="#example-31-3">3</a></span>
 <span class="normal"><a href="#example-31-4">4</a></span>

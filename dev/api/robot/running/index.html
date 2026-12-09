@@ -10422,7 +10422,7 @@ the :mod:<code>robot.api</code> package.</p>
 <h3 id="robot.running--examples">Examples<a class="headerlink" href="#robot.running--examples" title="Permanent link">&para;</a></h3>
 <p>First, let's assume we have the following test suite in file
 <code>activate_skynet.robot</code>::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10439,14 +10439,14 @@ the :mod:<code>robot.api</code> package.</p>
     <span class="n">Environment</span> <span class="n">Variable</span> <span class="n">Should</span> <span class="n">Be</span> <span class="n">Set</span>    <span class="n">SKYNET</span>
 </code></pre></div></td></tr></table></div>
 <p>We can easily create an executable test suite based on the above file::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestSuite</span>
 
 <span class="n">suite</span> <span class="o">=</span> <span class="n">TestSuite</span><span class="o">.</span><span class="n">from_file_system</span><span class="p">(</span><span class="s1">'path/to/activate_skynet.robot'</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <p>That was easy. Let's next generate the same test suite from scratch::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10467,7 +10467,7 @@ the same API.</p>
 &lt;robot.running.model.TestSuite.run&gt;</code> and verify that the returned
 :class:<code>~robot.result.executionresult.Result</code> object contains correct
 information::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10489,7 +10489,7 @@ information::</p>
 by using <code>output=None</code>. Generating log, report, and xUnit files based on
 the results is possible using the
 :class:<code>~robot.reporting.resultwriter.ResultWriter</code> class::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>

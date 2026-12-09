@@ -10544,7 +10544,7 @@
 
 
 <a href="#robot.utils.recommendations.RecommendationFinder" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">RecommendationFinder</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">RecommendationFinder</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">normalizer</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Callable" href="https://docs.python.org/3/library/typing.html#typing.Callable">Callable</a></span><span class="p">[[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">],</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a><span class="p">)</span>
 </span></code></pre></div>
@@ -10562,7 +10562,7 @@
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/robot/utils/recommendations.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder--source--example-0-25">25</a></span>
+                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder--source--example-0-25">25</a></span>
 <span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder--source--example-0-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.utils.recommendations.RecommendationFinder--source--line-0-25"><a id="robot.utils.recommendations.RecommendationFinder--source--example-0-25" name="robot.utils.recommendations.RecommendationFinder--source--example-0-25"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">normalizer</span><span class="p">:</span> <span class="s2">"Callable[[str], str] | None"</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 </span><span id="robot.utils.recommendations.RecommendationFinder--source--line-0-26"><a id="robot.utils.recommendations.RecommendationFinder--source--example-0-26" name="robot.utils.recommendations.RecommendationFinder--source--example-0-26"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">normalizer</span> <span class="o">=</span> <span class="n">normalizer</span> <span class="ow">or</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
@@ -10586,7 +10586,7 @@
 
 
 <a href="#robot.utils.recommendations.RecommendationFinder.find" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">find</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">find</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">name</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="n">candidates</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">],</span>
 </span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="n">max_matches</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
@@ -10600,7 +10600,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/recommendations.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.find--source--example-0-45">45</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.find--source--example-0-45">45</a></span>
 <span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.find--source--example-0-46">46</a></span>
 <span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.find--source--example-0-47">47</a></span>
 <span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.find--source--example-0-48">48</a></span>
@@ -10650,14 +10650,14 @@
 
 
 <a href="#robot.utils.recommendations.RecommendationFinder.format" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">format</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n">recommendations</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">format</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n">recommendations</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Add recommendations to the given message.</p>
 <p>The recommendation string looks like::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="o">&lt;</span><span class="n">message</span><span class="o">&gt;</span> <span class="n">Did</span> <span class="n">you</span> <span class="n">mean</span><span class="p">:</span>
@@ -10669,7 +10669,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/utils/recommendations.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.format--source--example-0-62">62</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.format--source--example-0-62">62</a></span>
 <span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.format--source--example-0-63">63</a></span>
 <span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.format--source--example-0-64">64</a></span>
 <span class="normal"><a href="#robot.utils.recommendations.RecommendationFinder.format--source--example-0-65">65</a></span>

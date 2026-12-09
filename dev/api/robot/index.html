@@ -10408,8 +10408,8 @@ programmatic usage as follows:</p>
 <li><a class="autorefs autorefs-internal" title="            robot.testdoc" href="testdoc/#robot.testdoc">testdoc</a>: Module for test case documentation generation.</li>
 </ul>
 <p>All the functions above can be imported directly from the <code>robot</code> root module
-like <code class="highlight"><span class="kn">from</span><span class="w"> </span><span class="nn">robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span></code>. Functions and classes provided by the modules
-need to be imported like <code class="highlight"><span class="kn">from</span><span class="w"> </span><span class="nn">robot.libdoc</span><span class="w"> </span><span class="kn">import</span> <span class="n">libdoc_cli</span></code>.</p>
+like <code class="language-py highlight"><span class="kn">from</span><span class="w"> </span><span class="nn">robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span></code>. Functions and classes provided by the modules
+need to be imported like <code class="language-py highlight"><span class="kn">from</span><span class="w"> </span><span class="nn">robot.libdoc</span><span class="w"> </span><span class="kn">import</span> <span class="n">libdoc_cli</span></code>.</p>
 <p>The functions and modules listed above are considered stable. Other modules in
 this package are for internal usage and may change without a prior notice.</p>
 <div class="admonition tip">
@@ -10442,7 +10442,7 @@ this package are for internal usage and may change without a prior notice.</p>
 
 
 <a href="#robot.rebot_cli" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">rebot_cli</span><span class="p">(</span><span class="n">arguments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">rebot_cli</span><span class="p">(</span><span class="n">arguments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10458,7 +10458,7 @@ needs to accept same arguments as accepted by Rebot, because the script can
 just pass them forward directly along with the possible default values it
 sets itself.</p>
 <p>Example::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">rebot_cli</span>
 
@@ -10471,7 +10471,7 @@ programmatic Rebot execution.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/rebot.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot_cli--source--example-0-377">377</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot_cli--source--example-0-377">377</a></span>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-378">378</a></span>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-379">379</a></span>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-380">380</a></span>
@@ -10543,7 +10543,7 @@ programmatic Rebot execution.</p>
 
 
 <a href="#robot.run_cli" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">run_cli</span><span class="p">(</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">run_cli</span><span class="p">(</span>
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">arguments</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span>
 </span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a><span class="p">)</span>
 </span></code></pre></div>
@@ -10606,7 +10606,7 @@ script itself needs to accept same arguments as accepted by Robot Framework,
 because the script can just pass them forward directly along with the
 possible default values it sets itself.</p>
 <p>Example:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10627,7 +10627,7 @@ programmatic test execution.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/run.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.run_cli--source--example-0-519">519</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.run_cli--source--example-0-519">519</a></span>
 <span class="normal"><a href="#robot.run_cli--source--example-0-520">520</a></span>
 <span class="normal"><a href="#robot.run_cli--source--example-0-521">521</a></span>
 <span class="normal"><a href="#robot.run_cli--source--example-0-522">522</a></span>

@@ -10729,7 +10729,7 @@ can be enough. Tokens returned by the aforementioned functions are
 :class:<code>~.lexer.tokens.Token</code> instances and they have the token type, value,
 and position easily available as their attributes. Tokens also have useful
 string representation used by the example below::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10743,7 +10743,7 @@ string representation used by the example below::</p>
 </code></pre></div></td></tr></table></div>
 <p>If the :file:<code>example.robot</code> used by the above example would contain</p>
 <p>.. code-block:: robotframework</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -10767,7 +10767,7 @@ string representation used by the example below::</p>
 </code></pre></div></td></tr></table></div>
 <p>then the beginning of the output got when running the earlier code would
 look like this::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -10824,7 +10824,7 @@ the parsed file same way as when <code>parsing data to tokens</code>_.</p>
 of Python's standard <code>ast.AST</code>_ class. To see how the model looks like, it is
 possible to use the <code>ast.dump()</code>_ function or the third-party astpretty_
 module::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10930,7 +10930,7 @@ available.</p>
 <code>visit_NodeName</code> to visit nodes with name <code>NodeName</code> as needed.
 The following example illustrates how to find what tests a certain test
 case file contains::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -10966,7 +10966,7 @@ case file contains::</p>
 </code></pre></div></td></tr></table></div>
 <p>When the above code is run using the earlier :file:<code>example.robot</code>, the
 output is this::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">File</span> <span class="s1">'example.robot'</span> <span class="n">has</span> <span class="n">the</span> <span class="n">following</span> <span class="n">tests</span><span class="p">:</span>
 <span class="o">-</span> <span class="n">Example</span> <span class="p">(</span><span class="n">on</span> <span class="n">line</span> <span class="mi">2</span><span class="p">)</span>
@@ -10988,7 +10988,7 @@ with errors in their <code>errors</code> attribute.</p>
 <p>A simple way to go through the model and see are there errors is using the
 :class:<code>~robot.parsing.model.visitor.ModelVisitor</code>
 discussed in the previous section::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -11028,7 +11028,7 @@ If only token values are needed,
 :meth:<code>~.model.statements.Statement.get_values</code> can be used as a shortcut.
 First finding nodes and then the right tokens is illustrated by
 this keyword renaming example::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -11111,7 +11111,7 @@ If you run it against the earlier :file:<code>example.robot</code>, you see that
 the first test gets a new keyword, the second test is removed, and
 settings section with documentation is added.</p>
 <p>::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -11226,7 +11226,7 @@ executable :class:<code>~robot.running.model.TestSuite</code> structure by using
 the :func:<code>~.parser.parser.get_model</code> function should be given the <code>curdir</code>
 argument to get possible <code>${CURDIR}</code> variable resolved correctly.</p>
 <p>::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>

@@ -10470,7 +10470,7 @@
         <p>Module implementing the command line entry point for the <code>Testdoc</code> tool.</p>
 <p>This module can be executed from the command line using the following
 approaches::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">robot</span><span class="o">.</span><span class="n">testdoc</span>
 <span class="n">python</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">robot</span><span class="o">/</span><span class="n">testdoc</span><span class="o">.</span><span class="n">py</span>
 </code></pre></div></td></tr></table></div>
@@ -10531,7 +10531,7 @@ that can be used programmatically. Other code is for internal usage.</p>
 
 
 <a href="#robot.testdoc.testdoc_cli" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">testdoc_cli</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">testdoc_cli</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10542,7 +10542,7 @@ that can be used programmatically. Other code is for internal usage.</p>
 has a better API for that and does not call :func:<code>sys.exit</code> like
 this function.</p>
 <p>Example::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.testdoc</span><span class="w"> </span><span class="kn">import</span> <span class="n">testdoc_cli</span>
 
@@ -10552,7 +10552,7 @@ this function.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/testdoc.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.testdoc.testdoc_cli--source--example-0-306">306</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.testdoc.testdoc_cli--source--example-0-306">306</a></span>
 <span class="normal"><a href="#robot.testdoc.testdoc_cli--source--example-0-307">307</a></span>
 <span class="normal"><a href="#robot.testdoc.testdoc_cli--source--example-0-308">308</a></span>
 <span class="normal"><a href="#robot.testdoc.testdoc_cli--source--example-0-309">309</a></span>
@@ -10602,7 +10602,7 @@ this function.</p>
 
 
 <a href="#robot.testdoc.testdoc" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">testdoc</span><span class="p">(</span><span class="o">*</span><span class="n">arguments</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">testdoc</span><span class="p">(</span><span class="o">*</span><span class="n">arguments</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10611,7 +10611,7 @@ this function.</p>
 <p>Arguments and options have same semantics, and options have same names,
 as arguments and options to Testdoc.</p>
 <p>Example::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.testdoc</span><span class="w"> </span><span class="kn">import</span> <span class="n">testdoc</span>
 
@@ -10621,7 +10621,7 @@ as arguments and options to Testdoc.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/testdoc.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.testdoc.testdoc--source--example-0-324">324</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.testdoc.testdoc--source--example-0-324">324</a></span>
 <span class="normal"><a href="#robot.testdoc.testdoc--source--example-0-325">325</a></span>
 <span class="normal"><a href="#robot.testdoc.testdoc--source--example-0-326">326</a></span>
 <span class="normal"><a href="#robot.testdoc.testdoc--source--example-0-327">327</a></span>

@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Using test libraries (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -10782,7 +10783,7 @@ the columns after the library name. It is possible to use default
 values, variable number of arguments, and named arguments in test
 library imports similarly as with <a href="../tests/#using-arguments">arguments to keywords</a>.  Both the
 library name and arguments can be set using variables.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span>
@@ -10808,7 +10809,7 @@ available in the test suite where the <code class="name">Import Library</code> k
 used. This approach is useful in cases where the library is not
 available when the test execution starts and only some other keywords
 make it available.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span>
 <span class="normal"><a href="#example-1-4">4</a></span>
@@ -10829,7 +10830,7 @@ In these cases Robot Framework tries to find the class or module
 implementing the library from the <a href="../../execution/configuration/#module-search-path">module search path</a>. Libraries that
 are installed somehow ought to be in the module search path automatically,
 but with other libraries the search path may need to be configured separately.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span>
 <span class="normal"><a href="#example-2-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a><span class="gh">*** Settings ***</span>
@@ -10855,7 +10856,7 @@ i.e. <code class="file">.py</code>. If a library is implemented
 as a directory, the path to it must have a trailing forward slash (<code>/</code>)
 if the path is relative. With absolute paths the trailing slash is optional.
 Following examples demonstrate these different usages.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
 <span class="normal"><a href="#example-3-2">2</a></span>
 <span class="normal"><a href="#example-3-3">3</a></span>
 <span class="normal"><a href="#example-3-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a><span class="gh">*** Settings ***</span>
@@ -10891,7 +10892,7 @@ there are some situations where changing it is desirable:</p>
 having the new name after that. The specified name is shown in
 logs and must be used in the test data when using keywords' full name
 (<code class="name">LibraryName.Keyword Name</code>).</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span>
 <span class="normal"><a href="#example-4-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-4-2"><a id="example-4-2" name="example-4-2"></a><span class="kn">Library</span><span class="w">    </span><span class="nn">packagename.TestLib</span><span class="w">    </span><span class="k">AS</span><span class="w">    </span><span class="nn">TestLib</span>
@@ -10901,7 +10902,7 @@ logs and must be used in the test data when using keywords' full name
 original library name and the <code>AS</code> marker. The following example
 illustrates how the same library can be imported several times with
 different arguments:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span>
 <span class="normal"><a href="#example-5-3">3</a></span>
 <span class="normal"><a href="#example-5-4">4</a></span>

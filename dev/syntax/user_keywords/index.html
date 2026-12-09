@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Creating user keywords (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -11332,7 +11333,7 @@ test cases names. Also user keywords are created from keywords, either
 from keywords in test libraries or other user keywords. Keyword names
 are normally in the second column, but when setting variables from
 keyword return values, they are in the subsequent columns.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span>
@@ -11400,7 +11401,7 @@ This setting documents the user keyword in the test data. It is also shown
 in a more formal keyword documentation, which the <a href="../../extend/libdoc/#libdoc">Libdoc</a> tool can create
 from <a href="../resource_files/#resource-files">resource files</a>. Finally, the first logical row of the documentation,
 until the first empty row, is shown as a keyword documentation in <a href="../../execution/results/#log-file">test logs</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
 <span class="normal"><a href="#example-1-2"> 2</a></span>
 <span class="normal"><a href="#example-1-3"> 3</a></span>
 <span class="normal"><a href="#example-1-4"> 4</a></span>
@@ -11464,7 +11465,7 @@ user keyword tags:</p>
 <code class="setting">Keyword Tags</code> setting. The <code class="setting">[Tags]</code> setting also allows
 removing tags set with <code class="setting">Keyword Tags</code> by using the <code>-tag</code> syntax.</dd>
 </dl>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1"> 1</a></span>
 <span class="normal"><a href="#example-2-2"> 2</a></span>
 <span class="normal"><a href="#example-2-3"> 3</a></span>
 <span class="normal"><a href="#example-2-4"> 4</a></span>
@@ -11515,7 +11516,7 @@ the <code class="setting">[Tags]</code> setting.</p>
 as part of the keyword documentation in a <code>Tags:</code> section. Tags must be separated
 with a comma and they can be listed either on the same line as the <code>Tags:</code> header
 or on subsequent indented lines:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
 <span class="normal"><a href="#example-3-2"> 2</a></span>
 <span class="normal"><a href="#example-3-3"> 3</a></span>
 <span class="normal"><a href="#example-3-4"> 4</a></span>
@@ -11589,7 +11590,7 @@ matter to the framework, but from users' perspective they should
 be as descriptive as possible. It is recommended
 to use lower-case letters in variable names, either as
 <code>${my_arg}</code>, <code>${my arg}</code> or <code>${myArg}</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1"> 1</a></span>
 <span class="normal"><a href="#example-4-2"> 2</a></span>
 <span class="normal"><a href="#example-4-3"> 3</a></span>
 <span class="normal"><a href="#example-4-4"> 4</a></span>
@@ -11628,7 +11629,7 @@ also be defined based on earlier arguments accepted by the keyword.</p>
 before the <code>=</code> sign are not allowed, and possible spaces
 after it are considered part of the default value itself.</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1"> 1</a></span>
 <span class="normal"><a href="#example-5-2"> 2</a></span>
 <span class="normal"><a href="#example-5-3"> 3</a></span>
 <span class="normal"><a href="#example-5-4"> 4</a></span>
@@ -11678,7 +11679,7 @@ some of them needs to be overridden, it is often handy to use the
 keywords, the arguments are specified without the <code>${}</code>
 decoration. For example, the second keyword above could be used like
 below and <code>${arg1}</code> would still get its default value.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
 <span class="normal"><a href="#example-6-2">2</a></span>
 <span class="normal"><a href="#example-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-6-1"><a id="example-6-1" name="example-6-1"></a><span class="gh">*** Test Cases ***</span>
 </span><span id="line-6-2"><a id="example-6-2" name="example-6-2"></a><span class="gu">Example</span>
@@ -11695,7 +11696,7 @@ as <code>@{varargs}</code> after possible positional arguments in the keyword si
 This syntax can be combined with the previously described default values, and
 at the end the list variable gets all the leftover arguments that do not match
 other arguments. The list variable can thus have any number of items, even zero.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1"> 1</a></span>
 <span class="normal"><a href="#example-7-2"> 2</a></span>
 <span class="normal"><a href="#example-7-3"> 3</a></span>
 <span class="normal"><a href="#example-7-4"> 4</a></span>
@@ -11737,7 +11738,7 @@ number of arguments accepted by a user keyword can be used in a <a href="../cont
 loop</a>. This combination of two rather advanced functions can
 sometimes be very useful.</p>
 <p>The keywords in the examples above could be used, for example, like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1"> 1</a></span>
 <span class="normal"><a href="#example-8-2"> 2</a></span>
 <span class="normal"><a href="#example-8-3"> 3</a></span>
 <span class="normal"><a href="#example-8-4"> 4</a></span>
@@ -11765,7 +11766,7 @@ variable</a> like <code>&amp;{named}</code> as the absolutely last argument. Whe
 is called, this variable will get all <a href="../tests/#named-arguments">named arguments</a> that do not match
 any <a href="#positional-arguments-with-user-keywords">positional argument</a> or <a href="#named-only-arguments-with-user-keywords">named-only argument</a> in the keyword
 signature.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1"> 1</a></span>
 <span class="normal"><a href="#example-9-2"> 2</a></span>
 <span class="normal"><a href="#example-9-3"> 3</a></span>
 <span class="normal"><a href="#example-9-4"> 4</a></span>
@@ -11802,7 +11803,7 @@ This syntax is typically used by having normal arguments <em>after</em>
 <a href="#variable-number-of-arguments-with-user-keywords">variable number of arguments</a> (<code>@{varargs}</code>). If the keywords does not
 use varargs, it is possible to use just <code>@{}</code> to denote that the subsequent
 arguments are named-only:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span>
 <span class="normal"><a href="#example-10-4">4</a></span>
@@ -11821,7 +11822,7 @@ arguments are named-only:</p>
 <p>Named-only arguments can be used together with <a href="#positional-arguments-with-user-keywords">positional arguments</a> as
 well as with <a href="#free-named-arguments-with-user-keywords">free named arguments</a>. When using free named arguments, they
 must be last:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
 <span class="normal"><a href="#example-11-2">2</a></span>
 <span class="normal"><a href="#example-11-3">3</a></span>
 <span class="normal"><a href="#example-11-4">4</a></span>
@@ -11840,7 +11841,7 @@ must be last:</p>
 <p>When passing named-only arguments to keywords, their order does not matter
 other than they must follow possible positional arguments. The keywords above
 could be used, for example, like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1"> 1</a></span>
 <span class="normal"><a href="#example-12-2"> 2</a></span>
 <span class="normal"><a href="#example-12-3"> 3</a></span>
 <span class="normal"><a href="#example-12-4"> 4</a></span>
@@ -11863,7 +11864,7 @@ could be used, for example, like this:</p>
 <p>Named-only arguments can have default values similarly as <a href="#default-values-with-user-keywords">normal user
 keyword arguments</a>. A minor difference is that the order of arguments
 with and without default values is not important.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1">1</a></span>
 <span class="normal"><a href="#example-13-2">2</a></span>
 <span class="normal"><a href="#example-13-3">3</a></span>
 <span class="normal"><a href="#example-13-4">4</a></span>
@@ -11888,7 +11889,7 @@ the type like <code>${count: int}</code> and the used value is converted automat
 If an argument has a default value like <code>${count: int}=1</code>, also the default
 value will be converted. If conversion fails, calling the keyword fails with
 an informative error message.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1"> 1</a></span>
 <span class="normal"><a href="#example-14-2"> 2</a></span>
 <span class="normal"><a href="#example-14-3"> 3</a></span>
 <span class="normal"><a href="#example-14-4"> 4</a></span>
@@ -11944,7 +11945,7 @@ limit what values are accepted.</p>
 different types, it is possible to use an union like <code>@{numbers: float | int}</code>.
 With <a href="#free-named-arguments-with-user-keywords">free named arguments</a> the type is specified like <code>&amp;{named: int}</code> and
 it is applied to all argument values. Converting argument names is not supported.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1"> 1</a></span>
 <span class="normal"><a href="#example-15-2"> 2</a></span>
 <span class="normal"><a href="#example-15-3"> 3</a></span>
 <span class="normal"><a href="#example-15-4"> 4</a></span>
@@ -11992,7 +11993,7 @@ it is applied to all argument values. Converting argument names is not supported
 that they are listed separately after the keyword name. Robot
 Framework has also another approach to pass arguments, embedding them
 directly to the keyword name, used by the second test below:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
 <span class="normal"><a href="#example-16-2">2</a></span>
 <span class="normal"><a href="#example-16-3">3</a></span>
 <span class="normal"><a href="#example-16-4">4</a></span>
@@ -12016,7 +12017,7 @@ various other keywords like <code class="name">Select dog from list</code> for o
 Embedded arguments simplify this and we can instead implement just one
 keyword with name <code class="name">Select ${animal} from list</code> and use it with any
 animal:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
 <span class="normal"><a href="#example-17-2">2</a></span>
 <span class="normal"><a href="#example-17-3">3</a></span>
 <span class="normal"><a href="#example-17-4">4</a></span>
@@ -12042,7 +12043,7 @@ the keyword is used for the first time and <code>dog</code> when it is used for
 the second time.</p>
 <p>Starting from Robot Framework 6.1, it is possible to create user keywords
 that accept both embedded and "normal" arguments:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1"> 1</a></span>
 <span class="normal"><a href="#example-18-2"> 2</a></span>
 <span class="normal"><a href="#example-18-3"> 3</a></span>
 <span class="normal"><a href="#example-18-4"> 4</a></span>
@@ -12074,7 +12075,7 @@ be used like <code class="name">select cow from list</code>, but not like <code 
 arguments like normal arguments do. If such functionality is needed, normal
 arguments should be used instead. Passing embedded arguments as variables
 is possible, but that can reduce readability:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1"> 1</a></span>
 <span class="normal"><a href="#example-19-2"> 2</a></span>
 <span class="normal"><a href="#example-19-3"> 3</a></span>
 <span class="normal"><a href="#example-19-4"> 4</a></span>
@@ -12104,7 +12105,7 @@ separating them may also appear in the given values. For example,
 <code class="name">Select Los Angeles Lakers</code> in the following example matches
 <code class="name">Select ${city} ${team}</code> so that <code>${city}</code> contains <code>Los</code> and
 <code>${team}</code> contains <code>Angeles Lakers</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
 <span class="normal"><a href="#example-20-2">2</a></span>
 <span class="normal"><a href="#example-20-3">3</a></span>
 <span class="normal"><a href="#example-20-4">4</a></span>
@@ -12123,7 +12124,7 @@ separating them may also appear in the given values. For example,
 <p>An easy solution to this problem is surrounding arguments with double quotes or
 other characters not used in the actual values. This fixed example works so
 that cities and teams match correctly:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1">1</a></span>
 <span class="normal"><a href="#example-21-2">2</a></span>
 <span class="normal"><a href="#example-21-3">3</a></span>
 <span class="normal"><a href="#example-21-4">4</a></span>
@@ -12158,7 +12159,7 @@ keyword implementations that match the keyword that is used. For example,
 It matching <code class="name">Execute "${cmd}" with "${opts}"</code> is pretty obvious and what
 we want, but it also matches <code class="name">Execute "${cmd}"</code> so that <code>${cmd}</code> matches
 <code>ls" with "-lh</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1"> 1</a></span>
 <span class="normal"><a href="#example-22-2"> 2</a></span>
 <span class="normal"><a href="#example-22-3"> 3</a></span>
 <span class="normal"><a href="#example-22-4"> 4</a></span>
@@ -12194,7 +12195,7 @@ running the example thus succeeds without conflicts.</p>
 For example, the second test below fails because <code class="name">Robot Framework</code> matches
 both of the keywords equally well. This kind of conflicts need to be resolved
 manually either by renaming keywords or by <a href="#using-custom-regular-expressions">using custom regular expressions</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1"> 1</a></span>
 <span class="normal"><a href="#example-23-2"> 2</a></span>
 <span class="normal"><a href="#example-23-3"> 3</a></span>
 <span class="normal"><a href="#example-23-4"> 4</a></span>
@@ -12227,7 +12228,7 @@ considered to match better than keywords accepting embedded arguments.
 For example, if the following keyword is added to the above example,
 <code class="name">Robot Framework</code> used by the latter test matches it and the test
 succeeds:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
 <span class="normal"><a href="#example-24-2">2</a></span>
 <span class="normal"><a href="#example-24-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-24-1"><a id="example-24-1" name="example-24-1"></a><span class="gh">*** Keywords ***</span>
 </span><span id="line-24-2"><a id="example-24-2" name="example-24-2"></a><span class="gu">Robot Framework</span>
@@ -12267,7 +12268,7 @@ The first one shows how the earlier problem with <code class="name">Select ${cit
 not matching <code class="name">Select Los Angeles Lakers</code> properly can be resolved without
 quoting by implementing the keyword so that <code>${team}</code> can only contain non-whitespace
 characters.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1"> 1</a></span>
 <span class="normal"><a href="#example-25-2"> 2</a></span>
 <span class="normal"><a href="#example-25-3"> 3</a></span>
 <span class="normal"><a href="#example-25-4"> 4</a></span>
@@ -12376,7 +12377,7 @@ argument, not if there is any additional content with the variable.
 For example, the first test below succeeds because the variable <code>${DATE}</code>
 is used on its own, but the last test fails because <code>${YEAR}-${MONTH}-${DAY}</code>
 is not a single variable.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1"> 1</a></span>
 <span class="normal"><a href="#example-26-2"> 2</a></span>
 <span class="normal"><a href="#example-26-3"> 3</a></span>
 <span class="normal"><a href="#example-26-4"> 4</a></span>
@@ -12423,7 +12424,7 @@ For more information see issue <a href="https://github.com/robotframework/robotf
 <p>User keywords accepting embedded arguments support argument conversion with type
 syntax <code>${name: type}</code> similarly as <a href="#argument-conversion-with-user-keywords">normal user keywords</a>. If a <a href="#using-custom-regular-expressions">custom pattern</a>
 is needed, it can be separated with an additional colon like <code>${name: type:pattern}</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1"> 1</a></span>
 <span class="normal"><a href="#example-27-2"> 2</a></span>
 <span class="normal"><a href="#example-27-3"> 3</a></span>
 <span class="normal"><a href="#example-27-4"> 4</a></span>
@@ -12464,7 +12465,7 @@ makes it easier to use higher-level sentence-like keywords when using the
 <a href="../tests/#behavior-driven-style">behavior-driven style</a> to write tests. As the example below shows, this
 support is typically used in combination with the possibility to
 <a href="../tests/#ignoring-givenwhenthenandbut-prefixes">omit Given, When and Then prefixes</a> in keyword definitions:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1"> 1</a></span>
 <span class="normal"><a href="#example-28-2"> 2</a></span>
 <span class="normal"><a href="#example-28-3"> 3</a></span>
 <span class="normal"><a href="#example-28-4"> 4</a></span>
@@ -12532,7 +12533,7 @@ in test cases and in other user keywords.</p>
 <p>The recommended approach to return values is using the <code>RETURN</code> statement.
 It accepts optional return values and can be used with <a href="../control/#if">IF</a> and <a href="../control/#inline-if">inline IF</a>
 structures. Its usage is easiest explained with examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1"> 1</a></span>
 <span class="normal"><a href="#example-29-2"> 2</a></span>
 <span class="normal"><a href="#example-29-3"> 3</a></span>
 <span class="normal"><a href="#example-29-4"> 4</a></span>
@@ -12593,7 +12594,7 @@ structures. Its usage is easiest explained with examples:</p>
 </span><span id="line-29-30"><a id="example-29-30" name="example-29-30"></a><span class="w">    </span><span class="k">RETURN</span><span class="w">    </span><span class="p">${</span><span class="no">-1</span><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
 <p>If you want to test the above examples yourself, you can use them with these test cases:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1"> 1</a></span>
 <span class="normal"><a href="#example-30-2"> 2</a></span>
 <span class="normal"><a href="#example-30-3"> 3</a></span>
 <span class="normal"><a href="#example-30-4"> 4</a></span>
@@ -12653,7 +12654,7 @@ where it logically belongs, its position does not affect how it is used.</p>
 <p>An inherent limitation of the <code class="setting">[Return]</code> setting is that cannot be used
 conditionally. Thus only the first two earlier <code>RETURN</code> statement examples
 can be created using it.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
 <span class="normal"><a href="#example-31-2">2</a></span>
 <span class="normal"><a href="#example-31-3">3</a></span>
 <span class="normal"><a href="#example-31-4">4</a></span>
@@ -12684,7 +12685,7 @@ with the <code>RETURN</code> statement and the <code class="setting">[Return]</c
 <p>The introduction of the <code>RETURN</code> statement makes these keywords redundant.
 Examples below contain same keywords as earlier <code>RETURN</code> examples but these
 ones are more verbose:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
 <span class="normal"><a href="#example-32-2"> 2</a></span>
 <span class="normal"><a href="#example-32-3"> 3</a></span>
 <span class="normal"><a href="#example-32-4"> 4</a></span>
@@ -12760,7 +12761,7 @@ keyword fails. They are thus very useful when needing to do something at the
 end of the keyword regardless of its status. To ensure that all cleanup activities
 are done, the <a href="../../execution/tests/#continue-on-failure">continue on failure</a> mode is enabled by default with user keyword
 teardowns the same way as with test teardowns.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1"> 1</a></span>
 <span class="normal"><a href="#example-33-2"> 2</a></span>
 <span class="normal"><a href="#example-33-3"> 3</a></span>
 <span class="normal"><a href="#example-33-4"> 4</a></span>
@@ -12787,7 +12788,7 @@ teardowns the same way as with test teardowns.</p>
 <h2 id="private-user-keywords">Private user keywords<a class="headerlink" href="#private-user-keywords" title="Permanent link">&para;</a></h2>
 <p>User keywords can be <a href="#user-keyword-tags">tagged</a> with a special <code>robot:private</code> tag to indicate
 that they should only be used in the file where they are created:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1">1</a></span>
 <span class="normal"><a href="#example-34-2">2</a></span>
 <span class="normal"><a href="#example-34-3">3</a></span>
 <span class="normal"><a href="#example-34-4">4</a></span>

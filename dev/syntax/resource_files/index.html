@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Resource files (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -10619,7 +10620,7 @@ them to make paths system-independent (for example,
 <code class="file">${RESOURCES}/login.resource</code> or just <code class="file">${RESOURCE_PATH}</code>).
 Additionally, forward slashes (<code>/</code>) in the path
 are automatically changed to backslashes (<code class="codesc">\</code>) on Windows.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span>
@@ -10661,7 +10662,7 @@ first logical line of the documentation of a keyword, until the first
 empty line, is logged when the keyword is run, but otherwise resource
 file documentation is ignored during the test execution.</p>
 <h2 id="example-resource-file">Example resource file<a class="headerlink" href="#example-resource-file" title="Permanent link">&para;</a></h2>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
 <span class="normal"><a href="#example-1-2"> 2</a></span>
 <span class="normal"><a href="#example-1-3"> 3</a></span>
 <span class="normal"><a href="#example-1-4"> 4</a></span>
@@ -10714,7 +10715,7 @@ file documentation is ignored during the test execution.</p>
 also with resource files. Such resource files can use either <code class="file">.rst</code>
 or <code class="file">.rest</code> extension and they are otherwise imported exactly as
 normal resource files:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a><span class="kn">Resource</span><span class="w">         </span><span class="nn">example.rst</span>
 </span></code></pre></div></td></tr></table></div>
@@ -10723,7 +10724,7 @@ ignores all data outside code blocks containing Robot Framework data exactly
 the same way as when parsing <a href="../data/#restructuredtext-data-format">reStructuredText suite files</a>.
 For example, the following resource file imports <code class="name">OperatingSystem</code> library,
 defines <code>${MESSAGE}</code> variable and creates <code class="name">My Keyword</code> keyword:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
+<div class="language-rst highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
 <span class="normal"><a href="#example-3-2"> 2</a></span>
 <span class="normal"><a href="#example-3-3"> 3</a></span>
 <span class="normal"><a href="#example-3-4"> 4</a></span>
@@ -10774,7 +10775,7 @@ defines <code>${MESSAGE}</code> variable and creates <code class="name">My Keywo
 resource files. Such resource files can use either <code class="file">.md</code> or
 <code class="file">.markdown</code> extension and they are otherwise imported exactly as normal
 resource files:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-4-2"><a id="example-4-2" name="example-4-2"></a><span class="kn">Resource</span><span class="w">         </span><span class="nn">example.md</span>
 </span></code></pre></div></td></tr></table></div>
@@ -10783,7 +10784,7 @@ ignores all data outside fenced code blocks with the <code>robotframework</code>
 language tag exactly the same way as when parsing <a href="../data/#markdown-data-format">Markdown suite files</a>.
 For example, the following resource file imports <code class="name">OperatingSystem</code> library,
 defines <code>${MESSAGE}</code> variable and creates <code class="name">My Keyword</code> keyword:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1"> 1</a></span>
+<div class="language-markdown highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1"> 1</a></span>
 <span class="normal"><a href="#example-5-2"> 2</a></span>
 <span class="normal"><a href="#example-5-3"> 3</a></span>
 <span class="normal"><a href="#example-5-4"> 4</a></span>
@@ -10832,13 +10833,13 @@ defines <code>${MESSAGE}</code> variable and creates <code class="name">My Keywo
 Such JSON resource files must use either the standard <code class="file">.json</code> extension
 or the custom <code class="file">.rsrc</code> extension. They are otherwise imported exactly as
 normal resource files:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
 <span class="normal"><a href="#example-6-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-6-1"><a id="example-6-1" name="example-6-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-6-2"><a id="example-6-2" name="example-6-2"></a><span class="kn">Resource</span><span class="w">         </span><span class="nn">example.rsrc</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Resource files can be converted to JSON using <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.html#robot.running.model.ResourceFile.to_json">ResourceFile.to_json</a> and
 recreated using <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.html#robot.running.model.ResourceFile.from_json">ResourceFile.from_json</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1"> 1</a></span>
 <span class="normal"><a href="#example-7-2"> 2</a></span>
 <span class="normal"><a href="#example-7-3"> 3</a></span>
 <span class="normal"><a href="#example-7-4"> 4</a></span>

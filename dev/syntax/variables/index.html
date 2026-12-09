@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Variables (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -11424,7 +11425,7 @@ lists, dictionaries, or even custom objects.</p>
 that the variables <code>${GREET}</code> and <code>${NAME}</code> are available
 and assigned to strings <code>Hello</code> and <code>world</code>, respectively,
 these two example test cases are equivalent:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span>
@@ -11456,7 +11457,7 @@ variable in alone or with other content. First, let us assume
 that we have a variable <code>${STR}</code> set to a string <code>Hello,
 world!</code> and <code>${OBJ}</code> set to an instance of the following Python
 object:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span>
 <span class="normal"><a href="#example-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-1-1"><a id="example-1-1" name="example-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyObj</span><span class="p">:</span>
@@ -11465,7 +11466,7 @@ object:</p>
 </span><span id="line-1-4"><a id="example-1-4" name="example-1-4"></a>        <span class="k">return</span> <span class="s2">"Hi, terra!"</span>
 </span></code></pre></div></td></tr></table></div>
 <p>With these two variables set, we then have the following test data:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span>
 <span class="normal"><a href="#example-2-4">4</a></span>
@@ -11513,7 +11514,7 @@ than other variables containing non-string values:</p>
 <p>The following examples demonstrates using bytes and bytearrays would work
 exactly the same way. Variable <code>${a}</code> is expected to contain bytes <code>\x00\x01</code>
 and variable <code>${b}</code> bytes <code>a\xe4</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
 <span class="normal"><a href="#example-3-2"> 2</a></span>
 <span class="normal"><a href="#example-3-3"> 3</a></span>
 <span class="normal"><a href="#example-3-4"> 4</a></span>
@@ -11560,7 +11561,7 @@ and individual items are passed in as separate arguments.</p>
 <p>This is easiest to explain with an example. Assuming that a variable <code>${USER}</code>
 contains a list with two items <code>robot</code> and <code>secret</code>, the first two of these tests
 are equivalent:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span>
 <span class="normal"><a href="#example-4-3">3</a></span>
 <span class="normal"><a href="#example-4-4">4</a></span>
@@ -11582,7 +11583,7 @@ are equivalent:</p>
 also as a scalar. In that test the keyword gets the whole list as a single argument.</p>
 <p>Starting from Robot Framework 4.0, list expansion can be used in combination with
 <a href="#accessing-sequence-items">list item access</a> making these usages possible:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span>
 <span class="normal"><a href="#example-5-3">3</a></span>
 <span class="normal"><a href="#example-5-4">4</a></span>
@@ -11603,7 +11604,7 @@ also as a scalar. In that test the keyword gets the whole list as a single argum
 <h4 id="using-list-variables-with-other-data">Using list variables with other data<a class="headerlink" href="#using-list-variables-with-other-data" title="Permanent link">&para;</a></h4>
 <p>It is possible to use list variables with other arguments, including
 other list variables.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span>
 <span class="normal"><a href="#example-6-2">2</a></span>
 <span class="normal"><a href="#example-6-3">3</a></span>
 <span class="normal"><a href="#example-6-4">4</a></span>
@@ -11621,7 +11622,7 @@ variables. Also with setups and teardowns list variable can not be used
 as the name of the keyword, but can be used in arguments. With tag related
 settings they can be used freely. Using scalar variables is possible in
 those places where list variables are not supported.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
 <span class="normal"><a href="#example-7-2">2</a></span>
 <span class="normal"><a href="#example-7-3">3</a></span>
 <span class="normal"><a href="#example-7-4">4</a></span>
@@ -11649,7 +11650,7 @@ this means that the dictionary is expanded and individual items are passed as
 <a href="../tests/#named-arguments">named arguments</a> to the keyword. Assuming that a variable <code>&amp;{USER}</code> has a
 value <code>{'name': 'robot', 'password': 'secret'}</code>, the first two test cases
 below are equivalent:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1">1</a></span>
 <span class="normal"><a href="#example-8-2">2</a></span>
 <span class="normal"><a href="#example-8-3">3</a></span>
 <span class="normal"><a href="#example-8-4">4</a></span>
@@ -11676,7 +11677,7 @@ also as a scalar. In that test the keyword gets the whole dictionary as a single
 other dictionary variables. Because <a href="../tests/#named-argument-syntax">named argument syntax</a> requires positional
 arguments to be before named argument, dictionaries can only be followed by
 named arguments or other dictionaries.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1">1</a></span>
 <span class="normal"><a href="#example-9-2">2</a></span>
 <span class="normal"><a href="#example-9-3">3</a></span>
 <span class="normal"><a href="#example-9-4">4</a></span>
@@ -11689,7 +11690,7 @@ named arguments or other dictionaries.</p>
 <h4 id="using-dictionary-variables-with-settings">Using dictionary variables with settings<a class="headerlink" href="#using-dictionary-variables-with-settings" title="Permanent link">&para;</a></h4>
 <p>Dictionary variables cannot generally be used with settings. The only exception
 are imports, setups and teardowns where dictionaries can be used as arguments.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-10-1"><a id="example-10-1" name="example-10-1"></a><span class="gh">*** Settings ***</span>
 </span><span id="line-10-2"><a id="example-10-2" name="example-10-2"></a><span class="kn">Library</span><span class="w">        </span><span class="nn">ExampleLibrary</span><span class="w">    </span><span class="p">&amp;{</span><span class="nv">LIB ARGS</span><span class="p">}</span>
@@ -11717,7 +11718,7 @@ is the index of the selected value. Indices start from zero, negative indices
 can be used to access items from the end, and trying to access an item with
 too large an index causes an error. Indices are automatically converted to
 integers, and it is also possible to use variables as indices.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1"> 1</a></span>
 <span class="normal"><a href="#example-11-2"> 2</a></span>
 <span class="normal"><a href="#example-11-3"> 3</a></span>
 <span class="normal"><a href="#example-11-4"> 4</a></span>
@@ -11741,7 +11742,7 @@ integers, and it is also possible to use variables as indices.</p>
 with syntax like <code>${var}[1:]</code>. With this syntax, you do not get a single
 item, but a <em>slice</em> of the original sequence. Same way as with Python, you can
 specify the start index, the end index, and the step:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1"> 1</a></span>
 <span class="normal"><a href="#example-12-2"> 2</a></span>
 <span class="normal"><a href="#example-12-3"> 3</a></span>
 <span class="normal"><a href="#example-12-4"> 4</a></span>
@@ -11784,7 +11785,7 @@ manner can be used similarly as scalar variables.</p>
 <p>If a dictionary is created in Robot Framework data, it is possible to access
 values also using the attribute access syntax like <code>${NAME.key}</code>. See the
 <a href="#creating-dictionaries">Creating dictionaries</a> section for more details about this syntax.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1"> 1</a></span>
 <span class="normal"><a href="#example-13-2"> 2</a></span>
 <span class="normal"><a href="#example-13-3"> 3</a></span>
 <span class="normal"><a href="#example-13-4"> 4</a></span>
@@ -11812,7 +11813,7 @@ item access syntax like <code>${var}[item1][item2]</code>. This is especially us
 when working with JSON data often returned by REST services. For example,
 if a variable <code>${DATA}</code> contains <code>[{'id': 1, 'name': 'Robot'},
 {'id': 2, 'name': 'Mr. X'}]</code>, this tests would pass:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span>
 <span class="normal"><a href="#example-14-2">2</a></span>
 <span class="normal"><a href="#example-14-3">3</a></span>
 <span class="normal"><a href="#example-14-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-14-1"><a id="example-14-1" name="example-14-1"></a><span class="gh">*** Test Cases ***</span>
@@ -11836,7 +11837,7 @@ keyword <code class="name">Delete Environment Variable</code>, both available in
 environment variables set in one test case can be used in other test
 cases executed after it. However, changes to environment variables are
 not effective after the test execution.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span>
 <span class="normal"><a href="#example-15-2">2</a></span>
 <span class="normal"><a href="#example-15-3">3</a></span>
 <span class="normal"><a href="#example-15-4">4</a></span>
@@ -11886,7 +11887,7 @@ scalar variable. This is done by giving the variable name (including
 <code>${}</code>) in the first column of the Variable section and the value in
 the second one. If the second column is empty, an empty string is set
 as a value. Also an already defined variable can be used in the value.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1">1</a></span>
 <span class="normal"><a href="#example-16-2">2</a></span>
 <span class="normal"><a href="#example-16-3">3</a></span>
 <span class="normal"><a href="#example-16-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-16-1"><a id="example-16-1" name="example-16-1"></a><span class="gh">*** Variables ***</span>
@@ -11897,7 +11898,7 @@ as a value. Also an already defined variable can be used in the value.</p>
 <p>It is also possible, but not obligatory,
 to use the equals sign <code>=</code> after the variable name to make assigning
 variables slightly more explicit.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1">1</a></span>
 <span class="normal"><a href="#example-17-2">2</a></span>
 <span class="normal"><a href="#example-17-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-17-1"><a id="example-17-1" name="example-17-1"></a><span class="gh">*** Variables ***</span>
 </span><span id="line-17-2"><a id="example-17-2" name="example-17-2"></a><span class="p">${</span><span class="nv">NAME</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w">       </span><span class="s">Robot Framework</span>
@@ -11907,7 +11908,7 @@ variables slightly more explicit.</p>
 by using the <code>...</code> syntax. By default rows are concatenated together using
 a space, but this can be changed by using a <code>separator</code> configuration
 option after the last value:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1">1</a></span>
 <span class="normal"><a href="#example-18-2">2</a></span>
 <span class="normal"><a href="#example-18-3">3</a></span>
 <span class="normal"><a href="#example-18-4">4</a></span>
@@ -11924,7 +11925,7 @@ option after the last value:</p>
 <p>The <code>separator</code> option is new in Robot Framework 7.0, but also older versions
 support configuring the separator. With them the first value can contain a
 special <code>SEPARATOR</code> marker:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-19-1">1</a></span>
 <span class="normal"><a href="#example-19-2">2</a></span>
 <span class="normal"><a href="#example-19-3">3</a></span>
 <span class="normal"><a href="#example-19-4">4</a></span>
@@ -11943,7 +11944,7 @@ variable name is in the first column of the Variable section and
 values in the subsequent columns, but this time the variable name must
 start with <code>@</code> instead of <code>$</code>. A list can have any number of items,
 including zero, and items can be <a href="../data/#dividing-data-to-several-rows">split into several rows</a> if needed.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-20-1">1</a></span>
 <span class="normal"><a href="#example-20-2">2</a></span>
 <span class="normal"><a href="#example-20-3">3</a></span>
 <span class="normal"><a href="#example-20-4">4</a></span>
@@ -11967,7 +11968,7 @@ The differences are that the name must now start with <code>&amp;</code> and tha
 to be created using the <code>name=value</code> syntax or based on existing dictionary variables.
 If there are multiple items with same name, the last value has precedence.
 If a name contains a literal equal sign, it can be <a href="../data/#escaping">escaped</a> with a backslash like <code>\=</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-21-1">1</a></span>
 <span class="normal"><a href="#example-21-2">2</a></span>
 <span class="normal"><a href="#example-21-3">3</a></span>
 <span class="normal"><a href="#example-21-4">4</a></span>
@@ -12004,7 +12005,7 @@ dictionary keys. For example, <code>@{MANY}</code> variable would have a value <
 <h4 id="creating-variable-name-based-on-another-variable">Creating variable name based on another variable<a class="headerlink" href="#creating-variable-name-based-on-another-variable" title="Permanent link">&para;</a></h4>
 <p>Starting from Robot Framework 7.0, it is possible to create the variable name
 dynamically based on another variable:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-22-1">1</a></span>
 <span class="normal"><a href="#example-22-2">2</a></span>
 <span class="normal"><a href="#example-22-3">3</a></span>
 <span class="normal"><a href="#example-22-4">4</a></span>
@@ -12035,7 +12036,7 @@ variable files imported in the Setting section.</p>
 <p>The syntax for setting individual variables is <code class="option">--variable name:value</code>,
 where <code>name</code> is the name of the variable without the <code>${}</code> decoration and <code>value</code>
 is its value. Several variables can be set by using this option several times.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-23-1">1</a></span>
 <span class="normal"><a href="#example-23-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-23-1"><a id="example-23-1" name="example-23-1"></a>--variable<span class="w"> </span>EXAMPLE:value
 </span><span id="line-23-2"><a id="example-23-2" name="example-23-2"></a>--variable<span class="w"> </span>HOST:localhost:7272<span class="w"> </span>--variable<span class="w"> </span>USER:robot
 </span></code></pre></div></td></tr></table></div>
@@ -12067,7 +12068,7 @@ as explained in the subsequent sections.</p>
 <h4 id="assigning-scalar-variables">Assigning scalar variables<a class="headerlink" href="#assigning-scalar-variables" title="Permanent link">&para;</a></h4>
 <p>Any value returned by a keyword can be assigned to a <a href="#scalar-variable">scalar variable</a>.
 As illustrated by the example below, the required syntax is very simple:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-24-1">1</a></span>
 <span class="normal"><a href="#example-24-2">2</a></span>
 <span class="normal"><a href="#example-24-3">3</a></span>
 <span class="normal"><a href="#example-24-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-24-1"><a id="example-24-1" name="example-24-1"></a><span class="gh">*** Test Cases ***</span>
@@ -12083,7 +12084,7 @@ local variables like this works both in test case and user keyword level.</p>
 <p>Notice that although a value is assigned to a scalar variable, it can
 be used as a <a href="#list-variable">list variable</a> if it has a list-like value and as a <a href="#dictionary-variable">dictionary
 variable</a> if it has a dictionary-like value.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-25-1">1</a></span>
 <span class="normal"><a href="#example-25-2">2</a></span>
 <span class="normal"><a href="#example-25-3">3</a></span>
 <span class="normal"><a href="#example-25-4">4</a></span>
@@ -12098,7 +12099,7 @@ variable</a> if it has a dictionary-like value.</p>
 item assignment such as lists or dictionaries, it is possible to set their values
 by specifying the index or key of the item using the syntax <code>${var}[item]</code>
 where the <code>item</code> part can itself contain a variable:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-26-1"> 1</a></span>
 <span class="normal"><a href="#example-26-2"> 2</a></span>
 <span class="normal"><a href="#example-26-3"> 3</a></span>
 <span class="normal"><a href="#example-26-4"> 4</a></span>
@@ -12129,7 +12130,7 @@ where the <code>item</code> part can itself contain a variable:</p>
 <h4 id="creating-variable-name-based-on-another-variable_1">Creating variable name based on another variable<a class="headerlink" href="#creating-variable-name-based-on-another-variable_1" title="Permanent link">&para;</a></h4>
 <p>Starting from Robot Framework 7.0, it is possible to create the name of the assigned
 variable dynamically based on another variable:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-27-1">1</a></span>
 <span class="normal"><a href="#example-27-2">2</a></span>
 <span class="normal"><a href="#example-27-3">3</a></span>
 <span class="normal"><a href="#example-27-4">4</a></span>
@@ -12142,7 +12143,7 @@ variable dynamically based on another variable:</p>
 <h4 id="assigning-list-variables">Assigning list variables<a class="headerlink" href="#assigning-list-variables" title="Permanent link">&para;</a></h4>
 <p>If a keyword returns a list or any list-like object, it is possible to
 assign it to a <a href="#list-variable">list variable</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-28-1">1</a></span>
 <span class="normal"><a href="#example-28-2">2</a></span>
 <span class="normal"><a href="#example-28-3">3</a></span>
 <span class="normal"><a href="#example-28-4">4</a></span>
@@ -12164,7 +12165,7 @@ stored value will be the exact same object that was returned.</p>
 <h4 id="assigning-dictionary-variables">Assigning dictionary variables<a class="headerlink" href="#assigning-dictionary-variables" title="Permanent link">&para;</a></h4>
 <p>If a keyword returns a dictionary or any dictionary-like object, it is possible
 to assign it to a <a href="#dictionary-variable">dictionary variable</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-29-1">1</a></span>
 <span class="normal"><a href="#example-29-2">2</a></span>
 <span class="normal"><a href="#example-29-3">3</a></span>
 <span class="normal"><a href="#example-29-4">4</a></span>
@@ -12190,7 +12191,7 @@ Values in these dictionaries can be accessed using attribute access like
 <p>If a keyword returns a list or a list-like object, it is possible to assign
 individual values into multiple scalar variables or into scalar variables and
 a list variable.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-30-1">1</a></span>
 <span class="normal"><a href="#example-30-2">2</a></span>
 <span class="normal"><a href="#example-30-3">3</a></span>
 <span class="normal"><a href="#example-30-4">4</a></span>
@@ -12221,7 +12222,7 @@ The default is to show 200 first characters, but this can be changed
 by using the <code class="option">--maxassignlength</code> command line option when
 running tests. If the value is zero or negative, the whole assigned
 value is hidden.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
+<div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-31-1">1</a></span>
 <span class="normal"><a href="#example-31-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-31-1"><a id="example-31-1" name="example-31-1"></a>--maxassignlength<span class="w"> </span><span class="m">1000</span>
 </span><span id="line-31-2"><a id="example-31-2" name="example-31-2"></a>--maxassignlength<span class="w"> </span><span class="m">0</span>
 </span></code></pre></div></td></tr></table></div>
@@ -12252,7 +12253,7 @@ but the separator to use can be specified with the <code>separator</code> config
 option. It is possible to have an optional <code>=</code> after the variable name the same
 way as when creating variables based on <a href="#return-values-from-keywords">return values from keywords</a> and in
 the <a href="#variable-section">Variable section</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-32-1"> 1</a></span>
 <span class="normal"><a href="#example-32-2"> 2</a></span>
 <span class="normal"><a href="#example-32-3"> 3</a></span>
 <span class="normal"><a href="#example-32-4"> 4</a></span>
@@ -12280,7 +12281,7 @@ the <a href="#variable-section">Variable section</a>.</p>
 <p>List and dictionary variables are created similarly as scalar variables,
 but the variable names must start with <code>@</code> and <code>&amp;</code>, respectively.
 When creating dictionaries, items must be specified using the <code>name=value</code> syntax.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-33-1"> 1</a></span>
 <span class="normal"><a href="#example-33-2"> 2</a></span>
 <span class="normal"><a href="#example-33-3"> 3</a></span>
 <span class="normal"><a href="#example-33-4"> 4</a></span>
@@ -12345,7 +12346,7 @@ New in Robot Framework 7.1.</dd>
 </dl>
 <p>Although Robot Framework variables are case-insensitive, it is recommended to
 use capital letters with non-local variable names.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-34-1"> 1</a></span>
 <span class="normal"><a href="#example-34-2"> 2</a></span>
 <span class="normal"><a href="#example-34-3"> 3</a></span>
 <span class="normal"><a href="#example-34-4"> 4</a></span>
@@ -12428,7 +12429,7 @@ use capital letters with non-local variable names.</p>
 <h4 id="creating-variables-conditionally">Creating variables conditionally<a class="headerlink" href="#creating-variables-conditionally" title="Permanent link">&para;</a></h4>
 <p>The <code>VAR</code> syntax works with <a href="../control/#ifelse-structures">IF/ELSE structures</a> which makes it easy to create
 variables conditionally. In simple cases using <a href="../control/#inline-if">inline IF</a> can be convenient.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-35-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-35-1"> 1</a></span>
 <span class="normal"><a href="#example-35-2"> 2</a></span>
 <span class="normal"><a href="#example-35-3"> 3</a></span>
 <span class="normal"><a href="#example-35-4"> 4</a></span>
@@ -12455,7 +12456,7 @@ variables conditionally. In simple cases using <a href="../control/#inline-if">i
 <h4 id="creating-variable-name-based-on-another-variable_2">Creating variable name based on another variable<a class="headerlink" href="#creating-variable-name-based-on-another-variable_2" title="Permanent link">&para;</a></h4>
 <p>If there is a need, variable name can also be created dynamically based on
 another variable.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-36-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-36-1">1</a></span>
 <span class="normal"><a href="#example-36-2">2</a></span>
 <span class="normal"><a href="#example-36-3">3</a></span>
 <span class="normal"><a href="#example-36-4">4</a></span>
@@ -12549,7 +12550,7 @@ not when they are used.</p>
 <p>In the data variable conversion works when creating variables in the
 <a href="#variable-section">Variable section</a>, with the <a href="#var-syntax">VAR syntax</a> and based on
 <a href="#return-values-from-keywords">return values from keywords</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-37-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-37-1"> 1</a></span>
 <span class="normal"><a href="#example-37-2"> 2</a></span>
 <span class="normal"><a href="#example-37-3"> 3</a></span>
 <span class="normal"><a href="#example-37-4"> 4</a></span>
@@ -12609,7 +12610,7 @@ like <code>@{name: type}</code> and the type is the type of the list items. With
 the type of the dictionary values can be specified like <code>&amp;{name: type}</code>. If
 there is a need to specify also the key type, it is possible to use syntax
 <code>&amp;{name: ktype=vtype}</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-38-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-38-1">1</a></span>
 <span class="normal"><a href="#example-38-2">2</a></span>
 <span class="normal"><a href="#example-38-3">3</a></span>
 <span class="normal"><a href="#example-38-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-38-1"><a id="example-38-1" name="example-38-1"></a><span class="gh">*** Variables ***</span>
@@ -12620,7 +12621,7 @@ there is a need to specify also the key type, it is possible to use syntax
 <p>An alternative way to create lists and dictionaries is creating <code>${scalar}</code> variables,
 using <code>list</code> and <code>dict</code> types, possibly parameterizing them, and giving values as
 Python list and dictionary literals:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-39-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-39-1">1</a></span>
 <span class="normal"><a href="#example-39-2">2</a></span>
 <span class="normal"><a href="#example-39-3">3</a></span>
 <span class="normal"><a href="#example-39-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-39-1"><a id="example-39-1" name="example-39-1"></a><span class="gh">*** Variables ***</span>
@@ -12632,13 +12633,13 @@ Python list and dictionary literals:</p>
 for non-programmers. The main benefit of this approach is that it supports also
 nested structures without needing to use temporary values. The following examples
 create the same <code>${PAYLOAD}</code> variable using different approaches:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-40-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-40-1">1</a></span>
 <span class="normal"><a href="#example-40-2">2</a></span>
 <span class="normal"><a href="#example-40-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-40-1"><a id="example-40-1" name="example-40-1"></a><span class="gh">*** Variables ***</span>
 </span><span id="line-40-2"><a id="example-40-2" name="example-40-2"></a><span class="p">@{</span><span class="nv">CHILDREN</span><span class="kt">: int</span><span class="p">}</span><span class="w">            </span><span class="s">2</span><span class="w">    </span><span class="s">13</span><span class="w">    </span><span class="s">15</span>
 </span><span id="line-40-3"><a id="example-40-3" name="example-40-3"></a><span class="p">&amp;{</span><span class="nv">PAYLOAD</span><span class="kt">: dict</span><span class="p">}</span><span class="w">            </span><span class="s">id=</span><span class="p">${</span><span class="no">1</span><span class="p">}</span><span class="w">    </span><span class="s">name=Robot</span><span class="w">    </span><span class="s">children=</span><span class="p">${</span><span class="nv">CHILDREN</span><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-41-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-41-1">1</a></span>
 <span class="normal"><a href="#example-41-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-41-1"><a id="example-41-1" name="example-41-1"></a><span class="gh">*** Variables ***</span>
 </span><span id="line-41-2"><a id="example-41-2" name="example-41-2"></a><span class="p">${</span><span class="nv">PAYLOAD</span><span class="kt">: dict</span><span class="p">}</span><span class="w">            </span><span class="s">{'id': 1, 'name': 'Robot', 'children': [2, 13, 15]}</span>
 </span></code></pre></div></td></tr></table></div>
@@ -12648,7 +12649,7 @@ created using the <code>--variable</code> option. The syntax is <code>name: type
 due to the space being mandatory, the whole option value typically needs to
 be quoted. Following examples demonstrate some possible usages for this
 functionality:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-42-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-42-1">1</a></span>
 <span class="normal"><a href="#example-42-2">2</a></span>
 <span class="normal"><a href="#example-42-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-42-1"><a id="example-42-1" name="example-42-1"></a>--variable "ITERATIONS: int:99"
 </span><span id="line-42-2"><a id="example-42-2" name="example-42-2"></a>--variable "PAYLOAD: dict:{'id': 1, 'name': 'Robot', 'children': [2, 13, 15]}"
@@ -12658,7 +12659,7 @@ functionality:</p>
 <p>If type conversion fails, there is an error and the variable is not created.
 Conversion fails if the value cannot be converted to the specified
 type or if the type itself is not supported:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-43-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-43-1">1</a></span>
 <span class="normal"><a href="#example-43-2">2</a></span>
 <span class="normal"><a href="#example-43-3">3</a></span>
 <span class="normal"><a href="#example-43-4">4</a></span>
@@ -12701,7 +12702,7 @@ with a literal value like <code>%{SECRET}123</code> is allowed as well.</p>
 <p>If showing the secret variable in the data is not an issue, it is possible to use
 environment variable default values like <code>%{NAME=default}</code>. The name can even be
 left empty like <code>%{=secret}</code> to always use the default value.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-44-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-44-1">1</a></span>
 <span class="normal"><a href="#example-44-2">2</a></span>
 <span class="normal"><a href="#example-44-3">3</a></span>
 <span class="normal"><a href="#example-44-4">4</a></span>
@@ -12714,7 +12715,7 @@ left empty like <code>%{=secret}</code> to always use the default value.</p>
 </span><span id="line-44-6"><a id="example-44-6" name="example-44-6"></a><span class="p">${</span><span class="nv">LITERAL</span><span class="kt">: Secret</span><span class="p">}</span><span class="w">    </span><span class="s">robot123</span><span class="w">        </span><span class="c"># This fails.</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Also list and dictionary variables support secret values:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-45-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-45-1">1</a></span>
 <span class="normal"><a href="#example-45-2">2</a></span>
 <span class="normal"><a href="#example-45-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-45-1"><a id="example-45-1" name="example-45-1"></a><span class="gh">*** Variables ***</span>
 </span><span id="line-45-2"><a id="example-45-2" name="example-45-2"></a><span class="p">@{</span><span class="nv">LIST</span><span class="kt">: Secret</span><span class="p">}</span><span class="w">     </span><span class="p">${</span><span class="nv">XXX</span><span class="p">}</span><span class="w">    </span><span class="p">%{</span><span class="nv">EXAMPLE</span><span class="p">}</span><span class="w">    </span><span class="p">%{</span><span class="o">=</span><span class="s">robot123</span><span class="p">}</span><span class="w">    </span><span class="p">${</span><span class="nv">XXX</span><span class="p">}</span><span class="s">-123</span>
@@ -12727,12 +12728,12 @@ secret variables is exactly the same when using the <a href="#var-syntax">VAR sy
 </div>
 <h4 id="creating-secrets-on-command-line">Creating secrets on command line<a class="headerlink" href="#creating-secrets-on-command-line" title="Permanent link">&para;</a></h4>
 <p><a href="#variable-conversion-on-command-line">Command line variable conversion</a> supports secret values directly:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-46-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-46-1"><a id="example-46-1" name="example-46-1"></a>--variable "PASSWORD: Secret:robot123"
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-46-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-46-1"><a id="example-46-1" name="example-46-1"></a>--variable "PASSWORD: Secret:robot123"
 </span></code></pre></div></td></tr></table></div>
 <p>Having the secret value directly visible on the command line history or in continuous
 integration system logs can be a security risk. One way to mitigate that is using
 environment variables:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-47-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-47-1"><a id="example-47-1" name="example-47-1"></a>--variable "PASSWORD: Secret:$PASSWORD"
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-47-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-47-1"><a id="example-47-1" name="example-47-1"></a>--variable "PASSWORD: Secret:$PASSWORD"
 </span></code></pre></div></td></tr></table></div>
 <p>Many systems running tests or tasks also support hiding secret values used on
 the command line.</p>
@@ -12741,7 +12742,7 @@ the command line.</p>
 class. This is most commonly done by <a href="../libraries/#using-test-libraries">libraries</a> and <a href="../variable_files/#variable-files">variable files</a>, but also
 <a href="../../execution/configuration/#programmatic-modification-of-test-data">pre-run modifiers</a> and <a href="../../extend/listeners/#listener-interface">listeners</a> can utilize secrets if needed.</p>
 <p>The simplest possible example of the programmatic usage is a variable file:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-48-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-48-1">1</a></span>
 <span class="normal"><a href="#example-48-2">2</a></span>
 <span class="normal"><a href="#example-48-3">3</a></span>
 <span class="normal"><a href="#example-48-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-48-1"><a id="example-48-1" name="example-48-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Secret</span>
@@ -12750,7 +12751,7 @@ class. This is most commonly done by <a href="../libraries/#using-test-libraries
 </span><span id="line-48-4"><a id="example-48-4" name="example-48-4"></a><span class="n">PASSWORD</span> <span class="o">=</span> <span class="n">Secret</span><span class="p">(</span><span class="s2">"robot123"</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>Creating a keyword returning a secret is not much more complicated either:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-49-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-49-1">1</a></span>
 <span class="normal"><a href="#example-49-2">2</a></span>
 <span class="normal"><a href="#example-49-3">3</a></span>
 <span class="normal"><a href="#example-49-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-49-1"><a id="example-49-1" name="example-49-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Secret</span>
@@ -12808,7 +12809,7 @@ operating-system-agnostic.</p>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-50-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-50-1">1</a></span>
 <span class="normal"><a href="#example-50-2">2</a></span>
 <span class="normal"><a href="#example-50-3">3</a></span>
 <span class="normal"><a href="#example-50-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-50-1"><a id="example-50-1" name="example-50-1"></a><span class="gh">*** Test Cases ***</span>
@@ -12821,7 +12822,7 @@ operating-system-agnostic.</p>
 floating point numbers, as illustrated in the example below. This is
 useful when a keyword expects to get an actual number, and not a
 string that just looks like a number, as an argument.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-51-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-51-1">1</a></span>
 <span class="normal"><a href="#example-51-2">2</a></span>
 <span class="normal"><a href="#example-51-3">3</a></span>
 <span class="normal"><a href="#example-51-4">4</a></span>
@@ -12842,7 +12843,7 @@ string that just looks like a number, as an argument.</p>
 <p>It is possible to create integers also from binary, octal, and
 hexadecimal values using <code>0b</code>, <code>0o</code> and <code>0x</code> prefixes, respectively.
 The syntax is case insensitive.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-52-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-52-1">1</a></span>
 <span class="normal"><a href="#example-52-2">2</a></span>
 <span class="normal"><a href="#example-52-3">3</a></span>
 <span class="normal"><a href="#example-52-4">4</a></span>
@@ -12857,7 +12858,7 @@ The syntax is case insensitive.</p>
 <h3 id="boolean-and-nonenull-variables">Boolean and None/null variables<a class="headerlink" href="#boolean-and-nonenull-variables" title="Permanent link">&para;</a></h3>
 <p>Also Boolean values and Python <code>None</code> can
 be created using the variable syntax similarly as numbers.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-53-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-53-1">1</a></span>
 <span class="normal"><a href="#example-53-2">2</a></span>
 <span class="normal"><a href="#example-53-3">3</a></span>
 <span class="normal"><a href="#example-53-4">4</a></span>
@@ -12883,7 +12884,7 @@ spaces or empty cells</a> with a backslash. If more than one space is
 needed, it is possible to use the <a href="#extended-variable-syntax">extended variable syntax</a> like
 <code>${SPACE * 5}</code>.  In the following example, <code class="name">Should Be Equal</code> keyword gets identical arguments, but those using variables are
 easier to understand than those using backslashes.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-54-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-54-1"> 1</a></span>
 <span class="normal"><a href="#example-54-2"> 2</a></span>
 <span class="normal"><a href="#example-54-3"> 3</a></span>
 <span class="normal"><a href="#example-54-4"> 4</a></span>
@@ -12925,7 +12926,7 @@ vanish when used somewhere in the test data. They are useful, for example,
 with <a href="../tests/#test-templates">test templates</a> when the <a href="https://groups.google.com/group/robotframework-users/browse_thread/thread/ccc9e1cd77870437/4577836fe946e7d5?lnk=gst&amp;q=templates#4577836fe946e7d5">template keyword is used without
 arguments</a> or when overriding list or dictionary variables in different
 scopes. Modifying the value of <code>@{EMPTY}</code> or <code>&amp;{EMPTY}</code> is not possible.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-55-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-55-1">1</a></span>
 <span class="normal"><a href="#example-55-2">2</a></span>
 <span class="normal"><a href="#example-55-3">3</a></span>
 <span class="normal"><a href="#example-55-4">4</a></span>
@@ -13210,7 +13211,7 @@ arguments, can make the test data pretty complicated to understand.
 If that happens, it is recommended to move the code into a library.</p>
 <p>The most common usages of extended variable syntax are illustrated
 in the example below. First assume that we have the following <a href="../variable_files/#variable-files">variable file</a> and test case:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-56-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-56-1"> 1</a></span>
 <span class="normal"><a href="#example-56-2"> 2</a></span>
 <span class="normal"><a href="#example-56-3"> 3</a></span>
 <span class="normal"><a href="#example-56-4"> 4</a></span>
@@ -13236,7 +13237,7 @@ in the example below. First assume that we have the following <a href="../variab
 </span><span id="line-56-12"><a id="example-56-12" name="example-56-12"></a><span class="n">OBJECT</span> <span class="o">=</span> <span class="n">MyObject</span><span class="p">(</span><span class="s1">'Robot'</span><span class="p">)</span>
 </span><span id="line-56-13"><a id="example-56-13" name="example-56-13"></a><span class="n">DICTIONARY</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s1">'one'</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s1">'two'</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s1">'three'</span><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-57-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-57-1">1</a></span>
 <span class="normal"><a href="#example-57-2">2</a></span>
 <span class="normal"><a href="#example-57-3">3</a></span>
 <span class="normal"><a href="#example-57-4">4</a></span>
@@ -13288,7 +13289,7 @@ explicitly or implicitly. Sometimes this can be really useful and
 reduce the need for setting temporary variables, but it is also easy
 to overuse it and create really cryptic test data. Following examples
 show few pretty good usages.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-58-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-58-1"> 1</a></span>
 <span class="normal"><a href="#example-58-2"> 2</a></span>
 <span class="normal"><a href="#example-58-3"> 3</a></span>
 <span class="normal"><a href="#example-58-4"> 4</a></span>
@@ -13324,7 +13325,7 @@ objects stored to scalar variables using <a href="#return-values-from-keywords">
 a variation of the <a href="#extended-variable-syntax">extended variable syntax</a>. Assuming we have
 variable <code>${OBJECT}</code> from the previous examples, attributes could
 be set to it like in the example below.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-59-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-59-1">1</a></span>
 <span class="normal"><a href="#example-59-2">2</a></span>
 <span class="normal"><a href="#example-59-3">3</a></span>
 <span class="normal"><a href="#example-59-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-59-1"><a id="example-59-1" name="example-59-1"></a><span class="gh">*** Test Cases ***</span>
@@ -13400,7 +13401,7 @@ exist.</p>
 or <code>${JANE HOME}</code>, depending on if <code class="name">Get Name</code> returns
 <code>john</code> or <code>jane</code>. If it returns something else, resolving
 <code>${${name} HOME}</code> fails.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-60-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-60-1">1</a></span>
 <span class="normal"><a href="#example-60-2">2</a></span>
 <span class="normal"><a href="#example-60-3">3</a></span>
 <span class="normal"><a href="#example-60-4">4</a></span>
@@ -13450,7 +13451,7 @@ respectively.</p>
   (<code>${{math.pi}}</code>, <code>${{platform.system()}}</code>).</p>
 </li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-61-1"> 1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-61-1"> 1</a></span>
 <span class="normal"><a href="#example-61-2"> 2</a></span>
 <span class="normal"><a href="#example-61-3"> 3</a></span>
 <span class="normal"><a href="#example-61-4"> 4</a></span>

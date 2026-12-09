@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Parser interface (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -10755,7 +10756,7 @@ even override Robot Framework's own parser.</p>
 option using exactly the same semantics as with <a href="../listeners/#registering-listeners-from-command-line">listeners</a>. This includes
 specifying parsers as names or paths, giving arguments to parser classes, and
 so on:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1"></a>robot --parser MyParser tests.custom
 </span><span id="line-0-2"><a id="example-0-2" name="example-0-2"></a>robot --parser path/to/MyParser.py tests.custom
@@ -10809,7 +10810,7 @@ specification.</p>
 <p>The first example demonstrates a simple parser implemented as a module and
 supporting one hard-coded extension. It just creates a dummy suite and does not
 actually parse anything.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1">1</a></span>
 <span class="normal"><a href="#example-1-2">2</a></span>
 <span class="normal"><a href="#example-1-3">3</a></span>
 <span class="normal"><a href="#example-1-4">4</a></span>
@@ -10831,7 +10832,7 @@ actually parse anything.</p>
 <p>The second parser is implemented as a class that accepts the extension to use
 as an argument. The parser reads the given source file and creates dummy tests
 from each line it contains.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1"> 1</a></span>
 <span class="normal"><a href="#example-2-2"> 2</a></span>
 <span class="normal"><a href="#example-2-3"> 3</a></span>
 <span class="normal"><a href="#example-2-4"> 4</a></span>
@@ -10864,7 +10865,7 @@ from each line it contains.</p>
 <h3 id="parser-extending-optional-base-class">Parser extending optional base class<a class="headerlink" href="#parser-extending-optional-base-class" title="Permanent link">&para;</a></h3>
 <p>This parser extends the optional <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.api.html#robot.api.interfaces.Parser">Parser</a> base class. It supports parsing suite
 initialization files, uses <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.builder.html#robot.running.builder.settings.TestDefaults">TestDefaults</a> and registers multiple extensions.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1"> 1</a></span>
 <span class="normal"><a href="#example-3-2"> 2</a></span>
 <span class="normal"><a href="#example-3-3"> 3</a></span>
 <span class="normal"><a href="#example-3-4"> 4</a></span>
@@ -10922,7 +10923,7 @@ that supports headers in format <code>=== Test Cases ===</code> in addition to
 <code>*** Test Cases ***</code>. In this kind of usage it is convenient to use
 <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.html#robot.running.model.TestSuite.from_string">TestSuite.from_string</a>, <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.html#robot.running.model.TestSuite.from_model">TestSuite.from_model</a> and
 <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.html#robot.running.model.TestSuite.from_file_system">TestSuite.from_file_system</a> factory methods for constructing the returned suite.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1"> 1</a></span>
 <span class="normal"><a href="#example-4-2"> 2</a></span>
 <span class="normal"><a href="#example-4-3"> 3</a></span>
 <span class="normal"><a href="#example-4-4"> 4</a></span>

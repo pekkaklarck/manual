@@ -10470,7 +10470,7 @@
         <p>Module implementing the command line entry point for post-processing outputs.</p>
 <p>This module can be executed from the command line using the following
 approaches::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">robot</span><span class="o">.</span><span class="n">rebot</span>
 <span class="n">python</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">robot</span><span class="o">/</span><span class="n">rebot</span><span class="o">.</span><span class="n">py</span>
 </code></pre></div></td></tr></table></div>
@@ -10516,7 +10516,7 @@ that can be used programmatically. Other code is for internal usage.</p>
 
 
 <a href="#robot.rebot.rebot_cli" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">rebot_cli</span><span class="p">(</span><span class="n">arguments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">rebot_cli</span><span class="p">(</span><span class="n">arguments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10532,7 +10532,7 @@ needs to accept same arguments as accepted by Rebot, because the script can
 just pass them forward directly along with the possible default values it
 sets itself.</p>
 <p>Example::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">rebot_cli</span>
 
@@ -10545,7 +10545,7 @@ programmatic Rebot execution.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/rebot.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot.rebot_cli--source--example-0-377">377</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot.rebot_cli--source--example-0-377">377</a></span>
 <span class="normal"><a href="#robot.rebot.rebot_cli--source--example-0-378">378</a></span>
 <span class="normal"><a href="#robot.rebot.rebot_cli--source--example-0-379">379</a></span>
 <span class="normal"><a href="#robot.rebot.rebot_cli--source--example-0-380">380</a></span>
@@ -10617,7 +10617,7 @@ programmatic Rebot execution.</p>
 
 
 <a href="#robot.rebot.rebot" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">rebot</span><span class="p">(</span><span class="o">*</span><span class="n">outputs</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">rebot</span><span class="p">(</span><span class="o">*</span><span class="n">outputs</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10632,7 +10632,7 @@ programmatic Rebot execution.</p>
 <p>The semantics related to passing options are exactly the same as with the
 :func:<code>~robot.run.run</code> function. See its documentation for more details.</p>
 <p>Examples::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
@@ -10645,7 +10645,7 @@ programmatic Rebot execution.</p>
     <span class="n">rebot</span><span class="p">(</span><span class="s1">'o1.xml'</span><span class="p">,</span> <span class="s1">'o2.xml'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Example'</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">stdout</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <p>Equivalent command line usage::</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">rebot</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">output</span><span class="o">.</span><span class="n">xml</span>
 <span class="n">rebot</span> <span class="o">--</span><span class="n">name</span> <span class="n">Example</span> <span class="o">--</span><span class="n">log</span> <span class="n">NONE</span> <span class="o">--</span><span class="n">console</span> <span class="n">quiet</span> <span class="n">o1</span><span class="o">.</span><span class="n">xml</span> <span class="n">o2</span><span class="o">.</span><span class="n">xml</span>
@@ -10655,7 +10655,7 @@ programmatic Rebot execution.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/rebot.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot.rebot--source--example-0-406">406</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot.rebot--source--example-0-406">406</a></span>
 <span class="normal"><a href="#robot.rebot.rebot--source--example-0-407">407</a></span>
 <span class="normal"><a href="#robot.rebot.rebot--source--example-0-408">408</a></span>
 <span class="normal"><a href="#robot.rebot.rebot--source--example-0-409">409</a></span>

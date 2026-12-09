@@ -91,6 +91,7 @@
     
     
   <style>:root { --rf-robot-version: "7.5.1"; }</style>
+  <link rel="alternate" type="text/markdown" href="index.md" title="Listener interface (Markdown)">
 
   
 <meta property="og:type" content="website" />
@@ -10817,7 +10818,7 @@ are interested in. For example, if a listener wants to get a notification when
 a test starts, it can implement the <code>start_test</code> method. As discussed in the
 subsequent sections, different listener versions have slightly different set of
 available methods and they also are called with different arguments.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-0-1">1</a></span>
 <span class="normal"><a href="#example-0-2">2</a></span>
 <span class="normal"><a href="#example-0-3">3</a></span>
 <span class="normal"><a href="#example-0-4">4</a></span>
@@ -10836,7 +10837,7 @@ simply implement needed methods and they will be recognized automatically.
 There are, however, base classes <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.api.html#robot.api.interfaces.ListenerV2">robot.api.interfaces.ListenerV2</a>
 and <a href="https://robot-framework.readthedocs.io/en/master/autodoc/robot.api.html#robot.api.interfaces.ListenerV3">robot.api.interfaces.ListenerV3</a> that can be used to get
 method name completion in editors, type hints, and so on.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-1-1"> 1</a></span>
 <span class="normal"><a href="#example-1-2"> 2</a></span>
 <span class="normal"><a href="#example-1-3"> 3</a></span>
 <span class="normal"><a href="#example-1-4"> 4</a></span>
@@ -11205,7 +11206,7 @@ In addition to registering a listener by using a name, it is possible to give
 an absolute or a relative path to the listener file <a href="../../syntax/libraries/#using-physical-path-to-library">similarly as with test
 libraries</a>. It is possible to take multiple listeners
 into use by using this option several times:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-2-1">1</a></span>
 <span class="normal"><a href="#example-2-2">2</a></span>
 <span class="normal"><a href="#example-2-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-2-1"><a id="example-2-1" name="example-2-1"></a>robot --listener MyListener tests.robot
 </span><span id="line-2-2"><a id="example-2-2" name="example-2-2"></a>robot --listener path/to/MyListener.py tests.robot
@@ -11219,7 +11220,7 @@ Additionally, it is possible to use a semicolon (<code>;</code>) as an
 alternative argument separator. This is useful if listener arguments
 themselves contain colons, but requires surrounding the whole value with
 quotes on UNIX-like operating systems:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-3-1">1</a></span>
 <span class="normal"><a href="#example-3-2">2</a></span>
 <span class="normal"><a href="#example-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-3-1"><a id="example-3-1" name="example-3-1"></a>robot --listener listener.py:arg1:arg2 tests.robot
 </span><span id="line-3-2"><a id="example-3-2" name="example-3-2"></a>robot --listener "listener.py;arg:with:colons" tests.robot
@@ -11228,14 +11229,14 @@ quotes on UNIX-like operating systems:</p>
 <p>In addition to passing arguments one-by-one as positional arguments, it is
 possible to pass them using the <a href="../../syntax/tests/#named-argument-syntax">named argument syntax</a> similarly as when using
 keywords:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-4-1">1</a></span>
 <span class="normal"><a href="#example-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-4-1"><a id="example-4-1" name="example-4-1"></a>robot --listener listener.py:name=value tests.robot
 </span><span id="line-4-2"><a id="example-4-2" name="example-4-2"></a>robot --listener "listener.py;name=value:with:colons;second=argument" tests.robot
 </span></code></pre></div></td></tr></table></div>
 <p>Listener arguments are automatically converted using <a href="../libraries/#supported-conversions">same rules as with
 keywords</a> based on <a href="../libraries/#specifying-argument-types-using-function-annotations">type hints</a> and <a href="../libraries/#implicit-argument-types-based-on-default-values">default values</a>. For example,
 this listener</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-5-1">1</a></span>
 <span class="normal"><a href="#example-5-2">2</a></span>
 <span class="normal"><a href="#example-5-3">3</a></span>
 <span class="normal"><a href="#example-5-4">4</a></span>
@@ -11246,7 +11247,7 @@ this listener</p>
 </span><span id="line-5-5"><a id="example-5-5" name="example-5-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">log</span>
 </span></code></pre></div></td></tr></table></div>
 <p>could be used like</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-6-1"><a id="example-6-1" name="example-6-1"></a>robot --listener Listener:8270:false
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-6-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-6-1"><a id="example-6-1" name="example-6-1"></a>robot --listener Listener:8270:false
 </span></code></pre></div></td></tr></table></div>
 <p>and the first argument would be converted to an integer based on the type hint
 and the second to a Boolean based on the default value.</p>
@@ -11271,7 +11272,7 @@ the latter case, it is possible to prefix them with an underscore.
 For example, instead of using <code>end_suite</code> it is possible to use <code>_end_suite</code>.</p>
 <p>Following examples illustrates using an external listener as well as a library
 acting as a listener itself:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-7-1">1</a></span>
 <span class="normal"><a href="#example-7-2">2</a></span>
 <span class="normal"><a href="#example-7-3">3</a></span>
 <span class="normal"><a href="#example-7-4">4</a></span>
@@ -11287,7 +11288,7 @@ acting as a listener itself:</p>
 </span><span id="line-7-7"><a id="example-7-7" name="example-7-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">example_keyword</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="line-7-8"><a id="example-7-8" name="example-7-8"></a>         <span class="o">...</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-8-1"> 1</a></span>
 <span class="normal"><a href="#example-8-2"> 2</a></span>
 <span class="normal"><a href="#example-8-3"> 3</a></span>
 <span class="normal"><a href="#example-8-4"> 4</a></span>
@@ -11319,7 +11320,7 @@ attribute exactly like any other listener.</p>
 <p>Starting from Robot Framework 7.0, a listener can register itself to be a listener
 also by using a string <code>SELF</code> (case-insensitive) as a listener. This is especially
 convenient when using the <a href="../libraries/#library-decorator">@library decorator</a>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-9-1"> 1</a></span>
 <span class="normal"><a href="#example-9-2"> 2</a></span>
 <span class="normal"><a href="#example-9-3"> 3</a></span>
 <span class="normal"><a href="#example-9-4"> 4</a></span>
@@ -11349,7 +11350,7 @@ convenient when using the <a href="../libraries/#library-decorator">@library dec
 </span></code></pre></div></td></tr></table></div>
 <p>It is also possible to specify multiple listeners for a single library by
 giving <code>ROBOT_LIBRARY_LISTENER</code> a value as a list:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-10-1">1</a></span>
 <span class="normal"><a href="#example-10-2">2</a></span>
 <span class="normal"><a href="#example-10-3">3</a></span>
 <span class="normal"><a href="#example-10-4">4</a></span>
@@ -11393,7 +11394,7 @@ executed tests and created results.</p>
 <p>The first example is implemented as a Python module. It uses the <a href="#listener-version-2">listener
 version 2</a>, but could equally well be implemented by using the <a href="#listener-version-3">listener
 version 3</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-11-1">1</a></span>
 <span class="normal"><a href="#example-11-2">2</a></span>
 <span class="normal"><a href="#example-11-3">3</a></span>
 <span class="normal"><a href="#example-11-4">4</a></span>
@@ -11411,7 +11412,7 @@ version 3</a>.</p>
 </span></code></pre></div></td></tr></table></div>
 <p>If the above example would be saved to, for example, <code class="file">PauseExecution.py</code>
 file, it could be used from the command line like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-12-1"><a id="example-12-1" name="example-12-1"></a>robot --listener path/to/PauseExecution.py tests.robot
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-12-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-12-1"><a id="example-12-1" name="example-12-1"></a>robot --listener path/to/PauseExecution.py tests.robot
 </span></code></pre></div></td></tr></table></div>
 <p>The next example, which still uses the listener version 2, is slightly more
 complicated. It writes all the information it gets into a text file in
@@ -11419,7 +11420,7 @@ a temporary directory without much formatting. The filename may be given
 from the command line, but it also has a default value. Note that in real usage,
 the <a href="../../execution/results/#debug-file">debug file</a> functionality available through the command line option
 <code class="option">--debugfile</code> is probably more useful than this example.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-13-1"> 1</a></span>
 <span class="normal"><a href="#example-13-2"> 2</a></span>
 <span class="normal"><a href="#example-13-3"> 3</a></span>
 <span class="normal"><a href="#example-13-4"> 4</a></span>
@@ -11483,7 +11484,7 @@ the <a href="#listener-version-3">listener version 3</a>.</p>
 <p>Changing what is executed is as easy as modifying the model objects representing
 executed data passed to listener methods. This is illustrated by the example below that
 adds a new test to each executed suite and a new keyword call to each test.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-14-1">1</a></span>
 <span class="normal"><a href="#example-14-2">2</a></span>
 <span class="normal"><a href="#example-14-3">3</a></span>
 <span class="normal"><a href="#example-14-4">4</a></span>
@@ -11503,7 +11504,7 @@ internal <a href="https://robot-framework.readthedocs.org/en/master/autodoc/robo
 listeners can still use the visitors interface themselves. For example,
 the <code>SelectEveryXthTest</code> visitor used in <a href="../../execution/configuration/#pre-run-modifier">pre-run modifier</a> examples could
 be used like this:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span>
 <span class="normal"><a href="#example-15-2">2</a></span>
 <span class="normal"><a href="#example-15-3">3</a></span>
 <span class="normal"><a href="#example-15-4">4</a></span>
@@ -11516,7 +11517,7 @@ be used like this:</p>
 <h4 id="accessing-library-or-resource-file">Accessing library or resource file<a class="headerlink" href="#accessing-library-or-resource-file" title="Permanent link">&para;</a></h4>
 <p>It is possible to get more information about the actually executed keyword and
 the library or resource file it belongs to:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-16-1"> 1</a></span>
 <span class="normal"><a href="#example-16-2"> 2</a></span>
 <span class="normal"><a href="#example-16-3"> 3</a></span>
 <span class="normal"><a href="#example-16-4"> 4</a></span>
@@ -11546,7 +11547,7 @@ via the <code>owner</code> resource file, any other keyword in the resource file
 <p>Test execution results can be altered by modifying the result objects passed to
 listener methods. This is demonstrated by the following listener that is implemented
 as a class and also uses type hints:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-17-1"> 1</a></span>
 <span class="normal"><a href="#example-17-2"> 2</a></span>
 <span class="normal"><a href="#example-17-3"> 3</a></span>
 <span class="normal"><a href="#example-17-4"> 4</a></span>
@@ -11632,7 +11633,7 @@ that take too long time to execute. The previous example had similar logic
 with tests, but this listener also stops the execution immediately if there
 is a keyword that is too slow. As the example shows, listeners can also change
 the error message, not only the status.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1"> 1</a></span>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-18-1"> 1</a></span>
 <span class="normal"><a href="#example-18-2"> 2</a></span>
 <span class="normal"><a href="#example-18-3"> 3</a></span>
 <span class="normal"><a href="#example-18-4"> 4</a></span>
