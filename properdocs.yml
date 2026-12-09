@@ -14,6 +14,8 @@ hooks:
   - doc/manual/print/version.py    # The Robot Framework version for the print cover.
   - doc/manual/print/section_pages.py    # Print page: chapter contents and links back.
   - doc/manual/print/site_navigation.py    # Print page: tabs, search, sidebars like any page.
+  - doc/manual/llms/llmstxt.py    # llms.txt: sections from nav, versioned base URL.
+  - doc/manual/llms/code_fences.py    # llms.txt: longer fences for code containing fences.
 watch:
   - INSTALL.md
   - src/robot/
@@ -183,7 +185,21 @@ plugins:
               warn_missing_types: false
   - mike:
       canonical_version: latest
+  # llms.txt, llms-full.txt and a Markdown copy of each page for LLMs.
+  # Sections and base URL are set by doc/manual/llms/llmstxt.py; the pages are
+  # those of the print page, its `exclude` applies to both.
+  - llmstxt:
+      full_output: llms-full.txt
+      sections: {}    # Required; replaced by the hook.
+      preprocess: doc/manual/llms/preprocess.py
+      markdown_description: >-
+        Reference manual of Robot Framework, a generic open source automation
+        framework for test automation and robotic process automation (RPA).
+        Each link points to the Markdown version of a manual page;
+        `llms-full.txt` contains all of them in one file. The Python API
+        reference and the standard library documentation are not included.
   # Must be the last plugin. Renders all manual pages into one print page,
+  # and `exclude` also leaves pages out of llms.txt (doc/manual/llms/llmstxt.py).
   # which is printed from the browser and exported as the manual PDF.
   # The Python API and Libdoc pages are linked online instead.
   - print-site:
@@ -239,6 +255,8 @@ markdown_extensions:
         - name: robotframework
           lang: robot
       linenums: true
+      # Adds `language-<lang>` to the code block, so the Markdown for LLMs keeps the fence language.
+      pygments_lang_class: true
       anchor_linenums: true
       line_anchors: example
       line_spans: line

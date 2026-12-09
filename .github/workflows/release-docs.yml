@@ -10,6 +10,11 @@ on:
 permissions:
   contents: write
 
+# Both docs workflows push to gh-pages; run them one at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -42,3 +47,16 @@ jobs:
           git config user.name Documentation Bot
           git config user.email doc-bot@robotframework.org
           mike deploy --push --update-aliases ${{ env.VERSION }} latest
+
+      # llms.txt is looked up at the site root. Publish the latest release there;
+      # its links point to the pages of that version. A separate push, so that
+      # a failure here leaves the deployed release in place.
+      - name: Copy llms.txt to the site root
+        run: |
+          git worktree add ../gh-pages gh-pages
+          cp ../gh-pages/${{ env.VERSION }}/llms.txt ../gh-pages/${{ env.VERSION }}/llms-full.txt ../gh-pages/
+          git -C ../gh-pages add llms.txt llms-full.txt
+          if ! git -C ../gh-pages diff --cached --quiet; then
+            git -C ../gh-pages commit -m "Copy llms.txt of ${{ env.VERSION }} to the root"
+            git -C ../gh-pages push origin gh-pages
+          fi

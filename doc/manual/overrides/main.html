@@ -4,6 +4,10 @@
   {{ super() }}
   {#- The page footer of a printout shows the version (print.css, @page). -#}
   <style>:root { --rf-robot-version: "{{ config.extra.robot_version }}"; }</style>
+  {#- The Markdown version of the page for LLMs, see doc/manual/llms/llmstxt.py. -#}
+  {%- if page and page.file and page.file.src_uri in config.extra.llms_pages %}
+  <link rel="alternate" type="text/markdown" href="{{ (page.file.dest_uri[:-5] ~ '.md') | url }}" title="{{ page.title | striptags }} (Markdown)">
+  {%- endif %}
 {% endblock %}
 
 {% block content %}
