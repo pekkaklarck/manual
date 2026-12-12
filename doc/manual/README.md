@@ -83,12 +83,23 @@ The root font stays at Material's 20px on any window (Material enlarges it
 from `100em`). From `102em` the right TOC widens from 12.1rem to 16rem, where
 the window has room for it beside the full 1000px article.
 
-- Place the version selector between the tabs and theme toggle, following the
-  [RFCP syllabus](https://robotframework.org/robotframework-RFCP-syllabus/docs/overview).
-  Its host must be the first `.md-header__topic` for Material's mike integration.
-- Select the bundled Octicons theme icons in `properdocs.yml`. Material handles
-  system preference and saved choices. The toggle cycles through light, dark,
-  and system default. Keep palette indices stable to preserve saved choices.
+- The header has two rows when the window is at least `30em` high: the logo
+  (to robotframework.org), the "Robot Framework® Manual" link to the home page
+  and the controls, then the section tabs from `50em` wide, or the current
+  chapter and the controls below that. Lower windows, such as phones in
+  landscape, get one row reading "Robot Framework – <chapter>"; from `76.25em`
+  the tabs row is always shown. `navigation.css` lists the three layouts.
+  The tabs are not in the first row, where narrower windows cut them off.
+- Place the version selector after the title, before the print and theme
+  controls. Its host must be the first `.md-header__topic` for Material's
+  mike integration.
+- The theme toggle uses Octicons for light and dark and a half-filled circle
+  (`overrides/.icons/rf/system-theme.svg`) for the system default; a monitor
+  icon read as "desktop mode". Material handles system preference and saved
+  choices. The toggle cycles through light, dark, and system default. Keep
+  palette indices stable to preserve saved choices. `extra.scope` shares the
+  choice across versions, so the indices must also match between versions;
+  0.5 and later use this order, 0.4 and earlier do not.
 - Reinitialize page controls through `document$` after instant navigation.
   Keep labels and the native mobile TOC usable without JavaScript.
 - Contain focus only in the open drawer, restore changed `inert` states, and use
@@ -228,8 +239,9 @@ HTML does not need to be regenerated during ordinary documentation builds.
 Last compatibility review: Material **9.8.1**. See the
 [header layout decision](https://github.com/pekkaklarck/manual/issues/30).
 
-Compare `partials/header.html` and `partials/javascripts/outdated.html`
-with the installed templates. Our header adds the link to the print page. Preserve the
+Compare `partials/header.html`, `partials/nav.html` and `partials/javascripts/outdated.html`
+with the installed templates. Our header adds the link to the print page; our nav shows
+the drawer's logo without the link to robotframework.org. Preserve the
 outdated banner's URL base. Check DOM assumptions in `navigation.js` and selectors
 and offsets in `navigation.css`.
 
