@@ -97,7 +97,9 @@ the window has room for it beside the full 1000px article.
   (`overrides/.icons/rf/system-theme.svg`) for the system default; a monitor
   icon read as "desktop mode". Material handles system preference and saved
   choices. The toggle cycles through light, dark, and system default. Keep
-  palette indices stable to preserve saved choices.
+  palette indices stable to preserve saved choices. `extra.scope` shares the
+  choice across versions, so the indices must also match between versions;
+  0.5 and later use this order, 0.4 and earlier do not.
 - Reinitialize page controls through `document$` after instant navigation.
   Keep labels and the native mobile TOC usable without JavaScript.
 - Contain focus only in the open drawer, restore changed `inert` states, and use
