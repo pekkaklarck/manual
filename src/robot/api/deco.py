@@ -114,11 +114,11 @@ def keyword(
 ) -> "K | KeywordDecorator":
     """Decorator to set custom name, tags and argument types to keywords.
 
-    Parameters:
+    Args:
         name: Custom keyword name. Required if keyword accepts embedded
             arguments. Keyword name is generated based on function/method
             name by default. Sets `robot_name` attribute to the decorated
-            method of function.
+            method or function.
         tags: Keyword tags. Sets `robot_tags` attribute.
         types: Argument types. Sets `robot_types` attribute.
 
@@ -134,7 +134,7 @@ def keyword(
     If the automatic keyword discovery has been disabled with the
     [library][robot.api.deco.library] decorator or by setting the
     `ROBOT_AUTO_KEYWORDS` attribute to a false value, this decorator is
-    needed to mark functions or methods keywords. In such usage this decorator
+    needed to mark functions or methods as keywords. In such usage this decorator
     is typically used without any arguments like `@keyword`.
 
     Examples:
@@ -202,7 +202,7 @@ def library(
 ) -> "L | LibraryDecorator":
     """Class decorator to control keyword discovery and other library settings.
 
-    Parameters:
+    Args:
         scope: Library scope.
             Sets class attribute `ROBOT_LIBRARY_SCOPE`.
         version: Library version.

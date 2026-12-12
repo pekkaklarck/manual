@@ -179,6 +179,9 @@ plugins:
             show_signature_annotations: true
             signature_crossrefs: true
             separate_signature: true
+            # Like `undoc-members` in the earlier Sphinx setup. Also needed
+            # for cross-references to objects without docstrings.
+            show_if_no_docstring: true
             docstring_options:
               # Many Robot Framework keywords have no type hints. Not an error
               # for the API reference; the parameters are shown without types.
