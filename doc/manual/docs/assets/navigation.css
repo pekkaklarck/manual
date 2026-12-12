@@ -66,14 +66,15 @@
   }
 }
 
-/* Both logo links turn a quarter on hover/focus when motion is allowed. */
+/* The header logo link turns a quarter on hover/focus when motion is allowed.
+   The drawer's logo is not a link and stays still. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-md-component="logo"] svg {
+  .md-header [data-md-component="logo"] svg {
     transition: transform 0.3s ease;
   }
 
-  [data-md-component="logo"]:hover svg,
-  [data-md-component="logo"]:focus-visible svg {
+  .md-header [data-md-component="logo"]:hover svg,
+  .md-header [data-md-component="logo"]:focus-visible svg {
     transform: rotate(90deg);
   }
 }
@@ -428,7 +429,7 @@
   color: rgb(var(--rf-text));
 }
 
-/* Match Material's header logo size, retaining the link's surrounding padding. */
+/* Match Material's header logo size, retaining the button's surrounding padding. */
 .md-nav--primary .md-nav__title .md-logo svg {
   height: 1.2rem;
 }
@@ -555,7 +556,7 @@
     background: var(--md-accent-fg-color--transparent);
   }
 
-  /* A compact brand row; keep the logo link separate from the close label. */
+  /* A compact brand row beside the close control. */
   .md-nav--primary > .md-nav__title[for="__drawer"] {
     display: flex;
     align-items: center;
