@@ -212,6 +212,11 @@ plugins:
 
 extra:
   homepage: https://robotframework.org/
+  # Share the palette choice and linked content tabs across versions: Material
+  # stores them per this path, by default the version's root (/manual/dev/).
+  # Not "/", which is shared with other sites on the same github.io origin.
+  # The outdated banner stays per version. Move with `site_url`.
+  scope: /manual/
   # Kinds for `data-rf-standalone` links to bundled files outside the manual's
   # layout, with their accessible descriptions. The build fails on other kinds.
   standalone_links:
