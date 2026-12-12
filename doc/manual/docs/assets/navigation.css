@@ -386,6 +386,25 @@
   transform: none;
 }
 
+/* Advertise the "s" shortcut in the closed search bar, as v0.4 did. It gives
+   way to the clear control once the field has text. The empty alternative
+   text keeps it out of the accessibility tree; the label names the field. */
+[data-md-toggle="search"]:not(:checked) ~ .md-header .md-search__form:not(:has(.md-search__input:valid))::after {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.3rem;
+  padding: 0 0.35rem;
+  font-family: var(--rf-ff-nav);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--md-primary-bg-color--light);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--rf-r-sm);
+  transform: translateY(-50%);
+  pointer-events: none;
+  content: "s" / "";
+}
+
 /* ============================================================================
    SIDEBARS — left nav and right TOC, active item in the accent.
    ========================================================================== */
