@@ -418,6 +418,17 @@
   border-radius: var(--rf-r-sm);
 }
 
+/* Indent a section's pages under its title in the desktop sidebar. Material
+   pulls lifted and section lists back by 0.6rem, which puts the pages flush
+   with the title; dropping that keeps its 0.6rem item padding as the indent.
+   The drawer shows one level per pane and needs no indent. */
+@media screen and (min-width: 76.25em) {
+  [dir] .md-nav--lifted > .md-nav__list > .md-nav__item > .md-nav:not(.md-nav--secondary),
+  [dir] .md-nav--primary .md-nav__item--section > .md-nav {
+    margin-inline: 0;
+  }
+}
+
 /* Index links share one padded row with their section's expand control. */
 .md-nav--primary .md-nav__container > .md-nav__link {
   padding: 0;
