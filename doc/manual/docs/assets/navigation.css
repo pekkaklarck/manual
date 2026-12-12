@@ -20,15 +20,47 @@
   transition: none;
 }
 
-/* Sticky tabs share our header row. Material's lifted-header default reserves
-   two rows for anchor jumps, leaving the TOC indicator on the previous heading.
-   Use its single-row offset so the jumped-to heading crosses the TOC threshold. */
+/* Header layouts. With enough height the header has two rows: the brand and
+   controls, then the section tabs (wide) or the chapter and controls
+   (narrow). Short windows, such as phones in landscape, get one row:
+   "Robot Framework – <chapter>". Wide windows always show the tabs, because
+   the lifted sidebar lists only the current section.
+
+     A  tabs row     (min-width: 50em) and (min-height: 30em), (min-width: 76.25em)
+     B  narrow       (max-width: 49.9375em) and (min-height: 30em)
+     C  single row   (max-width: 76.1875em) and (max-height: 29.9375em)
+
+   Anchor jumps clear the header plus Material's heading gap (1.2rem, 0.6rem
+   below 60em) so the jumped-to heading crosses the TOC threshold. */
 .md-header--lifted ~ .md-container .md-typeset :target {
-  --md-scroll-margin: 3.6rem;
+  --md-scroll-margin: 6rem;
 }
 
 @media screen and (max-width: 59.9375em) {
-  /* Match the smaller article gutter to Material's heading activation point. */
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: 5.4rem;
+  }
+}
+
+/* The page TOC follows the header's height; Material lifts it only from
+   76.25em. The primary sidebar is a drawer below that. */
+@media screen and (min-width: 60em) {
+  .md-header--lifted ~ .md-container .md-sidebar--secondary {
+    top: 4.8rem;
+  }
+}
+
+@media screen and (max-width: 76.1875em) and (max-height: 29.9375em) {
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: 3.6rem;
+  }
+
+  .md-header--lifted ~ .md-container .md-sidebar--secondary {
+    top: 2.4rem;
+  }
+}
+
+@media screen and (max-width: 59.9375em) and (max-height: 29.9375em) {
   .md-header--lifted ~ .md-container .md-typeset :target {
     --md-scroll-margin: 3rem;
   }
@@ -50,18 +82,51 @@
   margin-inline-start: 0;
 }
 
-.md-header__title .md-ellipsis {
+.md-header__title {
+  min-width: 0;
   font-family: var(--rf-ff-display);
   font-weight: 400;
   letter-spacing: -0.05em;
 }
 
-/* Keep the page title visible on compact layouts without Material's title
-   animation; .md-header__topic is reserved for version-menu insertion. */
+/* The brand and chapter stay visible without Material's title animation;
+   .md-header__topic is reserved for version-menu insertion. */
 .rf-header-page-title {
   display: flex;
   max-width: 100%;
   white-space: nowrap;
+}
+
+/* The logo leads to robotframework.org, the brand to the Manual's home. */
+.rf-header-brand {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.rf-header-brand-mark {
+  font-size: 0.75em;
+  vertical-align: 0.3em;
+}
+
+.rf-header-brand:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rf-header-brand:hover {
+    color: var(--md-accent-fg-color);
+  }
+}
+
+/* The chapter is shown where the tabs are not. */
+.rf-header-chapter {
+  display: none;
+  min-width: 0;
+}
+
+.rf-header-chapter-separator {
+  margin-inline: 0.4em;
 }
 
 /* Keep Material's native version menu outside the animated page title.
@@ -93,11 +158,79 @@
   outline-offset: -2px;
 }
 
-/* Desktop tabs identify the section; smaller screens retain the page title. */
 @media screen and (min-width: 76.25em) {
-  .md-header__title,
   .md-header__button[data-rf-nav-control="__drawer"] {
     display: none;
+  }
+}
+
+/* Tabs row (A). Material shows tabs only from 76.25em. */
+@media screen and (min-width: 50em) and (min-height: 30em),
+       screen and (min-width: 76.25em) {
+  .md-tabs {
+    display: block;
+  }
+}
+
+/* Narrow (B): the brand has the first row to itself; the chapter and the
+   controls share the second. The chapter fills the row even when empty, so
+   the controls stay right-aligned on the home page. The title's wrappers step aside so the brand
+   and chapter join the header's flex rows; they still inherit its font. */
+@media screen and (max-width: 49.9375em) and (min-height: 30em) {
+  .md-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .md-header__title,
+  .md-header__ellipsis,
+  .rf-header-page-title {
+    display: contents;
+  }
+
+  /* Fill the first row after the drawer toggle and logo (2.4rem each), so
+     everything after it wraps. */
+  .rf-header-brand {
+    flex: 1 1 calc(100% - 5.2rem);
+    min-width: 0;
+    margin-inline-start: 0.4rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.8rem;
+    line-height: 2.4rem;
+  }
+
+  .rf-header-brand-mark {
+    display: none;
+  }
+
+  .rf-header-chapter {
+    display: block;
+    flex: 1 1 4rem;
+    margin-inline-start: 0.6rem;
+    overflow: hidden;
+    font-size: 0.8rem;
+    line-height: 2.4rem;
+  }
+
+  .rf-header-chapter-separator {
+    display: none;
+  }
+}
+
+/* Single row (C): "Robot Framework – <chapter>". */
+@media screen and (max-width: 76.1875em) and (max-height: 29.9375em) {
+  .rf-header-brand-mark,
+  .rf-header-brand-manual {
+    display: none;
+  }
+
+  .rf-header-chapter {
+    display: flex;
+  }
+
+  /* The home page has no chapter: "Robot Framework Manual". */
+  .rf-header-page-title:has(.rf-header-chapter:empty) .rf-header-brand-manual {
+    display: inline;
   }
 }
 
@@ -143,14 +276,6 @@
 
 .md-tabs {
   background: transparent;
-}
-
-/* The header partial places sticky tabs between the logo and controls.
-   Material supplies their height, scrolling and mobile visibility. */
-.md-header__inner > .md-tabs {
-  flex: 1 1 auto;
-  min-width: 0;
-  width: auto;
 }
 
 .md-tabs__link {
