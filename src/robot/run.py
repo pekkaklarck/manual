@@ -519,7 +519,7 @@ class RobotFramework(Application):
 def run_cli(arguments: 'list[str]|None' = None, exit: bool = True):
     """Command line execution entry point for running tests.
 
-    Parameters:
+    Args:
         arguments: Command line options and arguments as a list of strings.
             Defaults to `sys.argv[1:]` if not given.
         exit: If `True`, call `sys.exit` with the return code denoting
@@ -553,7 +553,7 @@ def run_cli(arguments: 'list[str]|None' = None, exit: bool = True):
 def run(*sources: 'list[str|Path]', **options: 'dict[str, Any]'):
     """Programmatic entry point for running tests.
 
-    Parameters:
+    Args:
         sources: Paths to test case files/directories to be executed similarly
             as when running the `robot` command on the command line.
         options: Options to configure and control execution. Accepted
