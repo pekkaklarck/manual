@@ -237,8 +237,9 @@ HTML does not need to be regenerated during ordinary documentation builds.
 Last compatibility review: Material **9.8.1**. See the
 [header layout decision](https://github.com/pekkaklarck/manual/issues/30).
 
-Compare `partials/header.html` and `partials/javascripts/outdated.html`
-with the installed templates. Our header adds the link to the print page. Preserve the
+Compare `partials/header.html`, `partials/nav.html` and `partials/javascripts/outdated.html`
+with the installed templates. Our header adds the link to the print page; our nav shows
+the drawer's logo without the link to robotframework.org. Preserve the
 outdated banner's URL base. Check DOM assumptions in `navigation.js` and selectors
 and offsets in `navigation.css`.
 
