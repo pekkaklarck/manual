@@ -15,6 +15,15 @@ The build also copies the installation page from `INSTALL.md`, generates
 standard library documentation with Libdoc, and generates the API reference
 and its navigation from `src/robot`.
 
+The standard library docstrings are written for Libdoc, which renders a
+library as one document. Their links to keywords, to sections of the library
+introduction and to reference link definitions in the library docstring don't
+resolve when mkdocstrings renders each docstring alone. The Griffe extension
+[`api/libdoc_links.py`](api/libdoc_links.py) rewrites them during the build,
+so the docstrings can stay as they are upstream
+([#41](https://github.com/pekkaklarck/manual/issues/41)). Run
+`python -m unittest discover -s doc/manual/tests` after changing it.
+
 ## Build checks
 
 `properdocs build` fails on any warning, such as a broken link or anchor, so

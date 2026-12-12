@@ -169,6 +169,10 @@ plugins:
           inventories:
             - https://docs.python.org/3/objects.inv
           options:
+            extensions:
+              # Resolves Libdoc-style links to reference link definitions,
+              # keywords and sections in the standard libraries (#41).
+              - doc/manual/api/libdoc_links.py:LibdocLinks
             inherited_members: true
             members_order: source
             group_by_category: false
