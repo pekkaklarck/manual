@@ -43,6 +43,17 @@
   --rf-tip-bg: #e9f0de;
   --rf-tip-title-bg: #d6e7b4;
   --rf-warning-accent: #9a4a00;
+  /* Log excerpts and their level labels, as in Robot Framework's log.html
+     (common.css). The page and INFO, DEBUG and TRACE labels follow the
+     scheme, WARN and ERROR labels stay the same. */
+  --rf-log-bg: #fff;
+  --rf-log-fg: #000;
+  --rf-log-label-bg: #ddd;
+  --rf-log-label-fg: #000;
+  --rf-log-warn-bg: #fed84f;
+  --rf-log-warn-fg: #000;
+  --rf-log-error-bg: #ce3e01;
+  --rf-log-error-fg: #fff;
   --rf-surface-panel: rgb(var(--rf-100));
   --rf-surface-line: rgb(var(--rf-200));
   --rf-surface-card: rgb(var(--rf-0));
@@ -81,6 +92,10 @@
     --rf-tip-bg: var(--md-admonition-bg-color);
     --rf-tip-title-bg: rgb(var(--rf-tip-accent) / 0.1);
     --rf-warning-accent: #ff9100;
+    --rf-log-bg: #1c2227;
+    --rf-log-fg: #e2e1d7;
+    --rf-log-label-bg: #26373b;
+    --rf-log-label-fg: #e2e1d7;
     --rf-surface-panel: rgb(var(--rf-100));
     --rf-surface-line: rgb(var(--rf-200));
     --rf-surface-card: rgb(var(--rf-100));
@@ -206,6 +221,7 @@
     /* Print-only tokens: lines and muted text, such as code line numbers,
        and the running footer. */
     --rf-print-line: rgb(var(--rf-700) / 0.35);
+    --rf-print-code-line: rgb(var(--rf-700) / 0.55);
     --rf-print-muted: rgb(var(--rf-text) / 0.6);
     --rf-print-footer-font: 8pt var(--rf-ff-body);
     --rf-print-footer-color: rgb(var(--rf-700));
