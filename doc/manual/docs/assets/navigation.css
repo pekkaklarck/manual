@@ -20,15 +20,15 @@
   transition: none;
 }
 
-/* Header layouts. With enough height the header has two rows: the brand and
-   controls, then the section tabs (wide) or the chapter and controls
-   (narrow). Short windows, such as phones in landscape, get one row:
-   "Robot Framework – <chapter>". Wide windows always show the tabs, because
-   the lifted sidebar lists only the current section.
+/* Header layouts. With enough room the header has two rows: the brand and
+   controls, then the section tabs. Narrow or short windows, such as phones,
+   get one row: "Robot Framework – <chapter>"; a second row would take too
+   much of a phone's screen. Wide windows always show the tabs, because the
+   lifted sidebar lists only the current section.
 
      A  tabs row     (min-width: 50em) and (min-height: 30em), (min-width: 76.25em)
-     B  narrow       (max-width: 49.9375em) and (min-height: 30em)
-     C  single row   (max-width: 76.1875em) and (max-height: 29.9375em)
+     C  single row   (max-width: 49.9375em),
+                     (max-width: 76.1875em) and (max-height: 29.9375em)
 
    Anchor jumps clear the header plus Material's heading gap (1.2rem, 0.6rem
    below 60em) so the jumped-to heading crosses the TOC threshold. */
@@ -60,7 +60,8 @@
   }
 }
 
-@media screen and (max-width: 59.9375em) and (max-height: 29.9375em) {
+@media screen and (max-width: 49.9375em),
+       screen and (max-width: 59.9375em) and (max-height: 29.9375em) {
   .md-header--lifted ~ .md-container .md-typeset :target {
     --md-scroll-margin: 3rem;
   }
@@ -173,53 +174,9 @@
   }
 }
 
-/* Narrow (B): the brand has the first row to itself; the chapter and the
-   controls share the second. The chapter fills the row even when empty, so
-   the controls stay right-aligned on the home page. The title's wrappers step aside so the brand
-   and chapter join the header's flex rows; they still inherit its font. */
-@media screen and (max-width: 49.9375em) and (min-height: 30em) {
-  .md-header__inner {
-    flex-wrap: wrap;
-  }
-
-  .md-header__title,
-  .md-header__ellipsis,
-  .rf-header-page-title {
-    display: contents;
-  }
-
-  /* Fill the first row after the drawer toggle and logo (2.4rem each), so
-     everything after it wraps. */
-  .rf-header-brand {
-    flex: 1 1 calc(100% - 5.2rem);
-    min-width: 0;
-    margin-inline-start: 0.4rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 0.8rem;
-    line-height: 2.4rem;
-  }
-
-  .rf-header-brand-mark {
-    display: none;
-  }
-
-  .rf-header-chapter {
-    display: block;
-    flex: 1 1 4rem;
-    margin-inline-start: 0.6rem;
-    overflow: hidden;
-    font-size: 0.8rem;
-    line-height: 2.4rem;
-  }
-
-  .rf-header-chapter-separator {
-    display: none;
-  }
-}
-
 /* Single row (C): "Robot Framework – <chapter>". */
-@media screen and (max-width: 76.1875em) and (max-height: 29.9375em) {
+@media screen and (max-width: 49.9375em),
+       screen and (max-width: 76.1875em) and (max-height: 29.9375em) {
   .rf-header-brand-mark,
   .rf-header-brand-manual {
     display: none;
@@ -232,6 +189,24 @@
   /* The home page has no chapter: "Robot Framework Manual". */
   .rf-header-page-title:has(.rf-header-chapter:empty) .rf-header-brand-manual {
     display: inline;
+  }
+}
+
+/* Phones in portrait have room for "Robot Framework" only, slightly smaller:
+   not for the chapter, which the drawer shows, nor for the print button. */
+@media screen and (max-width: 35.9375em) {
+  .md-header .rf-header-print,
+  .rf-header-chapter,
+  .rf-header-page-title:has(.rf-header-chapter:empty) .rf-header-brand-manual {
+    display: none;
+  }
+
+  .rf-header-brand {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.7rem;
   }
 }
 

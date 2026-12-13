@@ -83,13 +83,13 @@ The root font stays at Material's 20px on any window (Material enlarges it
 from `100em`). From `102em` the right TOC widens from 12.1rem to 16rem, where
 the window has room for it beside the full 1000px article.
 
-- The header has two rows when the window is at least `30em` high: the logo
-  (to robotframework.org), the "Robot Framework® Manual" link to the home page
-  and the controls, then the section tabs from `50em` wide, or the current
-  chapter and the controls below that. Lower windows, such as phones in
-  landscape, get one row reading "Robot Framework – <chapter>"; from `76.25em`
-  the tabs row is always shown. `navigation.css` lists the three layouts.
-  The tabs are not in the first row, where narrower windows cut them off.
+- The header has two rows when the window is at least `50em` wide and `30em`
+  high: the logo (to robotframework.org), the "Robot Framework® Manual" link
+  to the home page and the controls, then the section tabs; from `76.25em`
+  wide always. Narrower or lower windows, such as phones, get one row reading
+  "Robot Framework – <chapter>"; below `36em` only "Robot Framework", without
+  the print button. `navigation.css` lists the layouts. The tabs are not in
+  the first row, where narrower windows cut them off.
 - Place the version selector after the title, before the print and theme
   controls. Its host must be the first `.md-header__topic` for Material's
   mike integration.

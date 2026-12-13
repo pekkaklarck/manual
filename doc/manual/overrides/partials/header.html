@@ -46,7 +46,7 @@
     {% if "print-site" in config.plugins %}
       {#- `target` keeps Material's instant navigation out: the print page
           loads as a page of its own, so its loading hint sees `load`. #}
-      <a href="{{ 'print_page/' | url }}" target="_self" class="md-header__button md-icon" title="Print or save as PDF" aria-label="Print or save as PDF">
+      <a href="{{ 'print_page/' | url }}" target="_self" class="md-header__button md-icon rf-header-print" title="Print or save as PDF" aria-label="Print or save as PDF">
         {% include ".icons/material/printer-outline.svg" %}
       </a>
     {% endif %}
