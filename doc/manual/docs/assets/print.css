@@ -47,7 +47,7 @@
     background: none;
   }
 
-  .md-typeset :is(.admonition, details, .highlight) {
+  .md-typeset :is(.admonition, details) {
     break-inside: avoid;
   }
 
@@ -63,9 +63,11 @@
     break-inside: avoid;
   }
 
-  /* Code blocks: white with a firmer outline, tight lines, a narrow inset. */
-  .md-typeset .highlight {
-    border-color: rgb(var(--rf-700) / 0.55);
+  /* Code blocks and log excerpts print in white with a firmer outline. */
+  .md-typeset .highlight,
+  .md-typeset .md-typeset__scrollwrap:has(> .md-typeset__table > table.messages) {
+    border-color: var(--rf-print-code-line);
+    break-inside: avoid;
   }
 
   .md-typeset .highlighttable :is(pre, code) {

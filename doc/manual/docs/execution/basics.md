@@ -369,12 +369,12 @@ Example below illustrates how errors and warnings look like in the log file.
 <table class="messages">
   <tr>
     <td class="time">20090322&nbsp;19:58:42.528</td>
-    <td class="error level">ERROR</td>
+    <td class="level"><span class="label error">ERROR</span></td>
     <td class="msg">Error in file '/home/robot/tests.robot' in table 'Setting' in element on row 2: Resource file 'resource.robot' does not exist</td>
   </tr>
   <tr>
     <td class="time">20090322&nbsp;19:58:43.931</td>
-    <td class="warn level">WARN</td>
+    <td class="level"><span class="label warn">WARN</span></td>
     <td class="msg">Keyword 'SomeLibrary.Example Keyword' is deprecated. Use keyword `Other Keyword` instead.</td>
   </tr>
 </table>
