@@ -400,6 +400,45 @@
   }
 }
 
+/* API reference: an object name is one word, so it doesn't wrap after its type
+   badge but is cut off like any other long entry. The sidebars are wider, so
+   that the names fit: the navigation's module names everywhere, the page TOC's
+   keyword names where the window has room (measured on all API pages: 14.5rem
+   and 18.2rem). Headings from docstrings in the page TOC still wrap. An API
+   page, the start page included, is one whose current navigation section
+   lists objects. */
+.md-sidebar .md-nav__link:has(.doc-symbol) .md-ellipsis {
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--primary {
+    width: 14.5rem;
+  }
+
+  [dir="ltr"] .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--primary .md-sidebar__inner {
+    padding-right: calc(100% - 13.9rem);
+  }
+
+  [dir="rtl"] .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--primary .md-sidebar__inner {
+    padding-left: calc(100% - 13.9rem);
+  }
+}
+
+@media screen and (min-width: 102em) {
+  .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--secondary {
+    width: 18.2rem;
+  }
+
+  [dir="ltr"] .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--secondary .md-sidebar__inner {
+    padding-right: calc(100% - 17.6rem);
+  }
+
+  [dir="rtl"] .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--secondary .md-sidebar__inner {
+    padding-left: calc(100% - 17.6rem);
+  }
+}
+
 .md-sidebar .md-nav {
   font-size: 0.7rem;                /* 14px at Material's 20px root */
   line-height: 1.45;
