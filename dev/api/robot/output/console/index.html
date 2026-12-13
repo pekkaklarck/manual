@@ -10298,6 +10298,26 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#robot.output.console.ConsoleOutput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;ConsoleOutput
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -10316,6 +10336,23 @@
 
   
 
+
+  
+  <details class="rf-page-toc">
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      
+  <ul>
+    
+      <li>
+        <a href="#robot.output.console.ConsoleOutput"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;ConsoleOutput</a>
+        
+      </li>
+    
+  </ul>
+
+    </nav>
+  </details>
 
   
                   
@@ -10365,6 +10402,132 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="robot.output.console.ConsoleOutput" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">ConsoleOutput</span>
+
+
+<a href="#robot.output.console.ConsoleOutput" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">ConsoleOutput</span><span class="p">(</span>
+</span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="n">console</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            BuiltInConsole
+
+
+  
+      module-attribute
+   (robot.output.console.types.BuiltInConsole)" href="types/#robot.output.console.types.BuiltInConsole">BuiltInConsole</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></span> <span class="o">=</span> <span class="s2">"VERBOSE"</span><span class="p">,</span>
+</span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="n">width</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">78</span><span class="p">,</span>
+</span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="n">colors</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            ConsoleColors
+
+
+  
+      module-attribute
+   (robot.output.console.types.ConsoleColors)" href="types/#robot.output.console.types.ConsoleColors">ConsoleColors</a></span> <span class="o">=</span> <span class="s2">"AUTO"</span><span class="p">,</span>
+</span><span id="line-0-5"><a id="example-0-5" name="example-0-5" href="#example-0-5"></a>    <span class="n">links</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            ConsoleLinks
+
+
+  
+      module-attribute
+   (robot.output.console.types.ConsoleLinks)" href="types/#robot.output.console.types.ConsoleLinks">ConsoleLinks</a></span> <span class="o">=</span> <span class="s2">"AUTO"</span><span class="p">,</span>
+</span><span id="line-0-6"><a id="example-0-6" name="example-0-6" href="#example-0-6"></a>    <span class="n">markers</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            ConsoleMarkers
+
+
+  
+      module-attribute
+   (robot.output.console.types.ConsoleMarkers)" href="types/#robot.output.console.types.ConsoleMarkers">ConsoleMarkers</a></span> <span class="o">=</span> <span class="s2">"AUTO"</span><span class="p">,</span>
+</span><span id="line-0-7"><a id="example-0-7" name="example-0-7" href="#example-0-7"></a>    <span class="n">stdout</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="io.TextIOBase" href="https://docs.python.org/3/library/io.html#io.TextIOBase">TextIOBase</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="line-0-8"><a id="example-0-8" name="example-0-8" href="#example-0-8"></a>    <span class="n">stderr</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="io.TextIOBase" href="https://docs.python.org/3/library/io.html#io.TextIOBase">TextIOBase</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="line-0-9"><a id="example-0-9" name="example-0-9" href="#example-0-9"></a><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/robot/output/console/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-25">25</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-26">26</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-27">27</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-28">28</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-29">29</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-30">30</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-31">31</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-32">32</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-33">33</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-34">34</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-35">35</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-36">36</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-37">37</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-38">38</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-39">39</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-40">40</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-41">41</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-42">42</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-43">43</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-44">44</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-45">45</a></span>
+<span class="normal"><a href="#robot.output.console.ConsoleOutput--source--example-0-46">46</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.output.console.ConsoleOutput--source--line-0-25"><a id="robot.output.console.ConsoleOutput--source--example-0-25" name="robot.output.console.ConsoleOutput--source--example-0-25"></a><span class="k">def</span><span class="w"> </span><span class="nf">ConsoleOutput</span><span class="p">(</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-26"><a id="robot.output.console.ConsoleOutput--source--example-0-26" name="robot.output.console.ConsoleOutput--source--example-0-26"></a>    <span class="n">console</span><span class="p">:</span> <span class="s2">"BuiltInConsole | object"</span> <span class="o">=</span> <span class="s2">"VERBOSE"</span><span class="p">,</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-27"><a id="robot.output.console.ConsoleOutput--source--example-0-27" name="robot.output.console.ConsoleOutput--source--example-0-27"></a>    <span class="n">width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">78</span><span class="p">,</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-28"><a id="robot.output.console.ConsoleOutput--source--example-0-28" name="robot.output.console.ConsoleOutput--source--example-0-28"></a>    <span class="n">colors</span><span class="p">:</span> <span class="n">ConsoleColors</span> <span class="o">=</span> <span class="s2">"AUTO"</span><span class="p">,</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-29"><a id="robot.output.console.ConsoleOutput--source--example-0-29" name="robot.output.console.ConsoleOutput--source--example-0-29"></a>    <span class="n">links</span><span class="p">:</span> <span class="n">ConsoleLinks</span> <span class="o">=</span> <span class="s2">"AUTO"</span><span class="p">,</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-30"><a id="robot.output.console.ConsoleOutput--source--example-0-30" name="robot.output.console.ConsoleOutput--source--example-0-30"></a>    <span class="n">markers</span><span class="p">:</span> <span class="n">ConsoleMarkers</span> <span class="o">=</span> <span class="s2">"AUTO"</span><span class="p">,</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-31"><a id="robot.output.console.ConsoleOutput--source--example-0-31" name="robot.output.console.ConsoleOutput--source--example-0-31"></a>    <span class="n">stdout</span><span class="p">:</span> <span class="s2">"TextIOBase | None"</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-32"><a id="robot.output.console.ConsoleOutput--source--example-0-32" name="robot.output.console.ConsoleOutput--source--example-0-32"></a>    <span class="n">stderr</span><span class="p">:</span> <span class="s2">"TextIOBase | None"</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-33"><a id="robot.output.console.ConsoleOutput--source--example-0-33" name="robot.output.console.ConsoleOutput--source--example-0-33"></a><span class="p">):</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-34"><a id="robot.output.console.ConsoleOutput--source--example-0-34" name="robot.output.console.ConsoleOutput--source--example-0-34"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">..listeners</span><span class="w"> </span><span class="kn">import</span> <span class="n">ListenerFacade</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-35"><a id="robot.output.console.ConsoleOutput--source--example-0-35" name="robot.output.console.ConsoleOutput--source--example-0-35"></a>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-36"><a id="robot.output.console.ConsoleOutput--source--example-0-36" name="robot.output.console.ConsoleOutput--source--example-0-36"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">console</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-37"><a id="robot.output.console.ConsoleOutput--source--example-0-37" name="robot.output.console.ConsoleOutput--source--example-0-37"></a>        <span class="n">upper</span> <span class="o">=</span> <span class="n">console</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-38"><a id="robot.output.console.ConsoleOutput--source--example-0-38" name="robot.output.console.ConsoleOutput--source--example-0-38"></a>        <span class="k">if</span> <span class="n">upper</span> <span class="o">==</span> <span class="s2">"VERBOSE"</span><span class="p">:</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-39"><a id="robot.output.console.ConsoleOutput--source--example-0-39" name="robot.output.console.ConsoleOutput--source--example-0-39"></a>            <span class="n">console</span> <span class="o">=</span> <span class="n">VerboseConsole</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">markers</span><span class="p">,</span> <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span><span class="p">)</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-40"><a id="robot.output.console.ConsoleOutput--source--example-0-40" name="robot.output.console.ConsoleOutput--source--example-0-40"></a>        <span class="k">elif</span> <span class="n">upper</span> <span class="o">==</span> <span class="s2">"DOTTED"</span><span class="p">:</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-41"><a id="robot.output.console.ConsoleOutput--source--example-0-41" name="robot.output.console.ConsoleOutput--source--example-0-41"></a>            <span class="n">console</span> <span class="o">=</span> <span class="n">DottedConsole</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">colors</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span><span class="p">)</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-42"><a id="robot.output.console.ConsoleOutput--source--example-0-42" name="robot.output.console.ConsoleOutput--source--example-0-42"></a>        <span class="k">elif</span> <span class="n">upper</span> <span class="o">==</span> <span class="s2">"QUIET"</span><span class="p">:</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-43"><a id="robot.output.console.ConsoleOutput--source--example-0-43" name="robot.output.console.ConsoleOutput--source--example-0-43"></a>            <span class="n">console</span> <span class="o">=</span> <span class="n">QuietConsole</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">stderr</span><span class="p">)</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-44"><a id="robot.output.console.ConsoleOutput--source--example-0-44" name="robot.output.console.ConsoleOutput--source--example-0-44"></a>        <span class="k">elif</span> <span class="n">upper</span> <span class="o">==</span> <span class="s2">"NONE"</span><span class="p">:</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-45"><a id="robot.output.console.ConsoleOutput--source--example-0-45" name="robot.output.console.ConsoleOutput--source--example-0-45"></a>            <span class="n">console</span> <span class="o">=</span> <span class="n">NoneConsole</span><span class="p">()</span>
+</span><span id="robot.output.console.ConsoleOutput--source--line-0-46"><a id="robot.output.console.ConsoleOutput--source--example-0-46" name="robot.output.console.ConsoleOutput--source--example-0-46"></a>    <span class="k">return</span> <span class="n">ListenerFacade</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">console</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"console logger"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
 
 
 

@@ -9276,6 +9276,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#robot.utils.robotpath.CASE_INSENSITIVE_FILESYSTEM" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;CASE_INSENSITIVE_FILESYSTEM
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#robot.utils.robotpath.normpath" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9304,6 +9316,18 @@
     <span class="md-ellipsis">
       
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_link_path
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.robotpath.find_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;find_file
       
     </span>
   </a>
@@ -10388,6 +10412,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#robot.utils.robotpath.CASE_INSENSITIVE_FILESYSTEM" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;CASE_INSENSITIVE_FILESYSTEM
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#robot.utils.robotpath.normpath" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10416,6 +10452,18 @@
     <span class="md-ellipsis">
       
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_link_path
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.robotpath.find_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;find_file
       
     </span>
   </a>
@@ -10452,6 +10500,11 @@
   <ul>
     
       <li>
+        <a href="#robot.utils.robotpath.CASE_INSENSITIVE_FILESYSTEM"><code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;CASE_INSENSITIVE_FILESYSTEM</a>
+        
+      </li>
+    
+      <li>
         <a href="#robot.utils.robotpath.normpath"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;normpath</a>
         
       </li>
@@ -10463,6 +10516,11 @@
     
       <li>
         <a href="#robot.utils.robotpath.get_link_path"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_link_path</a>
+        
+      </li>
+    
+      <li>
+        <a href="#robot.utils.robotpath.find_file"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;find_file</a>
         
       </li>
     
@@ -10511,6 +10569,63 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="robot.utils.robotpath.CASE_INSENSITIVE_FILESYSTEM" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">CASE_INSENSITIVE_FILESYSTEM</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#robot.utils.robotpath.CASE_INSENSITIVE_FILESYSTEM" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">CASE_INSENSITIVE_FILESYSTEM</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/os.html#module-os">os</a></span><span class="o">.</span><span class="n"><a class="autorefs autorefs-external" title="os.listdir" href="https://docs.python.org/3/library/os.html#os.listdir">listdir</a></span><span class="p">(</span>
+</span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="s2">"/tmp"</span>
+</span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a><span class="p">)</span> <span class="o">==</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/os.html#module-os">os</a></span><span class="o">.</span><span class="n"><a class="autorefs autorefs-external" title="os.listdir" href="https://docs.python.org/3/library/os.html#os.listdir">listdir</a></span><span class="p">(</span><span class="s2">"/TMP"</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
 
 
 
@@ -10568,7 +10683,7 @@
 </span><span id="robot.utils.robotpath.normpath--source--line-0-41"><a id="robot.utils.robotpath.normpath--source--example-0-41" name="robot.utils.robotpath.normpath--source--example-0-41"></a><span class="sd">    2. NFC normalize Unicode paths (affects mainly OSX).</span>
 </span><span id="robot.utils.robotpath.normpath--source--line-0-42"><a id="robot.utils.robotpath.normpath--source--example-0-42" name="robot.utils.robotpath.normpath--source--example-0-42"></a><span class="sd">    3. Optionally lower-case paths on case-insensitive file systems.</span>
 </span><span id="robot.utils.robotpath.normpath--source--line-0-43"><a id="robot.utils.robotpath.normpath--source--example-0-43" name="robot.utils.robotpath.normpath--source--example-0-43"></a><span class="sd">       That includes Windows and also OSX in default configuration.</span>
-</span><span id="robot.utils.robotpath.normpath--source--line-0-44"><a id="robot.utils.robotpath.normpath--source--example-0-44" name="robot.utils.robotpath.normpath--source--example-0-44"></a><span class="sd">    4. Turn ``c:`` into ``c:\\`` on Windows instead of keeping it as ``c:``.</span>
+</span><span id="robot.utils.robotpath.normpath--source--line-0-44"><a id="robot.utils.robotpath.normpath--source--example-0-44" name="robot.utils.robotpath.normpath--source--example-0-44"></a><span class="sd">    4. Turn `c:` into `c:\\` on Windows instead of keeping it as `c:`.</span>
 </span><span id="robot.utils.robotpath.normpath--source--line-0-45"><a id="robot.utils.robotpath.normpath--source--example-0-45" name="robot.utils.robotpath.normpath--source--example-0-45"></a><span class="sd">    """</span>
 </span><span id="robot.utils.robotpath.normpath--source--line-0-46"><a id="robot.utils.robotpath.normpath--source--example-0-46" name="robot.utils.robotpath.normpath--source--example-0-46"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">Path</span><span class="p">):</span>
 </span><span id="robot.utils.robotpath.normpath--source--line-0-47"><a id="robot.utils.robotpath.normpath--source--example-0-47" name="robot.utils.robotpath.normpath--source--example-0-47"></a>        <span class="n">path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -10631,7 +10746,7 @@
 </span><span id="robot.utils.robotpath.abspath--source--line-0-62"><a id="robot.utils.robotpath.abspath--source--example-0-62" name="robot.utils.robotpath.abspath--source--example-0-62"></a><span class="sd">    1. Non-Unicode paths are converted to Unicode using file system encoding.</span>
 </span><span id="robot.utils.robotpath.abspath--source--line-0-63"><a id="robot.utils.robotpath.abspath--source--example-0-63" name="robot.utils.robotpath.abspath--source--example-0-63"></a><span class="sd">    2. Optionally lower-case paths on case-insensitive file systems.</span>
 </span><span id="robot.utils.robotpath.abspath--source--line-0-64"><a id="robot.utils.robotpath.abspath--source--example-0-64" name="robot.utils.robotpath.abspath--source--example-0-64"></a><span class="sd">       That includes Windows and also OSX in default configuration.</span>
-</span><span id="robot.utils.robotpath.abspath--source--line-0-65"><a id="robot.utils.robotpath.abspath--source--example-0-65" name="robot.utils.robotpath.abspath--source--example-0-65"></a><span class="sd">    3. Turn ``c:`` into ``c:\\`` on Windows instead of ``c:\\current\\path``.</span>
+</span><span id="robot.utils.robotpath.abspath--source--line-0-65"><a id="robot.utils.robotpath.abspath--source--example-0-65" name="robot.utils.robotpath.abspath--source--example-0-65"></a><span class="sd">    3. Turn `c:` into `c:\\` on Windows instead of `c:\\current\\path`.</span>
 </span><span id="robot.utils.robotpath.abspath--source--line-0-66"><a id="robot.utils.robotpath.abspath--source--example-0-66" name="robot.utils.robotpath.abspath--source--example-0-66"></a><span class="sd">    """</span>
 </span><span id="robot.utils.robotpath.abspath--source--line-0-67"><a id="robot.utils.robotpath.abspath--source--example-0-67" name="robot.utils.robotpath.abspath--source--example-0-67"></a>    <span class="n">path</span> <span class="o">=</span> <span class="n">normpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">case_normalize</span><span class="p">)</span>
 </span><span id="robot.utils.robotpath.abspath--source--line-0-68"><a id="robot.utils.robotpath.abspath--source--example-0-68" name="robot.utils.robotpath.abspath--source--example-0-68"></a>    <span class="k">return</span> <span class="n">normpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">case_normalize</span><span class="p">)</span>
@@ -10682,19 +10797,63 @@ be the base. Otherwise <code>base</code> is assumed to be a directory.</p>
 <span class="normal"><a href="#robot.utils.robotpath.get_link_path--source--example-0-82">82</a></span>
 <span class="normal"><a href="#robot.utils.robotpath.get_link_path--source--example-0-83">83</a></span>
 <span class="normal"><a href="#robot.utils.robotpath.get_link_path--source--example-0-84">84</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.utils.robotpath.get_link_path--source--line-0-71"><a id="robot.utils.robotpath.get_link_path--source--example-0-71" name="robot.utils.robotpath.get_link_path--source--example-0-71"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_link_path</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
-</span><span id="robot.utils.robotpath.get_link_path--source--line-0-72"><a id="robot.utils.robotpath.get_link_path--source--example-0-72" name="robot.utils.robotpath.get_link_path--source--example-0-72"></a><span class="w">    </span><span class="sd">"""Returns a relative path to ``target`` from ``base``.</span>
+</span><span id="robot.utils.robotpath.get_link_path--source--line-0-72"><a id="robot.utils.robotpath.get_link_path--source--example-0-72" name="robot.utils.robotpath.get_link_path--source--example-0-72"></a><span class="w">    </span><span class="sd">"""Returns a relative path to `target` from `base`.</span>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-73"><a id="robot.utils.robotpath.get_link_path--source--example-0-73" name="robot.utils.robotpath.get_link_path--source--example-0-73"></a>
-</span><span id="robot.utils.robotpath.get_link_path--source--line-0-74"><a id="robot.utils.robotpath.get_link_path--source--example-0-74" name="robot.utils.robotpath.get_link_path--source--example-0-74"></a><span class="sd">    If ``base`` is an existing file, then its parent directory is considered to</span>
-</span><span id="robot.utils.robotpath.get_link_path--source--line-0-75"><a id="robot.utils.robotpath.get_link_path--source--example-0-75" name="robot.utils.robotpath.get_link_path--source--example-0-75"></a><span class="sd">    be the base. Otherwise ``base`` is assumed to be a directory.</span>
+</span><span id="robot.utils.robotpath.get_link_path--source--line-0-74"><a id="robot.utils.robotpath.get_link_path--source--example-0-74" name="robot.utils.robotpath.get_link_path--source--example-0-74"></a><span class="sd">    If `base` is an existing file, then its parent directory is considered to</span>
+</span><span id="robot.utils.robotpath.get_link_path--source--line-0-75"><a id="robot.utils.robotpath.get_link_path--source--example-0-75" name="robot.utils.robotpath.get_link_path--source--example-0-75"></a><span class="sd">    be the base. Otherwise `base` is assumed to be a directory.</span>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-76"><a id="robot.utils.robotpath.get_link_path--source--example-0-76" name="robot.utils.robotpath.get_link_path--source--example-0-76"></a>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-77"><a id="robot.utils.robotpath.get_link_path--source--example-0-77" name="robot.utils.robotpath.get_link_path--source--example-0-77"></a><span class="sd">    The returned path is URL encoded. On Windows returns an absolute path with</span>
-</span><span id="robot.utils.robotpath.get_link_path--source--line-0-78"><a id="robot.utils.robotpath.get_link_path--source--example-0-78" name="robot.utils.robotpath.get_link_path--source--example-0-78"></a><span class="sd">    ``file:`` prefix if the target is on a different drive.</span>
+</span><span id="robot.utils.robotpath.get_link_path--source--line-0-78"><a id="robot.utils.robotpath.get_link_path--source--example-0-78" name="robot.utils.robotpath.get_link_path--source--example-0-78"></a><span class="sd">    `file:` prefix if the target is on a different drive.</span>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-79"><a id="robot.utils.robotpath.get_link_path--source--example-0-79" name="robot.utils.robotpath.get_link_path--source--example-0-79"></a><span class="sd">    """</span>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-80"><a id="robot.utils.robotpath.get_link_path--source--example-0-80" name="robot.utils.robotpath.get_link_path--source--example-0-80"></a>    <span class="n">path</span> <span class="o">=</span> <span class="n">_get_link_path</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-81"><a id="robot.utils.robotpath.get_link_path--source--example-0-81" name="robot.utils.robotpath.get_link_path--source--example-0-81"></a>    <span class="n">url</span> <span class="o">=</span> <span class="n">path_to_url</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-82"><a id="robot.utils.robotpath.get_link_path--source--example-0-82" name="robot.utils.robotpath.get_link_path--source--example-0-82"></a>    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-83"><a id="robot.utils.robotpath.get_link_path--source--example-0-83" name="robot.utils.robotpath.get_link_path--source--example-0-83"></a>        <span class="n">url</span> <span class="o">=</span> <span class="s2">"file:"</span> <span class="o">+</span> <span class="n">url</span>
 </span><span id="robot.utils.robotpath.get_link_path--source--line-0-84"><a id="robot.utils.robotpath.get_link_path--source--example-0-84" name="robot.utils.robotpath.get_link_path--source--example-0-84"></a>    <span class="k">return</span> <span class="n">url</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="robot.utils.robotpath.find_file" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">find_file</span>
+
+
+<a href="#robot.utils.robotpath.find_file" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">find_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">basedir</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/robot/utils/robotpath.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-131">131</a></span>
+<span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-132">132</a></span>
+<span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-133">133</a></span>
+<span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-134">134</a></span>
+<span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-135">135</a></span>
+<span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-136">136</a></span>
+<span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-137">137</a></span>
+<span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-138">138</a></span>
+<span class="normal"><a href="#robot.utils.robotpath.find_file--source--example-0-139">139</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.utils.robotpath.find_file--source--line-0-131"><a id="robot.utils.robotpath.find_file--source--example-0-131" name="robot.utils.robotpath.find_file--source--example-0-131"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">basedir</span><span class="o">=</span><span class="s2">"."</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="robot.utils.robotpath.find_file--source--line-0-132"><a id="robot.utils.robotpath.find_file--source--example-0-132" name="robot.utils.robotpath.find_file--source--example-0-132"></a>    <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">))</span>
+</span><span id="robot.utils.robotpath.find_file--source--line-0-133"><a id="robot.utils.robotpath.find_file--source--example-0-133" name="robot.utils.robotpath.find_file--source--example-0-133"></a>    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+</span><span id="robot.utils.robotpath.find_file--source--line-0-134"><a id="robot.utils.robotpath.find_file--source--example-0-134" name="robot.utils.robotpath.find_file--source--example-0-134"></a>        <span class="n">ret</span> <span class="o">=</span> <span class="n">_find_absolute_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span id="robot.utils.robotpath.find_file--source--line-0-135"><a id="robot.utils.robotpath.find_file--source--example-0-135" name="robot.utils.robotpath.find_file--source--example-0-135"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="robot.utils.robotpath.find_file--source--line-0-136"><a id="robot.utils.robotpath.find_file--source--example-0-136" name="robot.utils.robotpath.find_file--source--example-0-136"></a>        <span class="n">ret</span> <span class="o">=</span> <span class="n">_find_relative_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">basedir</span><span class="p">)</span>
+</span><span id="robot.utils.robotpath.find_file--source--line-0-137"><a id="robot.utils.robotpath.find_file--source--example-0-137" name="robot.utils.robotpath.find_file--source--example-0-137"></a>    <span class="k">if</span> <span class="n">ret</span><span class="p">:</span>
+</span><span id="robot.utils.robotpath.find_file--source--line-0-138"><a id="robot.utils.robotpath.find_file--source--example-0-138" name="robot.utils.robotpath.find_file--source--example-0-138"></a>        <span class="k">return</span> <span class="n">ret</span>
+</span><span id="robot.utils.robotpath.find_file--source--line-0-139"><a id="robot.utils.robotpath.find_file--source--example-0-139" name="robot.utils.robotpath.find_file--source--example-0-139"></a>    <span class="k">raise</span> <span class="n">DataError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">file_type</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'File'</span><span class="si">}</span><span class="s2"> '</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">' does not exist."</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>

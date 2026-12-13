@@ -8495,6 +8495,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code> charwidth
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -8511,6 +8529,63 @@
   
 
       </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.charwidth.get_char_width" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_char_width
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.charwidth.COMBINING_CHARS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;COMBINING_CHARS
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.charwidth.EAST_ASIAN_WILD_CHARS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;EAST_ASIAN_WILD_CHARS
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -10306,6 +10381,50 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.charwidth.get_char_width" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_char_width
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.charwidth.COMBINING_CHARS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;COMBINING_CHARS
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.charwidth.EAST_ASIAN_WILD_CHARS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;EAST_ASIAN_WILD_CHARS
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -10324,6 +10443,33 @@
 
   
 
+
+  
+  <details class="rf-page-toc">
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      
+  <ul>
+    
+      <li>
+        <a href="#robot.utils.charwidth.get_char_width"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_char_width</a>
+        
+      </li>
+    
+      <li>
+        <a href="#robot.utils.charwidth.COMBINING_CHARS"><code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;COMBINING_CHARS</a>
+        
+      </li>
+    
+      <li>
+        <a href="#robot.utils.charwidth.EAST_ASIAN_WILD_CHARS"><code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;EAST_ASIAN_WILD_CHARS</a>
+        
+      </li>
+    
+  </ul>
+
+    </nav>
+  </details>
 
   
                   
@@ -10367,6 +10513,445 @@ characters themselves take no extra space.</p>
 
 <div class="doc doc-children">
 
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="robot.utils.charwidth.get_char_width" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">get_char_width</span>
+
+
+<a href="#robot.utils.charwidth.get_char_width" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">get_char_width</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/robot/utils/charwidth.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.charwidth.get_char_width--source--example-0-26">26</a></span>
+<span class="normal"><a href="#robot.utils.charwidth.get_char_width--source--example-0-27">27</a></span>
+<span class="normal"><a href="#robot.utils.charwidth.get_char_width--source--example-0-28">28</a></span>
+<span class="normal"><a href="#robot.utils.charwidth.get_char_width--source--example-0-29">29</a></span>
+<span class="normal"><a href="#robot.utils.charwidth.get_char_width--source--example-0-30">30</a></span>
+<span class="normal"><a href="#robot.utils.charwidth.get_char_width--source--example-0-31">31</a></span>
+<span class="normal"><a href="#robot.utils.charwidth.get_char_width--source--example-0-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.utils.charwidth.get_char_width--source--line-0-26"><a id="robot.utils.charwidth.get_char_width--source--example-0-26" name="robot.utils.charwidth.get_char_width--source--example-0-26"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_char_width</span><span class="p">(</span><span class="n">char</span><span class="p">):</span>
+</span><span id="robot.utils.charwidth.get_char_width--source--line-0-27"><a id="robot.utils.charwidth.get_char_width--source--example-0-27" name="robot.utils.charwidth.get_char_width--source--example-0-27"></a>    <span class="n">char</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+</span><span id="robot.utils.charwidth.get_char_width--source--line-0-28"><a id="robot.utils.charwidth.get_char_width--source--example-0-28" name="robot.utils.charwidth.get_char_width--source--example-0-28"></a>    <span class="k">if</span> <span class="n">_char_in_map</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">COMBINING_CHARS</span><span class="p">):</span>
+</span><span id="robot.utils.charwidth.get_char_width--source--line-0-29"><a id="robot.utils.charwidth.get_char_width--source--example-0-29" name="robot.utils.charwidth.get_char_width--source--example-0-29"></a>        <span class="k">return</span> <span class="mi">0</span>
+</span><span id="robot.utils.charwidth.get_char_width--source--line-0-30"><a id="robot.utils.charwidth.get_char_width--source--example-0-30" name="robot.utils.charwidth.get_char_width--source--example-0-30"></a>    <span class="k">if</span> <span class="n">_char_in_map</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">EAST_ASIAN_WILD_CHARS</span><span class="p">):</span>
+</span><span id="robot.utils.charwidth.get_char_width--source--line-0-31"><a id="robot.utils.charwidth.get_char_width--source--example-0-31" name="robot.utils.charwidth.get_char_width--source--example-0-31"></a>        <span class="k">return</span> <span class="mi">2</span>
+</span><span id="robot.utils.charwidth.get_char_width--source--line-0-32"><a id="robot.utils.charwidth.get_char_width--source--example-0-32" name="robot.utils.charwidth.get_char_width--source--example-0-32"></a>    <span class="k">return</span> <span class="mi">1</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="robot.utils.charwidth.COMBINING_CHARS" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">COMBINING_CHARS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#robot.utils.charwidth.COMBINING_CHARS" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">COMBINING_CHARS</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">768</span><span class="p">,</span> <span class="mi">879</span><span class="p">)]</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="robot.utils.charwidth.EAST_ASIAN_WILD_CHARS" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">EAST_ASIAN_WILD_CHARS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#robot.utils.charwidth.EAST_ASIAN_WILD_CHARS" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">EAST_ASIAN_WILD_CHARS</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="line-0-2"><a id="example-0-2" name="example-0-2" href="#example-0-2"></a>    <span class="p">(</span><span class="mi">888</span><span class="p">,</span> <span class="mi">889</span><span class="p">),</span>
+</span><span id="line-0-3"><a id="example-0-3" name="example-0-3" href="#example-0-3"></a>    <span class="p">(</span><span class="mi">895</span><span class="p">,</span> <span class="mi">899</span><span class="p">),</span>
+</span><span id="line-0-4"><a id="example-0-4" name="example-0-4" href="#example-0-4"></a>    <span class="p">(</span><span class="mi">907</span><span class="p">,</span> <span class="mi">907</span><span class="p">),</span>
+</span><span id="line-0-5"><a id="example-0-5" name="example-0-5" href="#example-0-5"></a>    <span class="p">(</span><span class="mi">909</span><span class="p">,</span> <span class="mi">909</span><span class="p">),</span>
+</span><span id="line-0-6"><a id="example-0-6" name="example-0-6" href="#example-0-6"></a>    <span class="p">(</span><span class="mi">930</span><span class="p">,</span> <span class="mi">930</span><span class="p">),</span>
+</span><span id="line-0-7"><a id="example-0-7" name="example-0-7" href="#example-0-7"></a>    <span class="p">(</span><span class="mi">1316</span><span class="p">,</span> <span class="mi">1328</span><span class="p">),</span>
+</span><span id="line-0-8"><a id="example-0-8" name="example-0-8" href="#example-0-8"></a>    <span class="p">(</span><span class="mi">1367</span><span class="p">,</span> <span class="mi">1368</span><span class="p">),</span>
+</span><span id="line-0-9"><a id="example-0-9" name="example-0-9" href="#example-0-9"></a>    <span class="p">(</span><span class="mi">1376</span><span class="p">,</span> <span class="mi">1376</span><span class="p">),</span>
+</span><span id="line-0-10"><a id="example-0-10" name="example-0-10" href="#example-0-10"></a>    <span class="p">(</span><span class="mi">1416</span><span class="p">,</span> <span class="mi">1416</span><span class="p">),</span>
+</span><span id="line-0-11"><a id="example-0-11" name="example-0-11" href="#example-0-11"></a>    <span class="p">(</span><span class="mi">1419</span><span class="p">,</span> <span class="mi">1424</span><span class="p">),</span>
+</span><span id="line-0-12"><a id="example-0-12" name="example-0-12" href="#example-0-12"></a>    <span class="p">(</span><span class="mi">1480</span><span class="p">,</span> <span class="mi">1487</span><span class="p">),</span>
+</span><span id="line-0-13"><a id="example-0-13" name="example-0-13" href="#example-0-13"></a>    <span class="p">(</span><span class="mi">1515</span><span class="p">,</span> <span class="mi">1519</span><span class="p">),</span>
+</span><span id="line-0-14"><a id="example-0-14" name="example-0-14" href="#example-0-14"></a>    <span class="p">(</span><span class="mi">1525</span><span class="p">,</span> <span class="mi">1535</span><span class="p">),</span>
+</span><span id="line-0-15"><a id="example-0-15" name="example-0-15" href="#example-0-15"></a>    <span class="p">(</span><span class="mi">1540</span><span class="p">,</span> <span class="mi">1541</span><span class="p">),</span>
+</span><span id="line-0-16"><a id="example-0-16" name="example-0-16" href="#example-0-16"></a>    <span class="p">(</span><span class="mi">1564</span><span class="p">,</span> <span class="mi">1565</span><span class="p">),</span>
+</span><span id="line-0-17"><a id="example-0-17" name="example-0-17" href="#example-0-17"></a>    <span class="p">(</span><span class="mi">1568</span><span class="p">,</span> <span class="mi">1568</span><span class="p">),</span>
+</span><span id="line-0-18"><a id="example-0-18" name="example-0-18" href="#example-0-18"></a>    <span class="p">(</span><span class="mi">1631</span><span class="p">,</span> <span class="mi">1631</span><span class="p">),</span>
+</span><span id="line-0-19"><a id="example-0-19" name="example-0-19" href="#example-0-19"></a>    <span class="p">(</span><span class="mi">1806</span><span class="p">,</span> <span class="mi">1806</span><span class="p">),</span>
+</span><span id="line-0-20"><a id="example-0-20" name="example-0-20" href="#example-0-20"></a>    <span class="p">(</span><span class="mi">1867</span><span class="p">,</span> <span class="mi">1868</span><span class="p">),</span>
+</span><span id="line-0-21"><a id="example-0-21" name="example-0-21" href="#example-0-21"></a>    <span class="p">(</span><span class="mi">1970</span><span class="p">,</span> <span class="mi">1983</span><span class="p">),</span>
+</span><span id="line-0-22"><a id="example-0-22" name="example-0-22" href="#example-0-22"></a>    <span class="p">(</span><span class="mi">2043</span><span class="p">,</span> <span class="mi">2304</span><span class="p">),</span>
+</span><span id="line-0-23"><a id="example-0-23" name="example-0-23" href="#example-0-23"></a>    <span class="p">(</span><span class="mi">2362</span><span class="p">,</span> <span class="mi">2363</span><span class="p">),</span>
+</span><span id="line-0-24"><a id="example-0-24" name="example-0-24" href="#example-0-24"></a>    <span class="p">(</span><span class="mi">2382</span><span class="p">,</span> <span class="mi">2383</span><span class="p">),</span>
+</span><span id="line-0-25"><a id="example-0-25" name="example-0-25" href="#example-0-25"></a>    <span class="p">(</span><span class="mi">2389</span><span class="p">,</span> <span class="mi">2391</span><span class="p">),</span>
+</span><span id="line-0-26"><a id="example-0-26" name="example-0-26" href="#example-0-26"></a>    <span class="p">(</span><span class="mi">2419</span><span class="p">,</span> <span class="mi">2426</span><span class="p">),</span>
+</span><span id="line-0-27"><a id="example-0-27" name="example-0-27" href="#example-0-27"></a>    <span class="p">(</span><span class="mi">2432</span><span class="p">,</span> <span class="mi">2432</span><span class="p">),</span>
+</span><span id="line-0-28"><a id="example-0-28" name="example-0-28" href="#example-0-28"></a>    <span class="p">(</span><span class="mi">2436</span><span class="p">,</span> <span class="mi">2436</span><span class="p">),</span>
+</span><span id="line-0-29"><a id="example-0-29" name="example-0-29" href="#example-0-29"></a>    <span class="p">(</span><span class="mi">2445</span><span class="p">,</span> <span class="mi">2446</span><span class="p">),</span>
+</span><span id="line-0-30"><a id="example-0-30" name="example-0-30" href="#example-0-30"></a>    <span class="p">(</span><span class="mi">2449</span><span class="p">,</span> <span class="mi">2450</span><span class="p">),</span>
+</span><span id="line-0-31"><a id="example-0-31" name="example-0-31" href="#example-0-31"></a>    <span class="p">(</span><span class="mi">2473</span><span class="p">,</span> <span class="mi">2473</span><span class="p">),</span>
+</span><span id="line-0-32"><a id="example-0-32" name="example-0-32" href="#example-0-32"></a>    <span class="p">(</span><span class="mi">2481</span><span class="p">,</span> <span class="mi">2481</span><span class="p">),</span>
+</span><span id="line-0-33"><a id="example-0-33" name="example-0-33" href="#example-0-33"></a>    <span class="p">(</span><span class="mi">2483</span><span class="p">,</span> <span class="mi">2485</span><span class="p">),</span>
+</span><span id="line-0-34"><a id="example-0-34" name="example-0-34" href="#example-0-34"></a>    <span class="p">(</span><span class="mi">2490</span><span class="p">,</span> <span class="mi">2491</span><span class="p">),</span>
+</span><span id="line-0-35"><a id="example-0-35" name="example-0-35" href="#example-0-35"></a>    <span class="p">(</span><span class="mi">2501</span><span class="p">,</span> <span class="mi">2502</span><span class="p">),</span>
+</span><span id="line-0-36"><a id="example-0-36" name="example-0-36" href="#example-0-36"></a>    <span class="p">(</span><span class="mi">2505</span><span class="p">,</span> <span class="mi">2506</span><span class="p">),</span>
+</span><span id="line-0-37"><a id="example-0-37" name="example-0-37" href="#example-0-37"></a>    <span class="p">(</span><span class="mi">2511</span><span class="p">,</span> <span class="mi">2518</span><span class="p">),</span>
+</span><span id="line-0-38"><a id="example-0-38" name="example-0-38" href="#example-0-38"></a>    <span class="p">(</span><span class="mi">2520</span><span class="p">,</span> <span class="mi">2523</span><span class="p">),</span>
+</span><span id="line-0-39"><a id="example-0-39" name="example-0-39" href="#example-0-39"></a>    <span class="p">(</span><span class="mi">2526</span><span class="p">,</span> <span class="mi">2526</span><span class="p">),</span>
+</span><span id="line-0-40"><a id="example-0-40" name="example-0-40" href="#example-0-40"></a>    <span class="p">(</span><span class="mi">2532</span><span class="p">,</span> <span class="mi">2533</span><span class="p">),</span>
+</span><span id="line-0-41"><a id="example-0-41" name="example-0-41" href="#example-0-41"></a>    <span class="p">(</span><span class="mi">2555</span><span class="p">,</span> <span class="mi">2560</span><span class="p">),</span>
+</span><span id="line-0-42"><a id="example-0-42" name="example-0-42" href="#example-0-42"></a>    <span class="p">(</span><span class="mi">2564</span><span class="p">,</span> <span class="mi">2564</span><span class="p">),</span>
+</span><span id="line-0-43"><a id="example-0-43" name="example-0-43" href="#example-0-43"></a>    <span class="p">(</span><span class="mi">2571</span><span class="p">,</span> <span class="mi">2574</span><span class="p">),</span>
+</span><span id="line-0-44"><a id="example-0-44" name="example-0-44" href="#example-0-44"></a>    <span class="p">(</span><span class="mi">2577</span><span class="p">,</span> <span class="mi">2578</span><span class="p">),</span>
+</span><span id="line-0-45"><a id="example-0-45" name="example-0-45" href="#example-0-45"></a>    <span class="p">(</span><span class="mi">2601</span><span class="p">,</span> <span class="mi">2601</span><span class="p">),</span>
+</span><span id="line-0-46"><a id="example-0-46" name="example-0-46" href="#example-0-46"></a>    <span class="p">(</span><span class="mi">2609</span><span class="p">,</span> <span class="mi">2609</span><span class="p">),</span>
+</span><span id="line-0-47"><a id="example-0-47" name="example-0-47" href="#example-0-47"></a>    <span class="p">(</span><span class="mi">2612</span><span class="p">,</span> <span class="mi">2612</span><span class="p">),</span>
+</span><span id="line-0-48"><a id="example-0-48" name="example-0-48" href="#example-0-48"></a>    <span class="p">(</span><span class="mi">2615</span><span class="p">,</span> <span class="mi">2615</span><span class="p">),</span>
+</span><span id="line-0-49"><a id="example-0-49" name="example-0-49" href="#example-0-49"></a>    <span class="p">(</span><span class="mi">2618</span><span class="p">,</span> <span class="mi">2619</span><span class="p">),</span>
+</span><span id="line-0-50"><a id="example-0-50" name="example-0-50" href="#example-0-50"></a>    <span class="p">(</span><span class="mi">2621</span><span class="p">,</span> <span class="mi">2621</span><span class="p">),</span>
+</span><span id="line-0-51"><a id="example-0-51" name="example-0-51" href="#example-0-51"></a>    <span class="p">(</span><span class="mi">2627</span><span class="p">,</span> <span class="mi">2630</span><span class="p">),</span>
+</span><span id="line-0-52"><a id="example-0-52" name="example-0-52" href="#example-0-52"></a>    <span class="p">(</span><span class="mi">2633</span><span class="p">,</span> <span class="mi">2634</span><span class="p">),</span>
+</span><span id="line-0-53"><a id="example-0-53" name="example-0-53" href="#example-0-53"></a>    <span class="p">(</span><span class="mi">2638</span><span class="p">,</span> <span class="mi">2640</span><span class="p">),</span>
+</span><span id="line-0-54"><a id="example-0-54" name="example-0-54" href="#example-0-54"></a>    <span class="p">(</span><span class="mi">2642</span><span class="p">,</span> <span class="mi">2648</span><span class="p">),</span>
+</span><span id="line-0-55"><a id="example-0-55" name="example-0-55" href="#example-0-55"></a>    <span class="p">(</span><span class="mi">2653</span><span class="p">,</span> <span class="mi">2653</span><span class="p">),</span>
+</span><span id="line-0-56"><a id="example-0-56" name="example-0-56" href="#example-0-56"></a>    <span class="p">(</span><span class="mi">2655</span><span class="p">,</span> <span class="mi">2661</span><span class="p">),</span>
+</span><span id="line-0-57"><a id="example-0-57" name="example-0-57" href="#example-0-57"></a>    <span class="p">(</span><span class="mi">2678</span><span class="p">,</span> <span class="mi">2688</span><span class="p">),</span>
+</span><span id="line-0-58"><a id="example-0-58" name="example-0-58" href="#example-0-58"></a>    <span class="p">(</span><span class="mi">2692</span><span class="p">,</span> <span class="mi">2692</span><span class="p">),</span>
+</span><span id="line-0-59"><a id="example-0-59" name="example-0-59" href="#example-0-59"></a>    <span class="p">(</span><span class="mi">2702</span><span class="p">,</span> <span class="mi">2702</span><span class="p">),</span>
+</span><span id="line-0-60"><a id="example-0-60" name="example-0-60" href="#example-0-60"></a>    <span class="p">(</span><span class="mi">2706</span><span class="p">,</span> <span class="mi">2706</span><span class="p">),</span>
+</span><span id="line-0-61"><a id="example-0-61" name="example-0-61" href="#example-0-61"></a>    <span class="p">(</span><span class="mi">2729</span><span class="p">,</span> <span class="mi">2729</span><span class="p">),</span>
+</span><span id="line-0-62"><a id="example-0-62" name="example-0-62" href="#example-0-62"></a>    <span class="p">(</span><span class="mi">2737</span><span class="p">,</span> <span class="mi">2737</span><span class="p">),</span>
+</span><span id="line-0-63"><a id="example-0-63" name="example-0-63" href="#example-0-63"></a>    <span class="p">(</span><span class="mi">2740</span><span class="p">,</span> <span class="mi">2740</span><span class="p">),</span>
+</span><span id="line-0-64"><a id="example-0-64" name="example-0-64" href="#example-0-64"></a>    <span class="p">(</span><span class="mi">2746</span><span class="p">,</span> <span class="mi">2747</span><span class="p">),</span>
+</span><span id="line-0-65"><a id="example-0-65" name="example-0-65" href="#example-0-65"></a>    <span class="p">(</span><span class="mi">2758</span><span class="p">,</span> <span class="mi">2758</span><span class="p">),</span>
+</span><span id="line-0-66"><a id="example-0-66" name="example-0-66" href="#example-0-66"></a>    <span class="p">(</span><span class="mi">2762</span><span class="p">,</span> <span class="mi">2762</span><span class="p">),</span>
+</span><span id="line-0-67"><a id="example-0-67" name="example-0-67" href="#example-0-67"></a>    <span class="p">(</span><span class="mi">2766</span><span class="p">,</span> <span class="mi">2767</span><span class="p">),</span>
+</span><span id="line-0-68"><a id="example-0-68" name="example-0-68" href="#example-0-68"></a>    <span class="p">(</span><span class="mi">2769</span><span class="p">,</span> <span class="mi">2783</span><span class="p">),</span>
+</span><span id="line-0-69"><a id="example-0-69" name="example-0-69" href="#example-0-69"></a>    <span class="p">(</span><span class="mi">2788</span><span class="p">,</span> <span class="mi">2789</span><span class="p">),</span>
+</span><span id="line-0-70"><a id="example-0-70" name="example-0-70" href="#example-0-70"></a>    <span class="p">(</span><span class="mi">2800</span><span class="p">,</span> <span class="mi">2800</span><span class="p">),</span>
+</span><span id="line-0-71"><a id="example-0-71" name="example-0-71" href="#example-0-71"></a>    <span class="p">(</span><span class="mi">2802</span><span class="p">,</span> <span class="mi">2816</span><span class="p">),</span>
+</span><span id="line-0-72"><a id="example-0-72" name="example-0-72" href="#example-0-72"></a>    <span class="p">(</span><span class="mi">2820</span><span class="p">,</span> <span class="mi">2820</span><span class="p">),</span>
+</span><span id="line-0-73"><a id="example-0-73" name="example-0-73" href="#example-0-73"></a>    <span class="p">(</span><span class="mi">2829</span><span class="p">,</span> <span class="mi">2830</span><span class="p">),</span>
+</span><span id="line-0-74"><a id="example-0-74" name="example-0-74" href="#example-0-74"></a>    <span class="p">(</span><span class="mi">2833</span><span class="p">,</span> <span class="mi">2834</span><span class="p">),</span>
+</span><span id="line-0-75"><a id="example-0-75" name="example-0-75" href="#example-0-75"></a>    <span class="p">(</span><span class="mi">2857</span><span class="p">,</span> <span class="mi">2857</span><span class="p">),</span>
+</span><span id="line-0-76"><a id="example-0-76" name="example-0-76" href="#example-0-76"></a>    <span class="p">(</span><span class="mi">2865</span><span class="p">,</span> <span class="mi">2865</span><span class="p">),</span>
+</span><span id="line-0-77"><a id="example-0-77" name="example-0-77" href="#example-0-77"></a>    <span class="p">(</span><span class="mi">2868</span><span class="p">,</span> <span class="mi">2868</span><span class="p">),</span>
+</span><span id="line-0-78"><a id="example-0-78" name="example-0-78" href="#example-0-78"></a>    <span class="p">(</span><span class="mi">2874</span><span class="p">,</span> <span class="mi">2875</span><span class="p">),</span>
+</span><span id="line-0-79"><a id="example-0-79" name="example-0-79" href="#example-0-79"></a>    <span class="p">(</span><span class="mi">2885</span><span class="p">,</span> <span class="mi">2886</span><span class="p">),</span>
+</span><span id="line-0-80"><a id="example-0-80" name="example-0-80" href="#example-0-80"></a>    <span class="p">(</span><span class="mi">2889</span><span class="p">,</span> <span class="mi">2890</span><span class="p">),</span>
+</span><span id="line-0-81"><a id="example-0-81" name="example-0-81" href="#example-0-81"></a>    <span class="p">(</span><span class="mi">2894</span><span class="p">,</span> <span class="mi">2901</span><span class="p">),</span>
+</span><span id="line-0-82"><a id="example-0-82" name="example-0-82" href="#example-0-82"></a>    <span class="p">(</span><span class="mi">2904</span><span class="p">,</span> <span class="mi">2907</span><span class="p">),</span>
+</span><span id="line-0-83"><a id="example-0-83" name="example-0-83" href="#example-0-83"></a>    <span class="p">(</span><span class="mi">2910</span><span class="p">,</span> <span class="mi">2910</span><span class="p">),</span>
+</span><span id="line-0-84"><a id="example-0-84" name="example-0-84" href="#example-0-84"></a>    <span class="p">(</span><span class="mi">2916</span><span class="p">,</span> <span class="mi">2917</span><span class="p">),</span>
+</span><span id="line-0-85"><a id="example-0-85" name="example-0-85" href="#example-0-85"></a>    <span class="p">(</span><span class="mi">2930</span><span class="p">,</span> <span class="mi">2945</span><span class="p">),</span>
+</span><span id="line-0-86"><a id="example-0-86" name="example-0-86" href="#example-0-86"></a>    <span class="p">(</span><span class="mi">2948</span><span class="p">,</span> <span class="mi">2948</span><span class="p">),</span>
+</span><span id="line-0-87"><a id="example-0-87" name="example-0-87" href="#example-0-87"></a>    <span class="p">(</span><span class="mi">2955</span><span class="p">,</span> <span class="mi">2957</span><span class="p">),</span>
+</span><span id="line-0-88"><a id="example-0-88" name="example-0-88" href="#example-0-88"></a>    <span class="p">(</span><span class="mi">2961</span><span class="p">,</span> <span class="mi">2961</span><span class="p">),</span>
+</span><span id="line-0-89"><a id="example-0-89" name="example-0-89" href="#example-0-89"></a>    <span class="p">(</span><span class="mi">2966</span><span class="p">,</span> <span class="mi">2968</span><span class="p">),</span>
+</span><span id="line-0-90"><a id="example-0-90" name="example-0-90" href="#example-0-90"></a>    <span class="p">(</span><span class="mi">2971</span><span class="p">,</span> <span class="mi">2971</span><span class="p">),</span>
+</span><span id="line-0-91"><a id="example-0-91" name="example-0-91" href="#example-0-91"></a>    <span class="p">(</span><span class="mi">2973</span><span class="p">,</span> <span class="mi">2973</span><span class="p">),</span>
+</span><span id="line-0-92"><a id="example-0-92" name="example-0-92" href="#example-0-92"></a>    <span class="p">(</span><span class="mi">2976</span><span class="p">,</span> <span class="mi">2978</span><span class="p">),</span>
+</span><span id="line-0-93"><a id="example-0-93" name="example-0-93" href="#example-0-93"></a>    <span class="p">(</span><span class="mi">2981</span><span class="p">,</span> <span class="mi">2983</span><span class="p">),</span>
+</span><span id="line-0-94"><a id="example-0-94" name="example-0-94" href="#example-0-94"></a>    <span class="p">(</span><span class="mi">2987</span><span class="p">,</span> <span class="mi">2989</span><span class="p">),</span>
+</span><span id="line-0-95"><a id="example-0-95" name="example-0-95" href="#example-0-95"></a>    <span class="p">(</span><span class="mi">3002</span><span class="p">,</span> <span class="mi">3005</span><span class="p">),</span>
+</span><span id="line-0-96"><a id="example-0-96" name="example-0-96" href="#example-0-96"></a>    <span class="p">(</span><span class="mi">3011</span><span class="p">,</span> <span class="mi">3013</span><span class="p">),</span>
+</span><span id="line-0-97"><a id="example-0-97" name="example-0-97" href="#example-0-97"></a>    <span class="p">(</span><span class="mi">3017</span><span class="p">,</span> <span class="mi">3017</span><span class="p">),</span>
+</span><span id="line-0-98"><a id="example-0-98" name="example-0-98" href="#example-0-98"></a>    <span class="p">(</span><span class="mi">3022</span><span class="p">,</span> <span class="mi">3023</span><span class="p">),</span>
+</span><span id="line-0-99"><a id="example-0-99" name="example-0-99" href="#example-0-99"></a>    <span class="p">(</span><span class="mi">3025</span><span class="p">,</span> <span class="mi">3030</span><span class="p">),</span>
+</span><span id="line-0-100"><a id="example-0-100" name="example-0-100" href="#example-0-100"></a>    <span class="p">(</span><span class="mi">3032</span><span class="p">,</span> <span class="mi">3045</span><span class="p">),</span>
+</span><span id="line-0-101"><a id="example-0-101" name="example-0-101" href="#example-0-101"></a>    <span class="p">(</span><span class="mi">3067</span><span class="p">,</span> <span class="mi">3072</span><span class="p">),</span>
+</span><span id="line-0-102"><a id="example-0-102" name="example-0-102" href="#example-0-102"></a>    <span class="p">(</span><span class="mi">3076</span><span class="p">,</span> <span class="mi">3076</span><span class="p">),</span>
+</span><span id="line-0-103"><a id="example-0-103" name="example-0-103" href="#example-0-103"></a>    <span class="p">(</span><span class="mi">3085</span><span class="p">,</span> <span class="mi">3085</span><span class="p">),</span>
+</span><span id="line-0-104"><a id="example-0-104" name="example-0-104" href="#example-0-104"></a>    <span class="p">(</span><span class="mi">3089</span><span class="p">,</span> <span class="mi">3089</span><span class="p">),</span>
+</span><span id="line-0-105"><a id="example-0-105" name="example-0-105" href="#example-0-105"></a>    <span class="p">(</span><span class="mi">3113</span><span class="p">,</span> <span class="mi">3113</span><span class="p">),</span>
+</span><span id="line-0-106"><a id="example-0-106" name="example-0-106" href="#example-0-106"></a>    <span class="p">(</span><span class="mi">3124</span><span class="p">,</span> <span class="mi">3124</span><span class="p">),</span>
+</span><span id="line-0-107"><a id="example-0-107" name="example-0-107" href="#example-0-107"></a>    <span class="p">(</span><span class="mi">3130</span><span class="p">,</span> <span class="mi">3132</span><span class="p">),</span>
+</span><span id="line-0-108"><a id="example-0-108" name="example-0-108" href="#example-0-108"></a>    <span class="p">(</span><span class="mi">3141</span><span class="p">,</span> <span class="mi">3141</span><span class="p">),</span>
+</span><span id="line-0-109"><a id="example-0-109" name="example-0-109" href="#example-0-109"></a>    <span class="p">(</span><span class="mi">3145</span><span class="p">,</span> <span class="mi">3145</span><span class="p">),</span>
+</span><span id="line-0-110"><a id="example-0-110" name="example-0-110" href="#example-0-110"></a>    <span class="p">(</span><span class="mi">3150</span><span class="p">,</span> <span class="mi">3156</span><span class="p">),</span>
+</span><span id="line-0-111"><a id="example-0-111" name="example-0-111" href="#example-0-111"></a>    <span class="p">(</span><span class="mi">3159</span><span class="p">,</span> <span class="mi">3159</span><span class="p">),</span>
+</span><span id="line-0-112"><a id="example-0-112" name="example-0-112" href="#example-0-112"></a>    <span class="p">(</span><span class="mi">3162</span><span class="p">,</span> <span class="mi">3167</span><span class="p">),</span>
+</span><span id="line-0-113"><a id="example-0-113" name="example-0-113" href="#example-0-113"></a>    <span class="p">(</span><span class="mi">3172</span><span class="p">,</span> <span class="mi">3173</span><span class="p">),</span>
+</span><span id="line-0-114"><a id="example-0-114" name="example-0-114" href="#example-0-114"></a>    <span class="p">(</span><span class="mi">3184</span><span class="p">,</span> <span class="mi">3191</span><span class="p">),</span>
+</span><span id="line-0-115"><a id="example-0-115" name="example-0-115" href="#example-0-115"></a>    <span class="p">(</span><span class="mi">3200</span><span class="p">,</span> <span class="mi">3201</span><span class="p">),</span>
+</span><span id="line-0-116"><a id="example-0-116" name="example-0-116" href="#example-0-116"></a>    <span class="p">(</span><span class="mi">3204</span><span class="p">,</span> <span class="mi">3204</span><span class="p">),</span>
+</span><span id="line-0-117"><a id="example-0-117" name="example-0-117" href="#example-0-117"></a>    <span class="p">(</span><span class="mi">3213</span><span class="p">,</span> <span class="mi">3213</span><span class="p">),</span>
+</span><span id="line-0-118"><a id="example-0-118" name="example-0-118" href="#example-0-118"></a>    <span class="p">(</span><span class="mi">3217</span><span class="p">,</span> <span class="mi">3217</span><span class="p">),</span>
+</span><span id="line-0-119"><a id="example-0-119" name="example-0-119" href="#example-0-119"></a>    <span class="p">(</span><span class="mi">3241</span><span class="p">,</span> <span class="mi">3241</span><span class="p">),</span>
+</span><span id="line-0-120"><a id="example-0-120" name="example-0-120" href="#example-0-120"></a>    <span class="p">(</span><span class="mi">3252</span><span class="p">,</span> <span class="mi">3252</span><span class="p">),</span>
+</span><span id="line-0-121"><a id="example-0-121" name="example-0-121" href="#example-0-121"></a>    <span class="p">(</span><span class="mi">3258</span><span class="p">,</span> <span class="mi">3259</span><span class="p">),</span>
+</span><span id="line-0-122"><a id="example-0-122" name="example-0-122" href="#example-0-122"></a>    <span class="p">(</span><span class="mi">3269</span><span class="p">,</span> <span class="mi">3269</span><span class="p">),</span>
+</span><span id="line-0-123"><a id="example-0-123" name="example-0-123" href="#example-0-123"></a>    <span class="p">(</span><span class="mi">3273</span><span class="p">,</span> <span class="mi">3273</span><span class="p">),</span>
+</span><span id="line-0-124"><a id="example-0-124" name="example-0-124" href="#example-0-124"></a>    <span class="p">(</span><span class="mi">3278</span><span class="p">,</span> <span class="mi">3284</span><span class="p">),</span>
+</span><span id="line-0-125"><a id="example-0-125" name="example-0-125" href="#example-0-125"></a>    <span class="p">(</span><span class="mi">3287</span><span class="p">,</span> <span class="mi">3293</span><span class="p">),</span>
+</span><span id="line-0-126"><a id="example-0-126" name="example-0-126" href="#example-0-126"></a>    <span class="p">(</span><span class="mi">3295</span><span class="p">,</span> <span class="mi">3295</span><span class="p">),</span>
+</span><span id="line-0-127"><a id="example-0-127" name="example-0-127" href="#example-0-127"></a>    <span class="p">(</span><span class="mi">3300</span><span class="p">,</span> <span class="mi">3301</span><span class="p">),</span>
+</span><span id="line-0-128"><a id="example-0-128" name="example-0-128" href="#example-0-128"></a>    <span class="p">(</span><span class="mi">3312</span><span class="p">,</span> <span class="mi">3312</span><span class="p">),</span>
+</span><span id="line-0-129"><a id="example-0-129" name="example-0-129" href="#example-0-129"></a>    <span class="p">(</span><span class="mi">3315</span><span class="p">,</span> <span class="mi">3329</span><span class="p">),</span>
+</span><span id="line-0-130"><a id="example-0-130" name="example-0-130" href="#example-0-130"></a>    <span class="p">(</span><span class="mi">3332</span><span class="p">,</span> <span class="mi">3332</span><span class="p">),</span>
+</span><span id="line-0-131"><a id="example-0-131" name="example-0-131" href="#example-0-131"></a>    <span class="p">(</span><span class="mi">3341</span><span class="p">,</span> <span class="mi">3341</span><span class="p">),</span>
+</span><span id="line-0-132"><a id="example-0-132" name="example-0-132" href="#example-0-132"></a>    <span class="p">(</span><span class="mi">3345</span><span class="p">,</span> <span class="mi">3345</span><span class="p">),</span>
+</span><span id="line-0-133"><a id="example-0-133" name="example-0-133" href="#example-0-133"></a>    <span class="p">(</span><span class="mi">3369</span><span class="p">,</span> <span class="mi">3369</span><span class="p">),</span>
+</span><span id="line-0-134"><a id="example-0-134" name="example-0-134" href="#example-0-134"></a>    <span class="p">(</span><span class="mi">3386</span><span class="p">,</span> <span class="mi">3388</span><span class="p">),</span>
+</span><span id="line-0-135"><a id="example-0-135" name="example-0-135" href="#example-0-135"></a>    <span class="p">(</span><span class="mi">3397</span><span class="p">,</span> <span class="mi">3397</span><span class="p">),</span>
+</span><span id="line-0-136"><a id="example-0-136" name="example-0-136" href="#example-0-136"></a>    <span class="p">(</span><span class="mi">3401</span><span class="p">,</span> <span class="mi">3401</span><span class="p">),</span>
+</span><span id="line-0-137"><a id="example-0-137" name="example-0-137" href="#example-0-137"></a>    <span class="p">(</span><span class="mi">3406</span><span class="p">,</span> <span class="mi">3414</span><span class="p">),</span>
+</span><span id="line-0-138"><a id="example-0-138" name="example-0-138" href="#example-0-138"></a>    <span class="p">(</span><span class="mi">3416</span><span class="p">,</span> <span class="mi">3423</span><span class="p">),</span>
+</span><span id="line-0-139"><a id="example-0-139" name="example-0-139" href="#example-0-139"></a>    <span class="p">(</span><span class="mi">3428</span><span class="p">,</span> <span class="mi">3429</span><span class="p">),</span>
+</span><span id="line-0-140"><a id="example-0-140" name="example-0-140" href="#example-0-140"></a>    <span class="p">(</span><span class="mi">3446</span><span class="p">,</span> <span class="mi">3448</span><span class="p">),</span>
+</span><span id="line-0-141"><a id="example-0-141" name="example-0-141" href="#example-0-141"></a>    <span class="p">(</span><span class="mi">3456</span><span class="p">,</span> <span class="mi">3457</span><span class="p">),</span>
+</span><span id="line-0-142"><a id="example-0-142" name="example-0-142" href="#example-0-142"></a>    <span class="p">(</span><span class="mi">3460</span><span class="p">,</span> <span class="mi">3460</span><span class="p">),</span>
+</span><span id="line-0-143"><a id="example-0-143" name="example-0-143" href="#example-0-143"></a>    <span class="p">(</span><span class="mi">3479</span><span class="p">,</span> <span class="mi">3481</span><span class="p">),</span>
+</span><span id="line-0-144"><a id="example-0-144" name="example-0-144" href="#example-0-144"></a>    <span class="p">(</span><span class="mi">3506</span><span class="p">,</span> <span class="mi">3506</span><span class="p">),</span>
+</span><span id="line-0-145"><a id="example-0-145" name="example-0-145" href="#example-0-145"></a>    <span class="p">(</span><span class="mi">3516</span><span class="p">,</span> <span class="mi">3516</span><span class="p">),</span>
+</span><span id="line-0-146"><a id="example-0-146" name="example-0-146" href="#example-0-146"></a>    <span class="p">(</span><span class="mi">3518</span><span class="p">,</span> <span class="mi">3519</span><span class="p">),</span>
+</span><span id="line-0-147"><a id="example-0-147" name="example-0-147" href="#example-0-147"></a>    <span class="p">(</span><span class="mi">3527</span><span class="p">,</span> <span class="mi">3529</span><span class="p">),</span>
+</span><span id="line-0-148"><a id="example-0-148" name="example-0-148" href="#example-0-148"></a>    <span class="p">(</span><span class="mi">3531</span><span class="p">,</span> <span class="mi">3534</span><span class="p">),</span>
+</span><span id="line-0-149"><a id="example-0-149" name="example-0-149" href="#example-0-149"></a>    <span class="p">(</span><span class="mi">3541</span><span class="p">,</span> <span class="mi">3541</span><span class="p">),</span>
+</span><span id="line-0-150"><a id="example-0-150" name="example-0-150" href="#example-0-150"></a>    <span class="p">(</span><span class="mi">3543</span><span class="p">,</span> <span class="mi">3543</span><span class="p">),</span>
+</span><span id="line-0-151"><a id="example-0-151" name="example-0-151" href="#example-0-151"></a>    <span class="p">(</span><span class="mi">3552</span><span class="p">,</span> <span class="mi">3569</span><span class="p">),</span>
+</span><span id="line-0-152"><a id="example-0-152" name="example-0-152" href="#example-0-152"></a>    <span class="p">(</span><span class="mi">3573</span><span class="p">,</span> <span class="mi">3584</span><span class="p">),</span>
+</span><span id="line-0-153"><a id="example-0-153" name="example-0-153" href="#example-0-153"></a>    <span class="p">(</span><span class="mi">3643</span><span class="p">,</span> <span class="mi">3646</span><span class="p">),</span>
+</span><span id="line-0-154"><a id="example-0-154" name="example-0-154" href="#example-0-154"></a>    <span class="p">(</span><span class="mi">3676</span><span class="p">,</span> <span class="mi">3712</span><span class="p">),</span>
+</span><span id="line-0-155"><a id="example-0-155" name="example-0-155" href="#example-0-155"></a>    <span class="p">(</span><span class="mi">3715</span><span class="p">,</span> <span class="mi">3715</span><span class="p">),</span>
+</span><span id="line-0-156"><a id="example-0-156" name="example-0-156" href="#example-0-156"></a>    <span class="p">(</span><span class="mi">3717</span><span class="p">,</span> <span class="mi">3718</span><span class="p">),</span>
+</span><span id="line-0-157"><a id="example-0-157" name="example-0-157" href="#example-0-157"></a>    <span class="p">(</span><span class="mi">3721</span><span class="p">,</span> <span class="mi">3721</span><span class="p">),</span>
+</span><span id="line-0-158"><a id="example-0-158" name="example-0-158" href="#example-0-158"></a>    <span class="p">(</span><span class="mi">3723</span><span class="p">,</span> <span class="mi">3724</span><span class="p">),</span>
+</span><span id="line-0-159"><a id="example-0-159" name="example-0-159" href="#example-0-159"></a>    <span class="p">(</span><span class="mi">3726</span><span class="p">,</span> <span class="mi">3731</span><span class="p">),</span>
+</span><span id="line-0-160"><a id="example-0-160" name="example-0-160" href="#example-0-160"></a>    <span class="p">(</span><span class="mi">3736</span><span class="p">,</span> <span class="mi">3736</span><span class="p">),</span>
+</span><span id="line-0-161"><a id="example-0-161" name="example-0-161" href="#example-0-161"></a>    <span class="p">(</span><span class="mi">3744</span><span class="p">,</span> <span class="mi">3744</span><span class="p">),</span>
+</span><span id="line-0-162"><a id="example-0-162" name="example-0-162" href="#example-0-162"></a>    <span class="p">(</span><span class="mi">3748</span><span class="p">,</span> <span class="mi">3748</span><span class="p">),</span>
+</span><span id="line-0-163"><a id="example-0-163" name="example-0-163" href="#example-0-163"></a>    <span class="p">(</span><span class="mi">3750</span><span class="p">,</span> <span class="mi">3750</span><span class="p">),</span>
+</span><span id="line-0-164"><a id="example-0-164" name="example-0-164" href="#example-0-164"></a>    <span class="p">(</span><span class="mi">3752</span><span class="p">,</span> <span class="mi">3753</span><span class="p">),</span>
+</span><span id="line-0-165"><a id="example-0-165" name="example-0-165" href="#example-0-165"></a>    <span class="p">(</span><span class="mi">3756</span><span class="p">,</span> <span class="mi">3756</span><span class="p">),</span>
+</span><span id="line-0-166"><a id="example-0-166" name="example-0-166" href="#example-0-166"></a>    <span class="p">(</span><span class="mi">3770</span><span class="p">,</span> <span class="mi">3770</span><span class="p">),</span>
+</span><span id="line-0-167"><a id="example-0-167" name="example-0-167" href="#example-0-167"></a>    <span class="p">(</span><span class="mi">3774</span><span class="p">,</span> <span class="mi">3775</span><span class="p">),</span>
+</span><span id="line-0-168"><a id="example-0-168" name="example-0-168" href="#example-0-168"></a>    <span class="p">(</span><span class="mi">3781</span><span class="p">,</span> <span class="mi">3781</span><span class="p">),</span>
+</span><span id="line-0-169"><a id="example-0-169" name="example-0-169" href="#example-0-169"></a>    <span class="p">(</span><span class="mi">3783</span><span class="p">,</span> <span class="mi">3783</span><span class="p">),</span>
+</span><span id="line-0-170"><a id="example-0-170" name="example-0-170" href="#example-0-170"></a>    <span class="p">(</span><span class="mi">3790</span><span class="p">,</span> <span class="mi">3791</span><span class="p">),</span>
+</span><span id="line-0-171"><a id="example-0-171" name="example-0-171" href="#example-0-171"></a>    <span class="p">(</span><span class="mi">3802</span><span class="p">,</span> <span class="mi">3803</span><span class="p">),</span>
+</span><span id="line-0-172"><a id="example-0-172" name="example-0-172" href="#example-0-172"></a>    <span class="p">(</span><span class="mi">3806</span><span class="p">,</span> <span class="mi">3839</span><span class="p">),</span>
+</span><span id="line-0-173"><a id="example-0-173" name="example-0-173" href="#example-0-173"></a>    <span class="p">(</span><span class="mi">3912</span><span class="p">,</span> <span class="mi">3912</span><span class="p">),</span>
+</span><span id="line-0-174"><a id="example-0-174" name="example-0-174" href="#example-0-174"></a>    <span class="p">(</span><span class="mi">3949</span><span class="p">,</span> <span class="mi">3952</span><span class="p">),</span>
+</span><span id="line-0-175"><a id="example-0-175" name="example-0-175" href="#example-0-175"></a>    <span class="p">(</span><span class="mi">3980</span><span class="p">,</span> <span class="mi">3983</span><span class="p">),</span>
+</span><span id="line-0-176"><a id="example-0-176" name="example-0-176" href="#example-0-176"></a>    <span class="p">(</span><span class="mi">3992</span><span class="p">,</span> <span class="mi">3992</span><span class="p">),</span>
+</span><span id="line-0-177"><a id="example-0-177" name="example-0-177" href="#example-0-177"></a>    <span class="p">(</span><span class="mi">4029</span><span class="p">,</span> <span class="mi">4029</span><span class="p">),</span>
+</span><span id="line-0-178"><a id="example-0-178" name="example-0-178" href="#example-0-178"></a>    <span class="p">(</span><span class="mi">4045</span><span class="p">,</span> <span class="mi">4045</span><span class="p">),</span>
+</span><span id="line-0-179"><a id="example-0-179" name="example-0-179" href="#example-0-179"></a>    <span class="p">(</span><span class="mi">4053</span><span class="p">,</span> <span class="mi">4095</span><span class="p">),</span>
+</span><span id="line-0-180"><a id="example-0-180" name="example-0-180" href="#example-0-180"></a>    <span class="p">(</span><span class="mi">4250</span><span class="p">,</span> <span class="mi">4253</span><span class="p">),</span>
+</span><span id="line-0-181"><a id="example-0-181" name="example-0-181" href="#example-0-181"></a>    <span class="p">(</span><span class="mi">4294</span><span class="p">,</span> <span class="mi">4303</span><span class="p">),</span>
+</span><span id="line-0-182"><a id="example-0-182" name="example-0-182" href="#example-0-182"></a>    <span class="p">(</span><span class="mi">4349</span><span class="p">,</span> <span class="mi">4447</span><span class="p">),</span>
+</span><span id="line-0-183"><a id="example-0-183" name="example-0-183" href="#example-0-183"></a>    <span class="p">(</span><span class="mi">4515</span><span class="p">,</span> <span class="mi">4519</span><span class="p">),</span>
+</span><span id="line-0-184"><a id="example-0-184" name="example-0-184" href="#example-0-184"></a>    <span class="p">(</span><span class="mi">4602</span><span class="p">,</span> <span class="mi">4607</span><span class="p">),</span>
+</span><span id="line-0-185"><a id="example-0-185" name="example-0-185" href="#example-0-185"></a>    <span class="p">(</span><span class="mi">4681</span><span class="p">,</span> <span class="mi">4681</span><span class="p">),</span>
+</span><span id="line-0-186"><a id="example-0-186" name="example-0-186" href="#example-0-186"></a>    <span class="p">(</span><span class="mi">4686</span><span class="p">,</span> <span class="mi">4687</span><span class="p">),</span>
+</span><span id="line-0-187"><a id="example-0-187" name="example-0-187" href="#example-0-187"></a>    <span class="p">(</span><span class="mi">4695</span><span class="p">,</span> <span class="mi">4695</span><span class="p">),</span>
+</span><span id="line-0-188"><a id="example-0-188" name="example-0-188" href="#example-0-188"></a>    <span class="p">(</span><span class="mi">4697</span><span class="p">,</span> <span class="mi">4697</span><span class="p">),</span>
+</span><span id="line-0-189"><a id="example-0-189" name="example-0-189" href="#example-0-189"></a>    <span class="p">(</span><span class="mi">4702</span><span class="p">,</span> <span class="mi">4703</span><span class="p">),</span>
+</span><span id="line-0-190"><a id="example-0-190" name="example-0-190" href="#example-0-190"></a>    <span class="p">(</span><span class="mi">4745</span><span class="p">,</span> <span class="mi">4745</span><span class="p">),</span>
+</span><span id="line-0-191"><a id="example-0-191" name="example-0-191" href="#example-0-191"></a>    <span class="p">(</span><span class="mi">4750</span><span class="p">,</span> <span class="mi">4751</span><span class="p">),</span>
+</span><span id="line-0-192"><a id="example-0-192" name="example-0-192" href="#example-0-192"></a>    <span class="p">(</span><span class="mi">4785</span><span class="p">,</span> <span class="mi">4785</span><span class="p">),</span>
+</span><span id="line-0-193"><a id="example-0-193" name="example-0-193" href="#example-0-193"></a>    <span class="p">(</span><span class="mi">4790</span><span class="p">,</span> <span class="mi">4791</span><span class="p">),</span>
+</span><span id="line-0-194"><a id="example-0-194" name="example-0-194" href="#example-0-194"></a>    <span class="p">(</span><span class="mi">4799</span><span class="p">,</span> <span class="mi">4799</span><span class="p">),</span>
+</span><span id="line-0-195"><a id="example-0-195" name="example-0-195" href="#example-0-195"></a>    <span class="p">(</span><span class="mi">4801</span><span class="p">,</span> <span class="mi">4801</span><span class="p">),</span>
+</span><span id="line-0-196"><a id="example-0-196" name="example-0-196" href="#example-0-196"></a>    <span class="p">(</span><span class="mi">4806</span><span class="p">,</span> <span class="mi">4807</span><span class="p">),</span>
+</span><span id="line-0-197"><a id="example-0-197" name="example-0-197" href="#example-0-197"></a>    <span class="p">(</span><span class="mi">4823</span><span class="p">,</span> <span class="mi">4823</span><span class="p">),</span>
+</span><span id="line-0-198"><a id="example-0-198" name="example-0-198" href="#example-0-198"></a>    <span class="p">(</span><span class="mi">4881</span><span class="p">,</span> <span class="mi">4881</span><span class="p">),</span>
+</span><span id="line-0-199"><a id="example-0-199" name="example-0-199" href="#example-0-199"></a>    <span class="p">(</span><span class="mi">4886</span><span class="p">,</span> <span class="mi">4887</span><span class="p">),</span>
+</span><span id="line-0-200"><a id="example-0-200" name="example-0-200" href="#example-0-200"></a>    <span class="p">(</span><span class="mi">4955</span><span class="p">,</span> <span class="mi">4958</span><span class="p">),</span>
+</span><span id="line-0-201"><a id="example-0-201" name="example-0-201" href="#example-0-201"></a>    <span class="p">(</span><span class="mi">4989</span><span class="p">,</span> <span class="mi">4991</span><span class="p">),</span>
+</span><span id="line-0-202"><a id="example-0-202" name="example-0-202" href="#example-0-202"></a>    <span class="p">(</span><span class="mi">5018</span><span class="p">,</span> <span class="mi">5023</span><span class="p">),</span>
+</span><span id="line-0-203"><a id="example-0-203" name="example-0-203" href="#example-0-203"></a>    <span class="p">(</span><span class="mi">5109</span><span class="p">,</span> <span class="mi">5120</span><span class="p">),</span>
+</span><span id="line-0-204"><a id="example-0-204" name="example-0-204" href="#example-0-204"></a>    <span class="p">(</span><span class="mi">5751</span><span class="p">,</span> <span class="mi">5759</span><span class="p">),</span>
+</span><span id="line-0-205"><a id="example-0-205" name="example-0-205" href="#example-0-205"></a>    <span class="p">(</span><span class="mi">5789</span><span class="p">,</span> <span class="mi">5791</span><span class="p">),</span>
+</span><span id="line-0-206"><a id="example-0-206" name="example-0-206" href="#example-0-206"></a>    <span class="p">(</span><span class="mi">5873</span><span class="p">,</span> <span class="mi">5887</span><span class="p">),</span>
+</span><span id="line-0-207"><a id="example-0-207" name="example-0-207" href="#example-0-207"></a>    <span class="p">(</span><span class="mi">5901</span><span class="p">,</span> <span class="mi">5901</span><span class="p">),</span>
+</span><span id="line-0-208"><a id="example-0-208" name="example-0-208" href="#example-0-208"></a>    <span class="p">(</span><span class="mi">5909</span><span class="p">,</span> <span class="mi">5919</span><span class="p">),</span>
+</span><span id="line-0-209"><a id="example-0-209" name="example-0-209" href="#example-0-209"></a>    <span class="p">(</span><span class="mi">5943</span><span class="p">,</span> <span class="mi">5951</span><span class="p">),</span>
+</span><span id="line-0-210"><a id="example-0-210" name="example-0-210" href="#example-0-210"></a>    <span class="p">(</span><span class="mi">5972</span><span class="p">,</span> <span class="mi">5983</span><span class="p">),</span>
+</span><span id="line-0-211"><a id="example-0-211" name="example-0-211" href="#example-0-211"></a>    <span class="p">(</span><span class="mi">5997</span><span class="p">,</span> <span class="mi">5997</span><span class="p">),</span>
+</span><span id="line-0-212"><a id="example-0-212" name="example-0-212" href="#example-0-212"></a>    <span class="p">(</span><span class="mi">6001</span><span class="p">,</span> <span class="mi">6001</span><span class="p">),</span>
+</span><span id="line-0-213"><a id="example-0-213" name="example-0-213" href="#example-0-213"></a>    <span class="p">(</span><span class="mi">6004</span><span class="p">,</span> <span class="mi">6015</span><span class="p">),</span>
+</span><span id="line-0-214"><a id="example-0-214" name="example-0-214" href="#example-0-214"></a>    <span class="p">(</span><span class="mi">6110</span><span class="p">,</span> <span class="mi">6111</span><span class="p">),</span>
+</span><span id="line-0-215"><a id="example-0-215" name="example-0-215" href="#example-0-215"></a>    <span class="p">(</span><span class="mi">6122</span><span class="p">,</span> <span class="mi">6127</span><span class="p">),</span>
+</span><span id="line-0-216"><a id="example-0-216" name="example-0-216" href="#example-0-216"></a>    <span class="p">(</span><span class="mi">6138</span><span class="p">,</span> <span class="mi">6143</span><span class="p">),</span>
+</span><span id="line-0-217"><a id="example-0-217" name="example-0-217" href="#example-0-217"></a>    <span class="p">(</span><span class="mi">6159</span><span class="p">,</span> <span class="mi">6159</span><span class="p">),</span>
+</span><span id="line-0-218"><a id="example-0-218" name="example-0-218" href="#example-0-218"></a>    <span class="p">(</span><span class="mi">6170</span><span class="p">,</span> <span class="mi">6175</span><span class="p">),</span>
+</span><span id="line-0-219"><a id="example-0-219" name="example-0-219" href="#example-0-219"></a>    <span class="p">(</span><span class="mi">6264</span><span class="p">,</span> <span class="mi">6271</span><span class="p">),</span>
+</span><span id="line-0-220"><a id="example-0-220" name="example-0-220" href="#example-0-220"></a>    <span class="p">(</span><span class="mi">6315</span><span class="p">,</span> <span class="mi">6399</span><span class="p">),</span>
+</span><span id="line-0-221"><a id="example-0-221" name="example-0-221" href="#example-0-221"></a>    <span class="p">(</span><span class="mi">6429</span><span class="p">,</span> <span class="mi">6431</span><span class="p">),</span>
+</span><span id="line-0-222"><a id="example-0-222" name="example-0-222" href="#example-0-222"></a>    <span class="p">(</span><span class="mi">6444</span><span class="p">,</span> <span class="mi">6447</span><span class="p">),</span>
+</span><span id="line-0-223"><a id="example-0-223" name="example-0-223" href="#example-0-223"></a>    <span class="p">(</span><span class="mi">6460</span><span class="p">,</span> <span class="mi">6463</span><span class="p">),</span>
+</span><span id="line-0-224"><a id="example-0-224" name="example-0-224" href="#example-0-224"></a>    <span class="p">(</span><span class="mi">6465</span><span class="p">,</span> <span class="mi">6467</span><span class="p">),</span>
+</span><span id="line-0-225"><a id="example-0-225" name="example-0-225" href="#example-0-225"></a>    <span class="p">(</span><span class="mi">6510</span><span class="p">,</span> <span class="mi">6511</span><span class="p">),</span>
+</span><span id="line-0-226"><a id="example-0-226" name="example-0-226" href="#example-0-226"></a>    <span class="p">(</span><span class="mi">6517</span><span class="p">,</span> <span class="mi">6527</span><span class="p">),</span>
+</span><span id="line-0-227"><a id="example-0-227" name="example-0-227" href="#example-0-227"></a>    <span class="p">(</span><span class="mi">6570</span><span class="p">,</span> <span class="mi">6575</span><span class="p">),</span>
+</span><span id="line-0-228"><a id="example-0-228" name="example-0-228" href="#example-0-228"></a>    <span class="p">(</span><span class="mi">6602</span><span class="p">,</span> <span class="mi">6607</span><span class="p">),</span>
+</span><span id="line-0-229"><a id="example-0-229" name="example-0-229" href="#example-0-229"></a>    <span class="p">(</span><span class="mi">6618</span><span class="p">,</span> <span class="mi">6621</span><span class="p">),</span>
+</span><span id="line-0-230"><a id="example-0-230" name="example-0-230" href="#example-0-230"></a>    <span class="p">(</span><span class="mi">6684</span><span class="p">,</span> <span class="mi">6685</span><span class="p">),</span>
+</span><span id="line-0-231"><a id="example-0-231" name="example-0-231" href="#example-0-231"></a>    <span class="p">(</span><span class="mi">6688</span><span class="p">,</span> <span class="mi">6911</span><span class="p">),</span>
+</span><span id="line-0-232"><a id="example-0-232" name="example-0-232" href="#example-0-232"></a>    <span class="p">(</span><span class="mi">6988</span><span class="p">,</span> <span class="mi">6991</span><span class="p">),</span>
+</span><span id="line-0-233"><a id="example-0-233" name="example-0-233" href="#example-0-233"></a>    <span class="p">(</span><span class="mi">7037</span><span class="p">,</span> <span class="mi">7039</span><span class="p">),</span>
+</span><span id="line-0-234"><a id="example-0-234" name="example-0-234" href="#example-0-234"></a>    <span class="p">(</span><span class="mi">7083</span><span class="p">,</span> <span class="mi">7085</span><span class="p">),</span>
+</span><span id="line-0-235"><a id="example-0-235" name="example-0-235" href="#example-0-235"></a>    <span class="p">(</span><span class="mi">7098</span><span class="p">,</span> <span class="mi">7167</span><span class="p">),</span>
+</span><span id="line-0-236"><a id="example-0-236" name="example-0-236" href="#example-0-236"></a>    <span class="p">(</span><span class="mi">7224</span><span class="p">,</span> <span class="mi">7226</span><span class="p">),</span>
+</span><span id="line-0-237"><a id="example-0-237" name="example-0-237" href="#example-0-237"></a>    <span class="p">(</span><span class="mi">7242</span><span class="p">,</span> <span class="mi">7244</span><span class="p">),</span>
+</span><span id="line-0-238"><a id="example-0-238" name="example-0-238" href="#example-0-238"></a>    <span class="p">(</span><span class="mi">7296</span><span class="p">,</span> <span class="mi">7423</span><span class="p">),</span>
+</span><span id="line-0-239"><a id="example-0-239" name="example-0-239" href="#example-0-239"></a>    <span class="p">(</span><span class="mi">7655</span><span class="p">,</span> <span class="mi">7677</span><span class="p">),</span>
+</span><span id="line-0-240"><a id="example-0-240" name="example-0-240" href="#example-0-240"></a>    <span class="p">(</span><span class="mi">7958</span><span class="p">,</span> <span class="mi">7959</span><span class="p">),</span>
+</span><span id="line-0-241"><a id="example-0-241" name="example-0-241" href="#example-0-241"></a>    <span class="p">(</span><span class="mi">7966</span><span class="p">,</span> <span class="mi">7967</span><span class="p">),</span>
+</span><span id="line-0-242"><a id="example-0-242" name="example-0-242" href="#example-0-242"></a>    <span class="p">(</span><span class="mi">8006</span><span class="p">,</span> <span class="mi">8007</span><span class="p">),</span>
+</span><span id="line-0-243"><a id="example-0-243" name="example-0-243" href="#example-0-243"></a>    <span class="p">(</span><span class="mi">8014</span><span class="p">,</span> <span class="mi">8015</span><span class="p">),</span>
+</span><span id="line-0-244"><a id="example-0-244" name="example-0-244" href="#example-0-244"></a>    <span class="p">(</span><span class="mi">8024</span><span class="p">,</span> <span class="mi">8024</span><span class="p">),</span>
+</span><span id="line-0-245"><a id="example-0-245" name="example-0-245" href="#example-0-245"></a>    <span class="p">(</span><span class="mi">8026</span><span class="p">,</span> <span class="mi">8026</span><span class="p">),</span>
+</span><span id="line-0-246"><a id="example-0-246" name="example-0-246" href="#example-0-246"></a>    <span class="p">(</span><span class="mi">8028</span><span class="p">,</span> <span class="mi">8028</span><span class="p">),</span>
+</span><span id="line-0-247"><a id="example-0-247" name="example-0-247" href="#example-0-247"></a>    <span class="p">(</span><span class="mi">8030</span><span class="p">,</span> <span class="mi">8030</span><span class="p">),</span>
+</span><span id="line-0-248"><a id="example-0-248" name="example-0-248" href="#example-0-248"></a>    <span class="p">(</span><span class="mi">8062</span><span class="p">,</span> <span class="mi">8063</span><span class="p">),</span>
+</span><span id="line-0-249"><a id="example-0-249" name="example-0-249" href="#example-0-249"></a>    <span class="p">(</span><span class="mi">8117</span><span class="p">,</span> <span class="mi">8117</span><span class="p">),</span>
+</span><span id="line-0-250"><a id="example-0-250" name="example-0-250" href="#example-0-250"></a>    <span class="p">(</span><span class="mi">8133</span><span class="p">,</span> <span class="mi">8133</span><span class="p">),</span>
+</span><span id="line-0-251"><a id="example-0-251" name="example-0-251" href="#example-0-251"></a>    <span class="p">(</span><span class="mi">8148</span><span class="p">,</span> <span class="mi">8149</span><span class="p">),</span>
+</span><span id="line-0-252"><a id="example-0-252" name="example-0-252" href="#example-0-252"></a>    <span class="p">(</span><span class="mi">8156</span><span class="p">,</span> <span class="mi">8156</span><span class="p">),</span>
+</span><span id="line-0-253"><a id="example-0-253" name="example-0-253" href="#example-0-253"></a>    <span class="p">(</span><span class="mi">8176</span><span class="p">,</span> <span class="mi">8177</span><span class="p">),</span>
+</span><span id="line-0-254"><a id="example-0-254" name="example-0-254" href="#example-0-254"></a>    <span class="p">(</span><span class="mi">8181</span><span class="p">,</span> <span class="mi">8181</span><span class="p">),</span>
+</span><span id="line-0-255"><a id="example-0-255" name="example-0-255" href="#example-0-255"></a>    <span class="p">(</span><span class="mi">8191</span><span class="p">,</span> <span class="mi">8191</span><span class="p">),</span>
+</span><span id="line-0-256"><a id="example-0-256" name="example-0-256" href="#example-0-256"></a>    <span class="p">(</span><span class="mi">8293</span><span class="p">,</span> <span class="mi">8297</span><span class="p">),</span>
+</span><span id="line-0-257"><a id="example-0-257" name="example-0-257" href="#example-0-257"></a>    <span class="p">(</span><span class="mi">8306</span><span class="p">,</span> <span class="mi">8307</span><span class="p">),</span>
+</span><span id="line-0-258"><a id="example-0-258" name="example-0-258" href="#example-0-258"></a>    <span class="p">(</span><span class="mi">8335</span><span class="p">,</span> <span class="mi">8335</span><span class="p">),</span>
+</span><span id="line-0-259"><a id="example-0-259" name="example-0-259" href="#example-0-259"></a>    <span class="p">(</span><span class="mi">8341</span><span class="p">,</span> <span class="mi">8351</span><span class="p">),</span>
+</span><span id="line-0-260"><a id="example-0-260" name="example-0-260" href="#example-0-260"></a>    <span class="p">(</span><span class="mi">8374</span><span class="p">,</span> <span class="mi">8399</span><span class="p">),</span>
+</span><span id="line-0-261"><a id="example-0-261" name="example-0-261" href="#example-0-261"></a>    <span class="p">(</span><span class="mi">8433</span><span class="p">,</span> <span class="mi">8447</span><span class="p">),</span>
+</span><span id="line-0-262"><a id="example-0-262" name="example-0-262" href="#example-0-262"></a>    <span class="p">(</span><span class="mi">8528</span><span class="p">,</span> <span class="mi">8530</span><span class="p">),</span>
+</span><span id="line-0-263"><a id="example-0-263" name="example-0-263" href="#example-0-263"></a>    <span class="p">(</span><span class="mi">8585</span><span class="p">,</span> <span class="mi">8591</span><span class="p">),</span>
+</span><span id="line-0-264"><a id="example-0-264" name="example-0-264" href="#example-0-264"></a>    <span class="p">(</span><span class="mi">9001</span><span class="p">,</span> <span class="mi">9002</span><span class="p">),</span>
+</span><span id="line-0-265"><a id="example-0-265" name="example-0-265" href="#example-0-265"></a>    <span class="p">(</span><span class="mi">9192</span><span class="p">,</span> <span class="mi">9215</span><span class="p">),</span>
+</span><span id="line-0-266"><a id="example-0-266" name="example-0-266" href="#example-0-266"></a>    <span class="p">(</span><span class="mi">9255</span><span class="p">,</span> <span class="mi">9279</span><span class="p">),</span>
+</span><span id="line-0-267"><a id="example-0-267" name="example-0-267" href="#example-0-267"></a>    <span class="p">(</span><span class="mi">9291</span><span class="p">,</span> <span class="mi">9311</span><span class="p">),</span>
+</span><span id="line-0-268"><a id="example-0-268" name="example-0-268" href="#example-0-268"></a>    <span class="p">(</span><span class="mi">9886</span><span class="p">,</span> <span class="mi">9887</span><span class="p">),</span>
+</span><span id="line-0-269"><a id="example-0-269" name="example-0-269" href="#example-0-269"></a>    <span class="p">(</span><span class="mi">9917</span><span class="p">,</span> <span class="mi">9919</span><span class="p">),</span>
+</span><span id="line-0-270"><a id="example-0-270" name="example-0-270" href="#example-0-270"></a>    <span class="p">(</span><span class="mi">9924</span><span class="p">,</span> <span class="mi">9984</span><span class="p">),</span>
+</span><span id="line-0-271"><a id="example-0-271" name="example-0-271" href="#example-0-271"></a>    <span class="p">(</span><span class="mi">9989</span><span class="p">,</span> <span class="mi">9989</span><span class="p">),</span>
+</span><span id="line-0-272"><a id="example-0-272" name="example-0-272" href="#example-0-272"></a>    <span class="p">(</span><span class="mi">9994</span><span class="p">,</span> <span class="mi">9995</span><span class="p">),</span>
+</span><span id="line-0-273"><a id="example-0-273" name="example-0-273" href="#example-0-273"></a>    <span class="p">(</span><span class="mi">10024</span><span class="p">,</span> <span class="mi">10024</span><span class="p">),</span>
+</span><span id="line-0-274"><a id="example-0-274" name="example-0-274" href="#example-0-274"></a>    <span class="p">(</span><span class="mi">10060</span><span class="p">,</span> <span class="mi">10060</span><span class="p">),</span>
+</span><span id="line-0-275"><a id="example-0-275" name="example-0-275" href="#example-0-275"></a>    <span class="p">(</span><span class="mi">10062</span><span class="p">,</span> <span class="mi">10062</span><span class="p">),</span>
+</span><span id="line-0-276"><a id="example-0-276" name="example-0-276" href="#example-0-276"></a>    <span class="p">(</span><span class="mi">10067</span><span class="p">,</span> <span class="mi">10069</span><span class="p">),</span>
+</span><span id="line-0-277"><a id="example-0-277" name="example-0-277" href="#example-0-277"></a>    <span class="p">(</span><span class="mi">10071</span><span class="p">,</span> <span class="mi">10071</span><span class="p">),</span>
+</span><span id="line-0-278"><a id="example-0-278" name="example-0-278" href="#example-0-278"></a>    <span class="p">(</span><span class="mi">10079</span><span class="p">,</span> <span class="mi">10080</span><span class="p">),</span>
+</span><span id="line-0-279"><a id="example-0-279" name="example-0-279" href="#example-0-279"></a>    <span class="p">(</span><span class="mi">10133</span><span class="p">,</span> <span class="mi">10135</span><span class="p">),</span>
+</span><span id="line-0-280"><a id="example-0-280" name="example-0-280" href="#example-0-280"></a>    <span class="p">(</span><span class="mi">10160</span><span class="p">,</span> <span class="mi">10160</span><span class="p">),</span>
+</span><span id="line-0-281"><a id="example-0-281" name="example-0-281" href="#example-0-281"></a>    <span class="p">(</span><span class="mi">10175</span><span class="p">,</span> <span class="mi">10175</span><span class="p">),</span>
+</span><span id="line-0-282"><a id="example-0-282" name="example-0-282" href="#example-0-282"></a>    <span class="p">(</span><span class="mi">10187</span><span class="p">,</span> <span class="mi">10187</span><span class="p">),</span>
+</span><span id="line-0-283"><a id="example-0-283" name="example-0-283" href="#example-0-283"></a>    <span class="p">(</span><span class="mi">10189</span><span class="p">,</span> <span class="mi">10191</span><span class="p">),</span>
+</span><span id="line-0-284"><a id="example-0-284" name="example-0-284" href="#example-0-284"></a>    <span class="p">(</span><span class="mi">11085</span><span class="p">,</span> <span class="mi">11087</span><span class="p">),</span>
+</span><span id="line-0-285"><a id="example-0-285" name="example-0-285" href="#example-0-285"></a>    <span class="p">(</span><span class="mi">11093</span><span class="p">,</span> <span class="mi">11263</span><span class="p">),</span>
+</span><span id="line-0-286"><a id="example-0-286" name="example-0-286" href="#example-0-286"></a>    <span class="p">(</span><span class="mi">11311</span><span class="p">,</span> <span class="mi">11311</span><span class="p">),</span>
+</span><span id="line-0-287"><a id="example-0-287" name="example-0-287" href="#example-0-287"></a>    <span class="p">(</span><span class="mi">11359</span><span class="p">,</span> <span class="mi">11359</span><span class="p">),</span>
+</span><span id="line-0-288"><a id="example-0-288" name="example-0-288" href="#example-0-288"></a>    <span class="p">(</span><span class="mi">11376</span><span class="p">,</span> <span class="mi">11376</span><span class="p">),</span>
+</span><span id="line-0-289"><a id="example-0-289" name="example-0-289" href="#example-0-289"></a>    <span class="p">(</span><span class="mi">11390</span><span class="p">,</span> <span class="mi">11391</span><span class="p">),</span>
+</span><span id="line-0-290"><a id="example-0-290" name="example-0-290" href="#example-0-290"></a>    <span class="p">(</span><span class="mi">11499</span><span class="p">,</span> <span class="mi">11512</span><span class="p">),</span>
+</span><span id="line-0-291"><a id="example-0-291" name="example-0-291" href="#example-0-291"></a>    <span class="p">(</span><span class="mi">11558</span><span class="p">,</span> <span class="mi">11567</span><span class="p">),</span>
+</span><span id="line-0-292"><a id="example-0-292" name="example-0-292" href="#example-0-292"></a>    <span class="p">(</span><span class="mi">11622</span><span class="p">,</span> <span class="mi">11630</span><span class="p">),</span>
+</span><span id="line-0-293"><a id="example-0-293" name="example-0-293" href="#example-0-293"></a>    <span class="p">(</span><span class="mi">11632</span><span class="p">,</span> <span class="mi">11647</span><span class="p">),</span>
+</span><span id="line-0-294"><a id="example-0-294" name="example-0-294" href="#example-0-294"></a>    <span class="p">(</span><span class="mi">11671</span><span class="p">,</span> <span class="mi">11679</span><span class="p">),</span>
+</span><span id="line-0-295"><a id="example-0-295" name="example-0-295" href="#example-0-295"></a>    <span class="p">(</span><span class="mi">11687</span><span class="p">,</span> <span class="mi">11687</span><span class="p">),</span>
+</span><span id="line-0-296"><a id="example-0-296" name="example-0-296" href="#example-0-296"></a>    <span class="p">(</span><span class="mi">11695</span><span class="p">,</span> <span class="mi">11695</span><span class="p">),</span>
+</span><span id="line-0-297"><a id="example-0-297" name="example-0-297" href="#example-0-297"></a>    <span class="p">(</span><span class="mi">11703</span><span class="p">,</span> <span class="mi">11703</span><span class="p">),</span>
+</span><span id="line-0-298"><a id="example-0-298" name="example-0-298" href="#example-0-298"></a>    <span class="p">(</span><span class="mi">11711</span><span class="p">,</span> <span class="mi">11711</span><span class="p">),</span>
+</span><span id="line-0-299"><a id="example-0-299" name="example-0-299" href="#example-0-299"></a>    <span class="p">(</span><span class="mi">11719</span><span class="p">,</span> <span class="mi">11719</span><span class="p">),</span>
+</span><span id="line-0-300"><a id="example-0-300" name="example-0-300" href="#example-0-300"></a>    <span class="p">(</span><span class="mi">11727</span><span class="p">,</span> <span class="mi">11727</span><span class="p">),</span>
+</span><span id="line-0-301"><a id="example-0-301" name="example-0-301" href="#example-0-301"></a>    <span class="p">(</span><span class="mi">11735</span><span class="p">,</span> <span class="mi">11735</span><span class="p">),</span>
+</span><span id="line-0-302"><a id="example-0-302" name="example-0-302" href="#example-0-302"></a>    <span class="p">(</span><span class="mi">11743</span><span class="p">,</span> <span class="mi">11743</span><span class="p">),</span>
+</span><span id="line-0-303"><a id="example-0-303" name="example-0-303" href="#example-0-303"></a>    <span class="p">(</span><span class="mi">11825</span><span class="p">,</span> <span class="mi">12350</span><span class="p">),</span>
+</span><span id="line-0-304"><a id="example-0-304" name="example-0-304" href="#example-0-304"></a>    <span class="p">(</span><span class="mi">12352</span><span class="p">,</span> <span class="mi">19903</span><span class="p">),</span>
+</span><span id="line-0-305"><a id="example-0-305" name="example-0-305" href="#example-0-305"></a>    <span class="p">(</span><span class="mi">19968</span><span class="p">,</span> <span class="mi">42239</span><span class="p">),</span>
+</span><span id="line-0-306"><a id="example-0-306" name="example-0-306" href="#example-0-306"></a>    <span class="p">(</span><span class="mi">42540</span><span class="p">,</span> <span class="mi">42559</span><span class="p">),</span>
+</span><span id="line-0-307"><a id="example-0-307" name="example-0-307" href="#example-0-307"></a>    <span class="p">(</span><span class="mi">42592</span><span class="p">,</span> <span class="mi">42593</span><span class="p">),</span>
+</span><span id="line-0-308"><a id="example-0-308" name="example-0-308" href="#example-0-308"></a>    <span class="p">(</span><span class="mi">42612</span><span class="p">,</span> <span class="mi">42619</span><span class="p">),</span>
+</span><span id="line-0-309"><a id="example-0-309" name="example-0-309" href="#example-0-309"></a>    <span class="p">(</span><span class="mi">42648</span><span class="p">,</span> <span class="mi">42751</span><span class="p">),</span>
+</span><span id="line-0-310"><a id="example-0-310" name="example-0-310" href="#example-0-310"></a>    <span class="p">(</span><span class="mi">42893</span><span class="p">,</span> <span class="mi">43002</span><span class="p">),</span>
+</span><span id="line-0-311"><a id="example-0-311" name="example-0-311" href="#example-0-311"></a>    <span class="p">(</span><span class="mi">43052</span><span class="p">,</span> <span class="mi">43071</span><span class="p">),</span>
+</span><span id="line-0-312"><a id="example-0-312" name="example-0-312" href="#example-0-312"></a>    <span class="p">(</span><span class="mi">43128</span><span class="p">,</span> <span class="mi">43135</span><span class="p">),</span>
+</span><span id="line-0-313"><a id="example-0-313" name="example-0-313" href="#example-0-313"></a>    <span class="p">(</span><span class="mi">43205</span><span class="p">,</span> <span class="mi">43213</span><span class="p">),</span>
+</span><span id="line-0-314"><a id="example-0-314" name="example-0-314" href="#example-0-314"></a>    <span class="p">(</span><span class="mi">43226</span><span class="p">,</span> <span class="mi">43263</span><span class="p">),</span>
+</span><span id="line-0-315"><a id="example-0-315" name="example-0-315" href="#example-0-315"></a>    <span class="p">(</span><span class="mi">43348</span><span class="p">,</span> <span class="mi">43358</span><span class="p">),</span>
+</span><span id="line-0-316"><a id="example-0-316" name="example-0-316" href="#example-0-316"></a>    <span class="p">(</span><span class="mi">43360</span><span class="p">,</span> <span class="mi">43519</span><span class="p">),</span>
+</span><span id="line-0-317"><a id="example-0-317" name="example-0-317" href="#example-0-317"></a>    <span class="p">(</span><span class="mi">43575</span><span class="p">,</span> <span class="mi">43583</span><span class="p">),</span>
+</span><span id="line-0-318"><a id="example-0-318" name="example-0-318" href="#example-0-318"></a>    <span class="p">(</span><span class="mi">43598</span><span class="p">,</span> <span class="mi">43599</span><span class="p">),</span>
+</span><span id="line-0-319"><a id="example-0-319" name="example-0-319" href="#example-0-319"></a>    <span class="p">(</span><span class="mi">43610</span><span class="p">,</span> <span class="mi">43611</span><span class="p">),</span>
+</span><span id="line-0-320"><a id="example-0-320" name="example-0-320" href="#example-0-320"></a>    <span class="p">(</span><span class="mi">43616</span><span class="p">,</span> <span class="mi">55295</span><span class="p">),</span>
+</span><span id="line-0-321"><a id="example-0-321" name="example-0-321" href="#example-0-321"></a>    <span class="p">(</span><span class="mi">63744</span><span class="p">,</span> <span class="mi">64255</span><span class="p">),</span>
+</span><span id="line-0-322"><a id="example-0-322" name="example-0-322" href="#example-0-322"></a>    <span class="p">(</span><span class="mi">64263</span><span class="p">,</span> <span class="mi">64274</span><span class="p">),</span>
+</span><span id="line-0-323"><a id="example-0-323" name="example-0-323" href="#example-0-323"></a>    <span class="p">(</span><span class="mi">64280</span><span class="p">,</span> <span class="mi">64284</span><span class="p">),</span>
+</span><span id="line-0-324"><a id="example-0-324" name="example-0-324" href="#example-0-324"></a>    <span class="p">(</span><span class="mi">64311</span><span class="p">,</span> <span class="mi">64311</span><span class="p">),</span>
+</span><span id="line-0-325"><a id="example-0-325" name="example-0-325" href="#example-0-325"></a>    <span class="p">(</span><span class="mi">64317</span><span class="p">,</span> <span class="mi">64317</span><span class="p">),</span>
+</span><span id="line-0-326"><a id="example-0-326" name="example-0-326" href="#example-0-326"></a>    <span class="p">(</span><span class="mi">64319</span><span class="p">,</span> <span class="mi">64319</span><span class="p">),</span>
+</span><span id="line-0-327"><a id="example-0-327" name="example-0-327" href="#example-0-327"></a>    <span class="p">(</span><span class="mi">64322</span><span class="p">,</span> <span class="mi">64322</span><span class="p">),</span>
+</span><span id="line-0-328"><a id="example-0-328" name="example-0-328" href="#example-0-328"></a>    <span class="p">(</span><span class="mi">64325</span><span class="p">,</span> <span class="mi">64325</span><span class="p">),</span>
+</span><span id="line-0-329"><a id="example-0-329" name="example-0-329" href="#example-0-329"></a>    <span class="p">(</span><span class="mi">64434</span><span class="p">,</span> <span class="mi">64466</span><span class="p">),</span>
+</span><span id="line-0-330"><a id="example-0-330" name="example-0-330" href="#example-0-330"></a>    <span class="p">(</span><span class="mi">64832</span><span class="p">,</span> <span class="mi">64847</span><span class="p">),</span>
+</span><span id="line-0-331"><a id="example-0-331" name="example-0-331" href="#example-0-331"></a>    <span class="p">(</span><span class="mi">64912</span><span class="p">,</span> <span class="mi">64913</span><span class="p">),</span>
+</span><span id="line-0-332"><a id="example-0-332" name="example-0-332" href="#example-0-332"></a>    <span class="p">(</span><span class="mi">64968</span><span class="p">,</span> <span class="mi">65007</span><span class="p">),</span>
+</span><span id="line-0-333"><a id="example-0-333" name="example-0-333" href="#example-0-333"></a>    <span class="p">(</span><span class="mi">65022</span><span class="p">,</span> <span class="mi">65023</span><span class="p">),</span>
+</span><span id="line-0-334"><a id="example-0-334" name="example-0-334" href="#example-0-334"></a>    <span class="p">(</span><span class="mi">65040</span><span class="p">,</span> <span class="mi">65055</span><span class="p">),</span>
+</span><span id="line-0-335"><a id="example-0-335" name="example-0-335" href="#example-0-335"></a>    <span class="p">(</span><span class="mi">65063</span><span class="p">,</span> <span class="mi">65135</span><span class="p">),</span>
+</span><span id="line-0-336"><a id="example-0-336" name="example-0-336" href="#example-0-336"></a>    <span class="p">(</span><span class="mi">65141</span><span class="p">,</span> <span class="mi">65141</span><span class="p">),</span>
+</span><span id="line-0-337"><a id="example-0-337" name="example-0-337" href="#example-0-337"></a>    <span class="p">(</span><span class="mi">65277</span><span class="p">,</span> <span class="mi">65278</span><span class="p">),</span>
+</span><span id="line-0-338"><a id="example-0-338" name="example-0-338" href="#example-0-338"></a>    <span class="p">(</span><span class="mi">65280</span><span class="p">,</span> <span class="mi">65376</span><span class="p">),</span>
+</span><span id="line-0-339"><a id="example-0-339" name="example-0-339" href="#example-0-339"></a>    <span class="p">(</span><span class="mi">65471</span><span class="p">,</span> <span class="mi">65473</span><span class="p">),</span>
+</span><span id="line-0-340"><a id="example-0-340" name="example-0-340" href="#example-0-340"></a>    <span class="p">(</span><span class="mi">65480</span><span class="p">,</span> <span class="mi">65481</span><span class="p">),</span>
+</span><span id="line-0-341"><a id="example-0-341" name="example-0-341" href="#example-0-341"></a>    <span class="p">(</span><span class="mi">65488</span><span class="p">,</span> <span class="mi">65489</span><span class="p">),</span>
+</span><span id="line-0-342"><a id="example-0-342" name="example-0-342" href="#example-0-342"></a>    <span class="p">(</span><span class="mi">65496</span><span class="p">,</span> <span class="mi">65497</span><span class="p">),</span>
+</span><span id="line-0-343"><a id="example-0-343" name="example-0-343" href="#example-0-343"></a>    <span class="p">(</span><span class="mi">65501</span><span class="p">,</span> <span class="mi">65511</span><span class="p">),</span>
+</span><span id="line-0-344"><a id="example-0-344" name="example-0-344" href="#example-0-344"></a>    <span class="p">(</span><span class="mi">65519</span><span class="p">,</span> <span class="mi">65528</span><span class="p">),</span>
+</span><span id="line-0-345"><a id="example-0-345" name="example-0-345" href="#example-0-345"></a>    <span class="p">(</span><span class="mi">65534</span><span class="p">,</span> <span class="mi">65535</span><span class="p">),</span>
+</span><span id="line-0-346"><a id="example-0-346" name="example-0-346" href="#example-0-346"></a><span class="p">]</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
 
 
 

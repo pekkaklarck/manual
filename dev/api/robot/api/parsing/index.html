@@ -10675,127 +10675,132 @@
 <p>The publicly exposed parsing entry points are the following:</p>
 <ul>
 <li>
-<p>:func:<code>~.lexer.lexer.get_tokens</code>,
-  :func:<code>~.lexer.lexer.get_resource_tokens</code>, and
-  :func:<code>~.lexer.lexer.get_init_tokens</code>
-  functions for <code>parsing data to tokens</code>_.</p>
+<p><a class="autorefs autorefs-internal" title="            get_tokens" href="../../parsing/lexer/lexer/#robot.parsing.lexer.lexer.get_tokens">get_tokens</a>,
+  <a class="autorefs autorefs-internal" title="            get_resource_tokens" href="../../parsing/lexer/lexer/#robot.parsing.lexer.lexer.get_resource_tokens">get_resource_tokens</a>, and
+  <a class="autorefs autorefs-internal" title="            get_init_tokens" href="../../parsing/lexer/lexer/#robot.parsing.lexer.lexer.get_init_tokens">get_init_tokens</a>
+  functions for <a class="autorefs autorefs-internal" title="Parsing data to tokens" href="#robot.api.parsing--parsing-data-to-tokens">parsing data to tokens</a>.</p>
 </li>
 <li>
-<p>:class:<code>~.lexer.tokens.Token</code> class that contains all token types as
+<p><a class="autorefs autorefs-internal" title="            Token" href="../../parsing/lexer/tokens/#robot.parsing.lexer.tokens.Token">Token</a> class that contains all token types as
   class attributes.</p>
 </li>
 <li>
-<p>:func:<code>~.parser.parser.get_model</code>,
-  :func:<code>~.parser.parser.get_resource_model</code>, and
-  :func:<code>~.parser.parser.get_init_model</code>
-  functions for <code>parsing data to model</code>_ represented as
+<p><a class="autorefs autorefs-internal" title="            get_model" href="../../parsing/parser/parser/#robot.parsing.parser.parser.get_model">get_model</a>,
+  <a class="autorefs autorefs-internal" title="            get_resource_model" href="../../parsing/parser/parser/#robot.parsing.parser.parser.get_resource_model">get_resource_model</a>, and
+  <a class="autorefs autorefs-internal" title="            get_init_model" href="../../parsing/parser/parser/#robot.parsing.parser.parser.get_init_model">get_init_model</a>
+  functions for <a class="autorefs autorefs-internal" title="Parsing data to model" href="#robot.api.parsing--parsing-data-to-model">parsing data to model</a> represented as
   an abstract syntax tree (AST).</p>
 </li>
 <li>
-<p><code>Model objects</code>_ used by the AST model.</p>
+<p><a class="autorefs autorefs-internal" href="#robot.api.parsing--model-objects">Model objects</a> used by the AST model.</p>
 </li>
 <li>
-<p>:class:<code>~robot.parsing.model.visitor.ModelVisitor</code>
-  to ease <code>inspecting model</code>_ and <code>modifying data</code>_.</p>
+<p><a class="autorefs autorefs-internal" title="            ModelVisitor" href="../../parsing/model/visitor/#robot.parsing.model.visitor.ModelVisitor">ModelVisitor</a>
+  to ease <a class="autorefs autorefs-internal" title="Inspecting model" href="#robot.api.parsing--inspecting-model">inspecting model</a> and <a class="autorefs autorefs-internal" title="Modifying data" href="#robot.api.parsing--modifying-data">modifying data</a>.</p>
 </li>
 <li>
-<p>:class:<code>~robot.parsing.model.visitor.ModelTransformer</code>
-  for <code>adding and removing nodes</code>_.</p>
+<p><a class="autorefs autorefs-internal" title="            ModelTransformer" href="../../parsing/model/visitor/#robot.parsing.model.visitor.ModelTransformer">ModelTransformer</a>
+  for <a class="autorefs autorefs-internal" title="Adding and removing nodes" href="#robot.api.parsing--adding-and-removing-nodes">adding and removing nodes</a>.</p>
 </li>
 </ul>
-<p>.. note:: This module is new in Robot Framework 4.0. In Robot Framework 3.2 functions
-          for getting tokens and model as well as the :class:<code>~.lexer.tokens.Token</code>
-          class were exposed directly via the :mod:<code>robot.api</code> package, but other
-          parts of the parsing API were not publicly exposed. All code targeting
-          Robot Framework 4.0 or newer should use this module because parsing related
-          functions and classes will be removed from :mod:<code>robot.api</code> in the future.</p>
-<p>.. note:: Parsing was totally rewritten in Robot Framework 3.2 and external
-          tools using the parsing APIs need to be updated. Depending on
-          the use case, it may be possible to use the higher level
-          :func:<code>~robot.running.builder.builders.TestSuiteBuilder</code> instead.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This module is new in Robot Framework 4.0. In Robot Framework 3.2 functions
+for getting tokens and model as well as the <a class="autorefs autorefs-internal" title="            Token" href="../../parsing/lexer/tokens/#robot.parsing.lexer.tokens.Token">Token</a>
+class were exposed directly via the <a class="autorefs autorefs-internal" title="            robot.api" href="../#robot.api">robot.api</a> package, but other
+parts of the parsing API were not publicly exposed. All code targeting
+Robot Framework 4.0 or newer should use this module because parsing related
+functions and classes will be removed from <a class="autorefs autorefs-internal" title="            robot.api" href="../#robot.api">robot.api</a> in the future.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Parsing was totally rewritten in Robot Framework 3.2 and external
+tools using the parsing APIs need to be updated. Depending on
+the use case, it may be possible to use the higher level
+<a class="autorefs autorefs-internal" title="            TestSuiteBuilder" href="../../running/builder/builders/#robot.running.builder.builders.TestSuiteBuilder">TestSuiteBuilder</a> instead.</p>
+</div>
 <h3 id="robot.api.parsing--parsing-data-to-tokens">Parsing data to tokens<a class="headerlink" href="#robot.api.parsing--parsing-data-to-tokens" title="Permanent link">&para;</a></h3>
 <p>Data can be parsed to tokens by using
-:func:<code>~.lexer.lexer.get_tokens</code>,
-:func:<code>~.lexer.lexer.get_resource_tokens</code> or
-:func:<code>~.lexer.lexer.get_init_tokens</code> functions depending on whether the data
+<a class="autorefs autorefs-internal" title="            get_tokens" href="../../parsing/lexer/lexer/#robot.parsing.lexer.lexer.get_tokens">get_tokens</a>,
+<a class="autorefs autorefs-internal" title="            get_resource_tokens" href="../../parsing/lexer/lexer/#robot.parsing.lexer.lexer.get_resource_tokens">get_resource_tokens</a> or
+<a class="autorefs autorefs-internal" title="            get_init_tokens" href="../../parsing/lexer/lexer/#robot.parsing.lexer.lexer.get_init_tokens">get_init_tokens</a> functions depending on whether the data
 represent a test case (or task) file, a resource file, or a suite
 initialization file. In practice the difference between these functions is
 what settings and sections are valid.</p>
 <p>Typically the data is easier to inspect and modify by using the higher level
 model discussed in the next section, but in some cases having just the tokens
 can be enough. Tokens returned by the aforementioned functions are
-:class:<code>~.lexer.tokens.Token</code> instances and they have the token type, value,
+<a class="autorefs autorefs-internal" title="            Token" href="../../parsing/lexer/tokens/#robot.parsing.lexer.tokens.Token">Token</a> instances and they have the token type, value,
 and position easily available as their attributes. Tokens also have useful
-string representation used by the example below::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tokens</span>
-
-<span class="n">path</span> <span class="o">=</span> <span class="s1">'example.robot'</span>
-
-<span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">get_tokens</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">token</span><span class="p">))</span>
-</code></pre></div></td></tr></table></div>
-<p>If the :file:<code>example.robot</code> used by the above example would contain</p>
-<p>.. code-block:: robotframework</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="o">***</span> <span class="n">Test</span> <span class="n">Cases</span> <span class="o">***</span>
-<span class="n">Example</span>
-    <span class="n">Keyword</span>    <span class="n">argument</span>
-
-<span class="n">Second</span> <span class="n">example</span>
-    <span class="n">Keyword</span>    <span class="n">xxx</span>
-
-<span class="o">***</span> <span class="n">Keywords</span> <span class="o">***</span>
-<span class="n">Keyword</span>
-    <span class="p">[</span><span class="n">Arguments</span><span class="p">]</span>    <span class="err">$</span><span class="p">{</span><span class="n">arg</span><span class="p">}</span>
-    <span class="n">Log</span>    <span class="err">$</span><span class="p">{</span><span class="n">arg</span><span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+string representation used by the example below:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-0-1">1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-0-2">2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-0-3">3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-0-4">4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-0-5">5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-0-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-0-1"><a id="robot.api.parsing--example-0-1" name="robot.api.parsing--example-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_tokens</span>
+</span><span id="robot.api.parsing--line-0-2"><a id="robot.api.parsing--example-0-2" name="robot.api.parsing--example-0-2"></a>
+</span><span id="robot.api.parsing--line-0-3"><a id="robot.api.parsing--example-0-3" name="robot.api.parsing--example-0-3"></a><span class="n">path</span> <span class="o">=</span> <span class="s1">'example.robot'</span>
+</span><span id="robot.api.parsing--line-0-4"><a id="robot.api.parsing--example-0-4" name="robot.api.parsing--example-0-4"></a>
+</span><span id="robot.api.parsing--line-0-5"><a id="robot.api.parsing--example-0-5" name="robot.api.parsing--example-0-5"></a><span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">get_tokens</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-0-6"><a id="robot.api.parsing--example-0-6" name="robot.api.parsing--example-0-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">token</span><span class="p">))</span>
+</span></code></pre></div></td></tr></table></div>
+<p>If the <code>example.robot</code> used by the above example would contain</p>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-1-1"> 1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-2"> 2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-3"> 3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-4"> 4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-5"> 5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-6"> 6</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-7"> 7</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-8"> 8</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-9"> 9</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-10">10</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-1-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-1-1"><a id="robot.api.parsing--example-1-1" name="robot.api.parsing--example-1-1"></a><span class="gh">*** Test Cases ***</span>
+</span><span id="robot.api.parsing--line-1-2"><a id="robot.api.parsing--example-1-2" name="robot.api.parsing--example-1-2"></a><span class="gu">Example</span>
+</span><span id="robot.api.parsing--line-1-3"><a id="robot.api.parsing--example-1-3" name="robot.api.parsing--example-1-3"></a><span class="w">    </span><span class="nf">Keyword</span><span class="w">    </span><span class="s">argument</span>
+</span><span id="robot.api.parsing--line-1-4"><a id="robot.api.parsing--example-1-4" name="robot.api.parsing--example-1-4"></a>
+</span><span id="robot.api.parsing--line-1-5"><a id="robot.api.parsing--example-1-5" name="robot.api.parsing--example-1-5"></a><span class="gu">Second example</span>
+</span><span id="robot.api.parsing--line-1-6"><a id="robot.api.parsing--example-1-6" name="robot.api.parsing--example-1-6"></a><span class="w">    </span><span class="nf">Keyword</span><span class="w">    </span><span class="s">xxx</span>
+</span><span id="robot.api.parsing--line-1-7"><a id="robot.api.parsing--example-1-7" name="robot.api.parsing--example-1-7"></a>
+</span><span id="robot.api.parsing--line-1-8"><a id="robot.api.parsing--example-1-8" name="robot.api.parsing--example-1-8"></a><span class="gh">*** Keywords ***</span>
+</span><span id="robot.api.parsing--line-1-9"><a id="robot.api.parsing--example-1-9" name="robot.api.parsing--example-1-9"></a><span class="gu">Keyword</span>
+</span><span id="robot.api.parsing--line-1-10"><a id="robot.api.parsing--example-1-10" name="robot.api.parsing--example-1-10"></a><span class="w">    </span><span class="p">[</span><span class="kn">Arguments</span><span class="p">]</span><span class="w">    </span><span class="p">${</span><span class="nv">arg</span><span class="p">}</span>
+</span><span id="robot.api.parsing--line-1-11"><a id="robot.api.parsing--example-1-11" name="robot.api.parsing--example-1-11"></a><span class="w">    </span><span class="nf">Log</span><span class="w">    </span><span class="p">${</span><span class="nv">arg</span><span class="p">}</span>
+</span></code></pre></div></td></tr></table></div>
 <p>then the beginning of the output got when running the earlier code would
-look like this::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Token</span><span class="p">(</span><span class="n">TESTCASE_HEADER</span><span class="p">,</span> <span class="s1">'*** Test Cases ***'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">EOL</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">EOS</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">19</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">TESTCASE_NAME</span><span class="p">,</span> <span class="s1">'Example'</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">EOL</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">EOS</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">SEPARATOR</span><span class="p">,</span> <span class="s1">'    '</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">KEYWORD</span><span class="p">,</span> <span class="s1">'Keyword'</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">SEPARATOR</span><span class="p">,</span> <span class="s1">'    '</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">ARGUMENT</span><span class="p">,</span> <span class="s1">'argument'</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">EOL</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">23</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">EOS</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">EOL</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">Token</span><span class="p">(</span><span class="n">EOS</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
+look like this:</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-2-1"> 1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-2"> 2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-3"> 3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-4"> 4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-5"> 5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-6"> 6</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-7"> 7</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-8"> 8</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-9"> 9</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-10">10</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-11">11</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-12">12</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-13">13</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-2-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-2-1"><a id="robot.api.parsing--example-2-1" name="robot.api.parsing--example-2-1"></a>Token(TESTCASE_HEADER, '*** Test Cases ***', 1, 0)
+</span><span id="robot.api.parsing--line-2-2"><a id="robot.api.parsing--example-2-2" name="robot.api.parsing--example-2-2"></a>Token(EOL, '\n', 1, 18)
+</span><span id="robot.api.parsing--line-2-3"><a id="robot.api.parsing--example-2-3" name="robot.api.parsing--example-2-3"></a>Token(EOS, '', 1, 19)
+</span><span id="robot.api.parsing--line-2-4"><a id="robot.api.parsing--example-2-4" name="robot.api.parsing--example-2-4"></a>Token(TESTCASE_NAME, 'Example', 2, 0)
+</span><span id="robot.api.parsing--line-2-5"><a id="robot.api.parsing--example-2-5" name="robot.api.parsing--example-2-5"></a>Token(EOL, '\n', 2, 7)
+</span><span id="robot.api.parsing--line-2-6"><a id="robot.api.parsing--example-2-6" name="robot.api.parsing--example-2-6"></a>Token(EOS, '', 2, 8)
+</span><span id="robot.api.parsing--line-2-7"><a id="robot.api.parsing--example-2-7" name="robot.api.parsing--example-2-7"></a>Token(SEPARATOR, '    ', 3, 0)
+</span><span id="robot.api.parsing--line-2-8"><a id="robot.api.parsing--example-2-8" name="robot.api.parsing--example-2-8"></a>Token(KEYWORD, 'Keyword', 3, 4)
+</span><span id="robot.api.parsing--line-2-9"><a id="robot.api.parsing--example-2-9" name="robot.api.parsing--example-2-9"></a>Token(SEPARATOR, '    ', 3, 11)
+</span><span id="robot.api.parsing--line-2-10"><a id="robot.api.parsing--example-2-10" name="robot.api.parsing--example-2-10"></a>Token(ARGUMENT, 'argument', 3, 15)
+</span><span id="robot.api.parsing--line-2-11"><a id="robot.api.parsing--example-2-11" name="robot.api.parsing--example-2-11"></a>Token(EOL, '\n', 3, 23)
+</span><span id="robot.api.parsing--line-2-12"><a id="robot.api.parsing--example-2-12" name="robot.api.parsing--example-2-12"></a>Token(EOS, '', 3, 24)
+</span><span id="robot.api.parsing--line-2-13"><a id="robot.api.parsing--example-2-13" name="robot.api.parsing--example-2-13"></a>Token(EOL, '\n', 4, 0)
+</span><span id="robot.api.parsing--line-2-14"><a id="robot.api.parsing--example-2-14" name="robot.api.parsing--example-2-14"></a>Token(EOS, '', 4, 1)
+</span></code></pre></div></td></tr></table></div>
 <p>The output shows the token type, value, line number and column offset. When finding
-tokens by their type, the constants in the :class:<code>~.lexer.tokens.Token</code> class such
-as <code>Token.TESTCASE_NAME</code> and <code>Token.EOL</code> should be used instead the values
+tokens by their type, the constants in the <a class="autorefs autorefs-internal" title="            Token" href="../../parsing/lexer/tokens/#robot.parsing.lexer.tokens.Token">Token</a> class such
+as <code>Token.TESTCASE_NAME</code> and <code>Token.EOL</code> should be used instead of the values
 of these constants like <code>'TESTCASE NAME'</code> and <code>'EOL'</code>. These values have
 changed slightly in Robot Framework 4.0 and they may change in the future as well.</p>
 <p>The <code>EOL</code> tokens denote end of a line and they include the newline character
@@ -10808,442 +10813,448 @@ are handled during the tokenizing phase. Such errors are reported using tokens
 that have <code>ERROR</code> type and the actual error message in their <code>error</code> attribute.
 Syntax errors such as empty FOR loops are only handled when building the higher
 level model discussed below.</p>
-<p>See the documentation of :func:<code>~.lexer.lexer.get_tokens</code> for details
+<p>See the documentation of <a class="autorefs autorefs-internal" title="            get_tokens" href="../../parsing/lexer/lexer/#robot.parsing.lexer.lexer.get_tokens">get_tokens</a> for details
 about different ways how to specify the data to be parsed, how to control
 should all tokens or only data tokens be returned, and should variables in
 keyword arguments and elsewhere be tokenized or not.</p>
 <h3 id="robot.api.parsing--parsing-data-to-model">Parsing data to model<a class="headerlink" href="#robot.api.parsing--parsing-data-to-model" title="Permanent link">&para;</a></h3>
 <p>Data can be parsed to a higher level model by using
-:func:<code>~.parser.parser.get_model</code>,
-:func:<code>~.parser.parser.get_resource_model</code>, or
-:func:<code>~.parser.parser.get_init_model</code> functions depending on the type of
-the parsed file same way as when <code>parsing data to tokens</code>_.</p>
+<a class="autorefs autorefs-internal" title="            get_model" href="../../parsing/parser/parser/#robot.parsing.parser.parser.get_model">get_model</a>,
+<a class="autorefs autorefs-internal" title="            get_resource_model" href="../../parsing/parser/parser/#robot.parsing.parser.parser.get_resource_model">get_resource_model</a>, or
+<a class="autorefs autorefs-internal" title="            get_init_model" href="../../parsing/parser/parser/#robot.parsing.parser.parser.get_init_model">get_init_model</a> functions depending on the type of
+the parsed file same way as when <a class="autorefs autorefs-internal" title="Parsing data to tokens" href="#robot.api.parsing--parsing-data-to-tokens">parsing data to tokens</a>.</p>
 <p>The model is represented as an abstract syntax tree (AST) implemented on top
-of Python's standard <code>ast.AST</code>_ class. To see how the model looks like, it is
-possible to use the <code>ast.dump()</code>_ function or the third-party astpretty_
-module::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">astpretty</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">include_attributes</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'-'</span> <span class="o">*</span> <span class="mi">72</span><span class="p">)</span>
-<span class="n">astpretty</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>Running this code with the :file:<code>example.robot</code> file from the previous
+of Python's standard <a class="autorefs autorefs-external" href="https://docs.python.org/3/library/ast.html#ast.AST">ast.AST</a> class. To see how the model looks like, it is
+possible to use the <a class="autorefs autorefs-external" href="https://docs.python.org/3/library/ast.html#ast.dump">ast.dump()</a> function or the third-party <a href="https://pypi.org/project/astpretty">astpretty</a>
+module:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-3-1">1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-3-2">2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-3-3">3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-3-4">4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-3-5">5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-3-6">6</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-3-7">7</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-3-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-3-1"><a id="robot.api.parsing--example-3-1" name="robot.api.parsing--example-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+</span><span id="robot.api.parsing--line-3-2"><a id="robot.api.parsing--example-3-2" name="robot.api.parsing--example-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">astpretty</span>
+</span><span id="robot.api.parsing--line-3-3"><a id="robot.api.parsing--example-3-3" name="robot.api.parsing--example-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span>
+</span><span id="robot.api.parsing--line-3-4"><a id="robot.api.parsing--example-3-4" name="robot.api.parsing--example-3-4"></a>
+</span><span id="robot.api.parsing--line-3-5"><a id="robot.api.parsing--example-3-5" name="robot.api.parsing--example-3-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-3-6"><a id="robot.api.parsing--example-3-6" name="robot.api.parsing--example-3-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">include_attributes</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</span><span id="robot.api.parsing--line-3-7"><a id="robot.api.parsing--example-3-7" name="robot.api.parsing--example-3-7"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'-'</span> <span class="o">*</span> <span class="mi">72</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-3-8"><a id="robot.api.parsing--example-3-8" name="robot.api.parsing--example-3-8"></a><span class="n">astpretty</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Running this code with the <code>example.robot</code> file from the previous
 section would produce so much output that it is not included here. If
 you are going to work with Robot Framework's AST, you are recommended to
 try that on your own.</p>
-<p>.. _ast: <a href="https://docs.python.org/library/ast.html">https://docs.python.org/library/ast.html</a>
-.. _ast.AST: <a href="https://docs.python.org/library/ast.html#ast.AST">https://docs.python.org/library/ast.html#ast.AST</a>
-.. _ast.NodeVisitor: <a href="https://docs.python.org/library/ast.html#ast.NodeVisitor">https://docs.python.org/library/ast.html#ast.NodeVisitor</a>
-.. _ast.NodeTransformer: <a href="https://docs.python.org/library/ast.html#ast.NodeTransformer">https://docs.python.org/library/ast.html#ast.NodeTransformer</a>
-.. _ast.dump(): <a href="https://docs.python.org/library/ast.html#ast.dump">https://docs.python.org/library/ast.html#ast.dump</a>
-.. _astpretty: <a href="https://pypi.org/project/astpretty">https://pypi.org/project/astpretty</a></p>
 <h3 id="robot.api.parsing--model-objects">Model objects<a class="headerlink" href="#robot.api.parsing--model-objects" title="Permanent link">&para;</a></h3>
-<p>The model is build from nodes that are based <code>ast.AST</code>_ and further categorized
+<p>The model is built from nodes that are based on <a class="autorefs autorefs-external" href="https://docs.python.org/3/library/ast.html#ast.AST">ast.AST</a> and further categorized
 to blocks and statements. Blocks can contain other blocks and statements as
 child nodes whereas statements only have tokens containing the actual data as
-:class:<code>~.lexer.tokens.Token</code> instances. Both statements and blocks expose
+<a class="autorefs autorefs-internal" title="            Token" href="../../parsing/lexer/tokens/#robot.parsing.lexer.tokens.Token">Token</a> instances. Both statements and blocks expose
 their position information via <code>lineno</code>, <code>col_offset</code>, <code>end_lineno</code> and
 <code>end_col_offset</code> attributes and some nodes have also other special attributes
 available.</p>
 <p>Blocks:</p>
 <ul>
-<li>:class:<code>~robot.parsing.model.blocks.File</code> (the root of the model)</li>
-<li>:class:<code>~robot.parsing.model.blocks.SettingSection</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.VariableSection</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.TestCaseSection</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.KeywordSection</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.CommentSection</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.TestCase</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.Keyword</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.If</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.Try</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.For</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.While</code></li>
-<li>:class:<code>~robot.parsing.model.blocks.Group</code> (new in RF 7.2)</li>
+<li><a class="autorefs autorefs-internal" title="            File" href="../../parsing/model/blocks/#robot.parsing.model.blocks.File">File</a> (the root of the model)</li>
+<li><a class="autorefs autorefs-internal" title="            SettingSection" href="../../parsing/model/blocks/#robot.parsing.model.blocks.SettingSection">SettingSection</a></li>
+<li><a class="autorefs autorefs-internal" title="            VariableSection" href="../../parsing/model/blocks/#robot.parsing.model.blocks.VariableSection">VariableSection</a></li>
+<li><a class="autorefs autorefs-internal" title="            TestCaseSection" href="../../parsing/model/blocks/#robot.parsing.model.blocks.TestCaseSection">TestCaseSection</a></li>
+<li><a class="autorefs autorefs-internal" title="            KeywordSection" href="../../parsing/model/blocks/#robot.parsing.model.blocks.KeywordSection">KeywordSection</a></li>
+<li><a class="autorefs autorefs-internal" title="            CommentSection" href="../../parsing/model/blocks/#robot.parsing.model.blocks.CommentSection">CommentSection</a></li>
+<li><a class="autorefs autorefs-internal" title="            TestCase" href="../../parsing/model/blocks/#robot.parsing.model.blocks.TestCase">TestCase</a></li>
+<li><a class="autorefs autorefs-internal" title="            Keyword" href="../../parsing/model/blocks/#robot.parsing.model.blocks.Keyword">Keyword</a></li>
+<li><a class="autorefs autorefs-internal" title="            If" href="../../parsing/model/blocks/#robot.parsing.model.blocks.If">If</a></li>
+<li><a class="autorefs autorefs-internal" title="            Try" href="../../parsing/model/blocks/#robot.parsing.model.blocks.Try">Try</a></li>
+<li><a class="autorefs autorefs-internal" title="            For" href="../../parsing/model/blocks/#robot.parsing.model.blocks.For">For</a></li>
+<li><a class="autorefs autorefs-internal" title="            While" href="../../parsing/model/blocks/#robot.parsing.model.blocks.While">While</a></li>
+<li><a class="autorefs autorefs-internal" title="            Group" href="../../parsing/model/blocks/#robot.parsing.model.blocks.Group">Group</a> (new in RF 7.2)</li>
 </ul>
 <p>Statements:</p>
 <ul>
-<li>:class:<code>~robot.parsing.model.statements.SectionHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.LibraryImport</code></li>
-<li>:class:<code>~robot.parsing.model.statements.ResourceImport</code></li>
-<li>:class:<code>~robot.parsing.model.statements.VariablesImport</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Documentation</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Metadata</code></li>
-<li>:class:<code>~robot.parsing.model.statements.ForceTags</code></li>
-<li>:class:<code>~robot.parsing.model.statements.DefaultTags</code></li>
-<li>:class:<code>~robot.parsing.model.statements.SuiteName</code></li>
-<li>:class:<code>~robot.parsing.model.statements.SuiteSetup</code></li>
-<li>:class:<code>~robot.parsing.model.statements.SuiteTeardown</code></li>
-<li>:class:<code>~robot.parsing.model.statements.TestSetup</code></li>
-<li>:class:<code>~robot.parsing.model.statements.TestTeardown</code></li>
-<li>:class:<code>~robot.parsing.model.statements.TestTemplate</code></li>
-<li>:class:<code>~robot.parsing.model.statements.TestTimeout</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Variable</code></li>
-<li>:class:<code>~robot.parsing.model.statements.TestCaseName</code></li>
-<li>:class:<code>~robot.parsing.model.statements.KeywordName</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Setup</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Teardown</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Tags</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Template</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Timeout</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Arguments</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Return</code> (deprecated, will mean <code>ReturnStatement</code> in RF 8.0)</li>
-<li>:class:<code>~robot.parsing.model.statements.ReturnSetting</code> (alias for <code>Return</code>, new in RF 6.1)</li>
-<li>:class:<code>~robot.parsing.model.statements.KeywordCall</code></li>
-<li>:class:<code>~robot.parsing.model.statements.TemplateArguments</code></li>
-<li>:class:<code>~robot.parsing.model.statements.IfHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.InlineIfHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.ElseIfHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.ElseHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.TryHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.ExceptHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.FinallyHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.ForHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.WhileHeader</code></li>
-<li>:class:<code>~robot.parsing.model.statements.GroupHeader</code> (new in RF 7.2)</li>
-<li>:class:<code>~robot.parsing.model.statements.Var</code> (new in RF 7.0)</li>
-<li>:class:<code>~robot.parsing.model.statements.End</code></li>
-<li>:class:<code>~robot.parsing.model.statements.ReturnStatement</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Break</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Continue</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Comment</code></li>
-<li>:class:<code>~robot.parsing.model.statements.Config</code> (new in RF 6.0)</li>
-<li>:class:<code>~robot.parsing.model.statements.Error</code></li>
-<li>:class:<code>~robot.parsing.model.statements.EmptyLine</code></li>
+<li><a class="autorefs autorefs-internal" title="            SectionHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.SectionHeader">SectionHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            LibraryImport" href="../../parsing/model/statements/#robot.parsing.model.statements.LibraryImport">LibraryImport</a></li>
+<li><a class="autorefs autorefs-internal" title="            ResourceImport" href="../../parsing/model/statements/#robot.parsing.model.statements.ResourceImport">ResourceImport</a></li>
+<li><a class="autorefs autorefs-internal" title="            VariablesImport" href="../../parsing/model/statements/#robot.parsing.model.statements.VariablesImport">VariablesImport</a></li>
+<li><a class="autorefs autorefs-internal" title="            Documentation" href="../../parsing/model/statements/#robot.parsing.model.statements.Documentation">Documentation</a></li>
+<li><a class="autorefs autorefs-internal" title="            Metadata" href="../../parsing/model/statements/#robot.parsing.model.statements.Metadata">Metadata</a></li>
+<li><a class="autorefs autorefs-internal" title="            TestTags" href="../../parsing/model/statements/#robot.parsing.model.statements.TestTags">TestTags</a></li>
+<li><a class="autorefs autorefs-internal" title="            DefaultTags" href="../../parsing/model/statements/#robot.parsing.model.statements.DefaultTags">DefaultTags</a></li>
+<li><a class="autorefs autorefs-internal" title="            SuiteName" href="../../parsing/model/statements/#robot.parsing.model.statements.SuiteName">SuiteName</a></li>
+<li><a class="autorefs autorefs-internal" title="            SuiteSetup" href="../../parsing/model/statements/#robot.parsing.model.statements.SuiteSetup">SuiteSetup</a></li>
+<li><a class="autorefs autorefs-internal" title="            SuiteTeardown" href="../../parsing/model/statements/#robot.parsing.model.statements.SuiteTeardown">SuiteTeardown</a></li>
+<li><a class="autorefs autorefs-internal" title="            TestSetup" href="../../parsing/model/statements/#robot.parsing.model.statements.TestSetup">TestSetup</a></li>
+<li><a class="autorefs autorefs-internal" title="            TestTeardown" href="../../parsing/model/statements/#robot.parsing.model.statements.TestTeardown">TestTeardown</a></li>
+<li><a class="autorefs autorefs-internal" title="            TestTemplate" href="../../parsing/model/statements/#robot.parsing.model.statements.TestTemplate">TestTemplate</a></li>
+<li><a class="autorefs autorefs-internal" title="            TestTimeout" href="../../parsing/model/statements/#robot.parsing.model.statements.TestTimeout">TestTimeout</a></li>
+<li><a class="autorefs autorefs-internal" title="            Variable" href="../../parsing/model/statements/#robot.parsing.model.statements.Variable">Variable</a></li>
+<li><a class="autorefs autorefs-internal" title="            TestCaseName" href="../../parsing/model/statements/#robot.parsing.model.statements.TestCaseName">TestCaseName</a></li>
+<li><a class="autorefs autorefs-internal" title="            KeywordName" href="../../parsing/model/statements/#robot.parsing.model.statements.KeywordName">KeywordName</a></li>
+<li><a class="autorefs autorefs-internal" title="            Setup" href="../../parsing/model/statements/#robot.parsing.model.statements.Setup">Setup</a></li>
+<li><a class="autorefs autorefs-internal" title="            Teardown" href="../../parsing/model/statements/#robot.parsing.model.statements.Teardown">Teardown</a></li>
+<li><a class="autorefs autorefs-internal" title="            Tags" href="../../parsing/model/statements/#robot.parsing.model.statements.Tags">Tags</a></li>
+<li><a class="autorefs autorefs-internal" title="            Template" href="../../parsing/model/statements/#robot.parsing.model.statements.Template">Template</a></li>
+<li><a class="autorefs autorefs-internal" title="            Timeout" href="../../parsing/model/statements/#robot.parsing.model.statements.Timeout">Timeout</a></li>
+<li><a class="autorefs autorefs-internal" title="            Arguments" href="../../parsing/model/statements/#robot.parsing.model.statements.Arguments">Arguments</a></li>
+<li><a class="autorefs autorefs-internal" title="            Return" href="../../parsing/model/statements/#robot.parsing.model.statements.Return">Return</a> (deprecated, will mean <code>ReturnStatement</code> in RF 8.0)</li>
+<li><a class="autorefs autorefs-internal" title="            ReturnSetting" href="../../parsing/model/statements/#robot.parsing.model.statements.ReturnSetting">ReturnSetting</a> (alias for <code>Return</code>, new in RF 6.1)</li>
+<li><a class="autorefs autorefs-internal" title="            KeywordCall" href="../../parsing/model/statements/#robot.parsing.model.statements.KeywordCall">KeywordCall</a></li>
+<li><a class="autorefs autorefs-internal" title="            TemplateArguments" href="../../parsing/model/statements/#robot.parsing.model.statements.TemplateArguments">TemplateArguments</a></li>
+<li><a class="autorefs autorefs-internal" title="            IfHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.IfHeader">IfHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            InlineIfHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.InlineIfHeader">InlineIfHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            ElseIfHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.ElseIfHeader">ElseIfHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            ElseHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.ElseHeader">ElseHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            TryHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.TryHeader">TryHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            ExceptHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.ExceptHeader">ExceptHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            FinallyHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.FinallyHeader">FinallyHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            ForHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.ForHeader">ForHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            WhileHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.WhileHeader">WhileHeader</a></li>
+<li><a class="autorefs autorefs-internal" title="            GroupHeader" href="../../parsing/model/statements/#robot.parsing.model.statements.GroupHeader">GroupHeader</a> (new in RF 7.2)</li>
+<li><a class="autorefs autorefs-internal" title="            Var" href="../../parsing/model/statements/#robot.parsing.model.statements.Var">Var</a> (new in RF 7.0)</li>
+<li><a class="autorefs autorefs-internal" title="            End" href="../../parsing/model/statements/#robot.parsing.model.statements.End">End</a></li>
+<li><a class="autorefs autorefs-internal" title="            ReturnStatement
+
+
+  
+      module-attribute
+  " href="../../parsing/model/statements/#robot.parsing.model.statements.ReturnStatement">ReturnStatement</a></li>
+<li><a class="autorefs autorefs-internal" title="            Break" href="../../parsing/model/statements/#robot.parsing.model.statements.Break">Break</a></li>
+<li><a class="autorefs autorefs-internal" title="            Continue" href="../../parsing/model/statements/#robot.parsing.model.statements.Continue">Continue</a></li>
+<li><a class="autorefs autorefs-internal" title="            Comment" href="../../parsing/model/statements/#robot.parsing.model.statements.Comment">Comment</a></li>
+<li><a class="autorefs autorefs-internal" title="            Config" href="../../parsing/model/statements/#robot.parsing.model.statements.Config">Config</a> (new in RF 6.0)</li>
+<li><a class="autorefs autorefs-internal" title="            Error" href="../../parsing/model/statements/#robot.parsing.model.statements.Error">Error</a></li>
+<li><a class="autorefs autorefs-internal" title="            EmptyLine" href="../../parsing/model/statements/#robot.parsing.model.statements.EmptyLine">EmptyLine</a></li>
 </ul>
 <h3 id="robot.api.parsing--inspecting-model">Inspecting model<a class="headerlink" href="#robot.api.parsing--inspecting-model" title="Permanent link">&para;</a></h3>
 <p>The easiest way to inspect what data a model contains is implementing
-:class:<code>~robot.parsing.model.visitor.ModelVisitor</code> and creating
+<a class="autorefs autorefs-internal" title="            ModelVisitor" href="../../parsing/model/visitor/#robot.parsing.model.visitor.ModelVisitor">ModelVisitor</a> and creating
 <code>visit_NodeName</code> to visit nodes with name <code>NodeName</code> as needed.
 The following example illustrates how to find what tests a certain test
-case file contains::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span><span class="p">,</span> <span class="n">ModelVisitor</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">TestNamePrinter</span><span class="p">(</span><span class="n">ModelVisitor</span><span class="p">):</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">visit_File</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"File '</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2">' has the following tests:"</span><span class="p">)</span>
-        <span class="c1"># Call `generic_visit` to visit also child nodes.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generic_visit</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">visit_TestCaseName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (on line </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
-
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">)</span>
-<span class="n">printer</span> <span class="o">=</span> <span class="n">TestNamePrinter</span><span class="p">()</span>
-<span class="n">printer</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>When the above code is run using the earlier :file:<code>example.robot</code>, the
-output is this::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">File</span> <span class="s1">'example.robot'</span> <span class="n">has</span> <span class="n">the</span> <span class="n">following</span> <span class="n">tests</span><span class="p">:</span>
-<span class="o">-</span> <span class="n">Example</span> <span class="p">(</span><span class="n">on</span> <span class="n">line</span> <span class="mi">2</span><span class="p">)</span>
-<span class="o">-</span> <span class="n">Second</span> <span class="n">example</span> <span class="p">(</span><span class="n">on</span> <span class="n">line</span> <span class="mi">5</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
+case file contains:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-4-1"> 1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-2"> 2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-3"> 3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-4"> 4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-5"> 5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-6"> 6</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-7"> 7</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-8"> 8</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-9"> 9</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-10">10</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-11">11</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-12">12</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-13">13</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-14">14</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-15">15</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-16">16</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-4-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-4-1"><a id="robot.api.parsing--example-4-1" name="robot.api.parsing--example-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span><span class="p">,</span> <span class="n">ModelVisitor</span>
+</span><span id="robot.api.parsing--line-4-2"><a id="robot.api.parsing--example-4-2" name="robot.api.parsing--example-4-2"></a>
+</span><span id="robot.api.parsing--line-4-3"><a id="robot.api.parsing--example-4-3" name="robot.api.parsing--example-4-3"></a>
+</span><span id="robot.api.parsing--line-4-4"><a id="robot.api.parsing--example-4-4" name="robot.api.parsing--example-4-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestNamePrinter</span><span class="p">(</span><span class="n">ModelVisitor</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-4-5"><a id="robot.api.parsing--example-4-5" name="robot.api.parsing--example-4-5"></a>
+</span><span id="robot.api.parsing--line-4-6"><a id="robot.api.parsing--example-4-6" name="robot.api.parsing--example-4-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">visit_File</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-4-7"><a id="robot.api.parsing--example-4-7" name="robot.api.parsing--example-4-7"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"File '</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2">' has the following tests:"</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-4-8"><a id="robot.api.parsing--example-4-8" name="robot.api.parsing--example-4-8"></a>        <span class="c1"># Call `generic_visit` to visit also child nodes.</span>
+</span><span id="robot.api.parsing--line-4-9"><a id="robot.api.parsing--example-4-9" name="robot.api.parsing--example-4-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">generic_visit</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-4-10"><a id="robot.api.parsing--example-4-10" name="robot.api.parsing--example-4-10"></a>
+</span><span id="robot.api.parsing--line-4-11"><a id="robot.api.parsing--example-4-11" name="robot.api.parsing--example-4-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">visit_TestCaseName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-4-12"><a id="robot.api.parsing--example-4-12" name="robot.api.parsing--example-4-12"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (on line </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-4-13"><a id="robot.api.parsing--example-4-13" name="robot.api.parsing--example-4-13"></a>
+</span><span id="robot.api.parsing--line-4-14"><a id="robot.api.parsing--example-4-14" name="robot.api.parsing--example-4-14"></a>
+</span><span id="robot.api.parsing--line-4-15"><a id="robot.api.parsing--example-4-15" name="robot.api.parsing--example-4-15"></a><span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-4-16"><a id="robot.api.parsing--example-4-16" name="robot.api.parsing--example-4-16"></a><span class="n">printer</span> <span class="o">=</span> <span class="n">TestNamePrinter</span><span class="p">()</span>
+</span><span id="robot.api.parsing--line-4-17"><a id="robot.api.parsing--example-4-17" name="robot.api.parsing--example-4-17"></a><span class="n">printer</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<p>When the above code is run using the earlier <code>example.robot</code>, the
+output is this:</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-5-1">1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-5-2">2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-5-1"><a id="robot.api.parsing--example-5-1" name="robot.api.parsing--example-5-1"></a>File 'example.robot' has the following tests:
+</span><span id="robot.api.parsing--line-5-2"><a id="robot.api.parsing--example-5-2" name="robot.api.parsing--example-5-2"></a>- Example (on line 2)
+</span><span id="robot.api.parsing--line-5-3"><a id="robot.api.parsing--example-5-3" name="robot.api.parsing--example-5-3"></a>- Second example (on line 5)
+</span></code></pre></div></td></tr></table></div>
 <h3 id="robot.api.parsing--handling-errors-in-model">Handling errors in model<a class="headerlink" href="#robot.api.parsing--handling-errors-in-model" title="Permanent link">&para;</a></h3>
 <p>All nodes in the model have <code>errors</code> attribute that contains possible errors
 the node has. These errors include syntax errors such as empty FOR loops or IF
 without a condition as well as errors caused by unrecognized data such as
 non-existing section or setting names.</p>
-<p>Unrecognized data is handled already during the tokenizing__ phase. In the model
-such data is represented as :class:<code>~robot.parsing.model.statements.Error</code>
+<p>Unrecognized data is handled already during the <a class="autorefs autorefs-internal" title="Parsing data to tokens" href="#robot.api.parsing--parsing-data-to-tokens">tokenizing</a> phase. In the model
+such data is represented as <a class="autorefs autorefs-internal" title="            Error" href="../../parsing/model/statements/#robot.parsing.model.statements.Error">Error</a>
 nodes and their <code>errors</code> attribute contain error information got from the
 underlying <code>ERROR</code> tokens. Syntax errors do not create
-:class:<code>~robot.parsing.model.statements.Error</code>
+<a class="autorefs autorefs-internal" title="            Error" href="../../parsing/model/statements/#robot.parsing.model.statements.Error">Error</a>
 nodes, but instead the model has normal nodes such as
-:class:<code>~robot.parsing.model.blocks.If</code>
+<a class="autorefs autorefs-internal" title="            If" href="../../parsing/model/blocks/#robot.parsing.model.blocks.If">If</a>
 with errors in their <code>errors</code> attribute.</p>
 <p>A simple way to go through the model and see are there errors is using the
-:class:<code>~robot.parsing.model.visitor.ModelVisitor</code>
-discussed in the previous section::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ErrorReporter</span><span class="p">(</span><span class="n">ModelVisitor</span><span class="p">):</span>
-
-    <span class="c1"># Implement `generic_visit` to visit all nodes.</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">generic_visit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">errors</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Error on line </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="si">}</span><span class="s1">:'</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">errors</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'- </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
-        <span class="n">ModelVisitor</span><span class="o">.</span><span class="n">generic_visit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>__ <code>Parsing data to tokens</code>_</p>
+<a class="autorefs autorefs-internal" title="            ModelVisitor" href="../../parsing/model/visitor/#robot.parsing.model.visitor.ModelVisitor">ModelVisitor</a>
+discussed in the previous section:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-6-1">1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-6-2">2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-6-3">3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-6-4">4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-6-5">5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-6-6">6</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-6-7">7</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-6-8">8</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-6-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-6-1"><a id="robot.api.parsing--example-6-1" name="robot.api.parsing--example-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ErrorReporter</span><span class="p">(</span><span class="n">ModelVisitor</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-6-2"><a id="robot.api.parsing--example-6-2" name="robot.api.parsing--example-6-2"></a>
+</span><span id="robot.api.parsing--line-6-3"><a id="robot.api.parsing--example-6-3" name="robot.api.parsing--example-6-3"></a>    <span class="c1"># Implement `generic_visit` to visit all nodes.</span>
+</span><span id="robot.api.parsing--line-6-4"><a id="robot.api.parsing--example-6-4" name="robot.api.parsing--example-6-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">generic_visit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-6-5"><a id="robot.api.parsing--example-6-5" name="robot.api.parsing--example-6-5"></a>        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">errors</span><span class="p">:</span>
+</span><span id="robot.api.parsing--line-6-6"><a id="robot.api.parsing--example-6-6" name="robot.api.parsing--example-6-6"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Error on line </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="si">}</span><span class="s1">:'</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-6-7"><a id="robot.api.parsing--example-6-7" name="robot.api.parsing--example-6-7"></a>            <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">errors</span><span class="p">:</span>
+</span><span id="robot.api.parsing--line-6-8"><a id="robot.api.parsing--example-6-8" name="robot.api.parsing--example-6-8"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'- </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-6-9"><a id="robot.api.parsing--example-6-9" name="robot.api.parsing--example-6-9"></a>        <span class="n">ModelVisitor</span><span class="o">.</span><span class="n">generic_visit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
 <h3 id="robot.api.parsing--modifying-data">Modifying data<a class="headerlink" href="#robot.api.parsing--modifying-data" title="Permanent link">&para;</a></h3>
 <p>Existing data the model contains can be modified simply by modifying values of
 the underlying tokens. If changes need to be saved, that is as easy as calling
-the :meth:<code>~.model.blocks.File.save</code> method of the root model object. When
+the <a class="autorefs autorefs-internal" title="            save" href="../../parsing/model/blocks/#robot.parsing.model.blocks.File.save">save</a> method of the root model object. When
 just modifying token values, it is possible to still use
-:class:<code>~robot.parsing.model.visitor.ModelVisitor</code>
+<a class="autorefs autorefs-internal" title="            ModelVisitor" href="../../parsing/model/visitor/#robot.parsing.model.visitor.ModelVisitor">ModelVisitor</a>
 discussed in the above section. The next section discusses adding or removing
 nodes and then
-:class:<code>~robot.parsing.model.visitor.ModelTransformer</code>
+<a class="autorefs autorefs-internal" title="            ModelTransformer" href="../../parsing/model/visitor/#robot.parsing.model.visitor.ModelTransformer">ModelTransformer</a>
 should be used instead.</p>
 <p>Modifications to tokens obviously require finding the tokens to be modified.
 The first step is finding nodes containing the tokens by implementing
 needed <code>visit_NodeName</code> methods. Then the exact token or tokens
 can be found using nodes'
-:meth:<code>~.model.statements.Statement.get_token</code> or
-:meth:<code>~.model.statements.Statement.get_tokens</code> methods.
+<a class="autorefs autorefs-internal" title="            get_token" href="../../parsing/model/statements/#robot.parsing.model.statements.Statement.get_token">get_token</a> or
+<a class="autorefs autorefs-internal" title="            get_tokens" href="../../parsing/model/statements/#robot.parsing.model.statements.Statement.get_tokens">get_tokens</a> methods.
 If only token values are needed,
-:meth:<code>~.model.statements.Statement.get_value</code> or
-:meth:<code>~.model.statements.Statement.get_values</code> can be used as a shortcut.
+<a class="autorefs autorefs-internal" title="            get_value" href="../../parsing/model/statements/#robot.parsing.model.statements.Statement.get_value">get_value</a> or
+<a class="autorefs autorefs-internal" title="            get_values" href="../../parsing/model/statements/#robot.parsing.model.statements.Statement.get_values">get_values</a> can be used as a shortcut.
 First finding nodes and then the right tokens is illustrated by
-this keyword renaming example::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span><span class="p">,</span> <span class="n">ModelVisitor</span><span class="p">,</span> <span class="n">Token</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">KeywordRenamer</span><span class="p">(</span><span class="n">ModelVisitor</span><span class="p">):</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old_name</span><span class="p">,</span> <span class="n">new_name</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">old_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">old_name</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">new_name</span> <span class="o">=</span> <span class="n">new_name</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">visit_KeywordName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">'''Rename keyword definitions.'''</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">old_name</span><span class="p">:</span>
-            <span class="n">token</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">get_token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">KEYWORD_NAME</span><span class="p">)</span>
-            <span class="n">token</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_name</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">visit_KeywordCall</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">'''Rename keyword usages.'''</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">keyword</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">old_name</span><span class="p">:</span>
-            <span class="n">token</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">get_token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">KEYWORD</span><span class="p">)</span>
-            <span class="n">token</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_name</span>
-
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">)</span>
-<span class="n">renamer</span> <span class="o">=</span> <span class="n">KeywordRenamer</span><span class="p">(</span><span class="s1">'Keyword'</span><span class="p">,</span> <span class="s1">'New Name'</span><span class="p">)</span>
-<span class="n">renamer</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-<span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-</code></pre></div></td></tr></table></div>
-<p>If you run the above example using the earlier :file:<code>example.robot</code>, you
+this keyword renaming example:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-7-1"> 1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-2"> 2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-3"> 3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-4"> 4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-5"> 5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-6"> 6</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-7"> 7</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-8"> 8</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-9"> 9</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-10">10</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-11">11</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-12">12</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-13">13</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-14">14</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-15">15</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-16">16</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-17">17</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-18">18</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-19">19</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-20">20</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-21">21</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-22">22</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-23">23</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-24">24</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-25">25</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-26">26</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-27">27</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-28">28</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-7-29">29</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-7-1"><a id="robot.api.parsing--example-7-1" name="robot.api.parsing--example-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span><span class="p">,</span> <span class="n">ModelVisitor</span><span class="p">,</span> <span class="n">Token</span>
+</span><span id="robot.api.parsing--line-7-2"><a id="robot.api.parsing--example-7-2" name="robot.api.parsing--example-7-2"></a>
+</span><span id="robot.api.parsing--line-7-3"><a id="robot.api.parsing--example-7-3" name="robot.api.parsing--example-7-3"></a>
+</span><span id="robot.api.parsing--line-7-4"><a id="robot.api.parsing--example-7-4" name="robot.api.parsing--example-7-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">KeywordRenamer</span><span class="p">(</span><span class="n">ModelVisitor</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-7-5"><a id="robot.api.parsing--example-7-5" name="robot.api.parsing--example-7-5"></a>
+</span><span id="robot.api.parsing--line-7-6"><a id="robot.api.parsing--example-7-6" name="robot.api.parsing--example-7-6"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old_name</span><span class="p">,</span> <span class="n">new_name</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-7-7"><a id="robot.api.parsing--example-7-7" name="robot.api.parsing--example-7-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">old_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">old_name</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-7-8"><a id="robot.api.parsing--example-7-8" name="robot.api.parsing--example-7-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">new_name</span> <span class="o">=</span> <span class="n">new_name</span>
+</span><span id="robot.api.parsing--line-7-9"><a id="robot.api.parsing--example-7-9" name="robot.api.parsing--example-7-9"></a>
+</span><span id="robot.api.parsing--line-7-10"><a id="robot.api.parsing--example-7-10" name="robot.api.parsing--example-7-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-7-11"><a id="robot.api.parsing--example-7-11" name="robot.api.parsing--example-7-11"></a>        <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-7-12"><a id="robot.api.parsing--example-7-12" name="robot.api.parsing--example-7-12"></a>
+</span><span id="robot.api.parsing--line-7-13"><a id="robot.api.parsing--example-7-13" name="robot.api.parsing--example-7-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">visit_KeywordName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-7-14"><a id="robot.api.parsing--example-7-14" name="robot.api.parsing--example-7-14"></a><span class="w">        </span><span class="sd">'''Rename keyword definitions.'''</span>
+</span><span id="robot.api.parsing--line-7-15"><a id="robot.api.parsing--example-7-15" name="robot.api.parsing--example-7-15"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">old_name</span><span class="p">:</span>
+</span><span id="robot.api.parsing--line-7-16"><a id="robot.api.parsing--example-7-16" name="robot.api.parsing--example-7-16"></a>            <span class="n">token</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">get_token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">KEYWORD_NAME</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-7-17"><a id="robot.api.parsing--example-7-17" name="robot.api.parsing--example-7-17"></a>            <span class="n">token</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_name</span>
+</span><span id="robot.api.parsing--line-7-18"><a id="robot.api.parsing--example-7-18" name="robot.api.parsing--example-7-18"></a>
+</span><span id="robot.api.parsing--line-7-19"><a id="robot.api.parsing--example-7-19" name="robot.api.parsing--example-7-19"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">visit_KeywordCall</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-7-20"><a id="robot.api.parsing--example-7-20" name="robot.api.parsing--example-7-20"></a><span class="w">        </span><span class="sd">'''Rename keyword usages.'''</span>
+</span><span id="robot.api.parsing--line-7-21"><a id="robot.api.parsing--example-7-21" name="robot.api.parsing--example-7-21"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">keyword</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">old_name</span><span class="p">:</span>
+</span><span id="robot.api.parsing--line-7-22"><a id="robot.api.parsing--example-7-22" name="robot.api.parsing--example-7-22"></a>            <span class="n">token</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">get_token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">KEYWORD</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-7-23"><a id="robot.api.parsing--example-7-23" name="robot.api.parsing--example-7-23"></a>            <span class="n">token</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_name</span>
+</span><span id="robot.api.parsing--line-7-24"><a id="robot.api.parsing--example-7-24" name="robot.api.parsing--example-7-24"></a>
+</span><span id="robot.api.parsing--line-7-25"><a id="robot.api.parsing--example-7-25" name="robot.api.parsing--example-7-25"></a>
+</span><span id="robot.api.parsing--line-7-26"><a id="robot.api.parsing--example-7-26" name="robot.api.parsing--example-7-26"></a><span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-7-27"><a id="robot.api.parsing--example-7-27" name="robot.api.parsing--example-7-27"></a><span class="n">renamer</span> <span class="o">=</span> <span class="n">KeywordRenamer</span><span class="p">(</span><span class="s1">'Keyword'</span><span class="p">,</span> <span class="s1">'New Name'</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-7-28"><a id="robot.api.parsing--example-7-28" name="robot.api.parsing--example-7-28"></a><span class="n">renamer</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-7-29"><a id="robot.api.parsing--example-7-29" name="robot.api.parsing--example-7-29"></a><span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+</span></code></pre></div></td></tr></table></div>
+<p>If you run the above example using the earlier <code>example.robot</code>, you
 can see that the <code>Keyword</code> keyword has been renamed to <code>New Name</code>. Notice
-that a real keyword renamer needed to take into account also keywords used
+that a real keyword renamer would need to take into account also keywords used
 with setups, teardowns and templates.</p>
 <p>When token values are changed, column offset of the other tokens on same
 line are likely to be wrong. This does not affect saving the model or other
-typical usages, but if it is a problem then the caller needs to updated
+typical usages, but if it is a problem then the caller needs to update
 offsets separately.</p>
 <h3 id="robot.api.parsing--adding-and-removing-nodes">Adding and removing nodes<a class="headerlink" href="#robot.api.parsing--adding-and-removing-nodes" title="Permanent link">&para;</a></h3>
 <p>Bigger changes to the model are somewhat more complicated than just modifying
 existing token values. When doing this kind of changes,
-:class:<code>~robot.parsing.model.visitor.ModelTransformer</code>
+<a class="autorefs autorefs-internal" title="            ModelTransformer" href="../../parsing/model/visitor/#robot.parsing.model.visitor.ModelTransformer">ModelTransformer</a>
 should be used instead of
-:class:<code>~robot.parsing.model.visitor.ModelVisitor</code>
+<a class="autorefs autorefs-internal" title="            ModelVisitor" href="../../parsing/model/visitor/#robot.parsing.model.visitor.ModelVisitor">ModelVisitor</a>
 that was discussed in the previous sections.</p>
-<p>Removing nodes is relative easy and is accomplished by returning <code>None</code>
+<p>Removing nodes is relatively easy and is accomplished by returning <code>None</code>
 from <code>visit_NodeName</code> methods. Remember to return the original node,
 or possibly a replacement node, from all of these methods when you do not
 want a node to be removed.</p>
-<p>Adding nodes requires constructing needed <code>Model objects</code>_ and adding them
+<p>Adding nodes requires constructing needed <a class="autorefs autorefs-internal" href="#robot.api.parsing--model-objects">Model objects</a> and adding them
 to the model. The following example demonstrates both removing and adding nodes.
-If you run it against the earlier :file:<code>example.robot</code>, you see that
+If you run it against the earlier <code>example.robot</code>, you see that
 the first test gets a new keyword, the second test is removed, and
 settings section with documentation is added.</p>
-<p>::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">get_model</span><span class="p">,</span> <span class="n">Documentation</span><span class="p">,</span> <span class="n">EmptyLine</span><span class="p">,</span> <span class="n">KeywordCall</span><span class="p">,</span>
-    <span class="n">ModelTransformer</span><span class="p">,</span> <span class="n">SettingSection</span><span class="p">,</span> <span class="n">SectionHeader</span><span class="p">,</span> <span class="n">Token</span>
-<span class="p">)</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">TestModifier</span><span class="p">(</span><span class="n">ModelTransformer</span><span class="p">):</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">visit_TestCase</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
-        <span class="c1"># The matched `TestCase` node is a block with `header` and</span>
-        <span class="c1"># `body` attributes. `header` is a statement with familiar</span>
-        <span class="c1"># `get_token` and `get_value` methods for getting certain</span>
-        <span class="c1"># tokens or their value.</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">TESTCASE_NAME</span><span class="p">)</span>
-        <span class="c1"># Returning `None` drops the node altogether i.e. removes</span>
-        <span class="c1"># this test.</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'Second example'</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="c1"># Construct new keyword call statement from tokens. See `visit_File`</span>
-        <span class="c1"># below for an example creating statements using `from_params`.</span>
-        <span class="n">new_keyword</span> <span class="o">=</span> <span class="n">KeywordCall</span><span class="p">([</span>
-            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">SEPARATOR</span><span class="p">,</span> <span class="s1">'    '</span><span class="p">),</span>
-            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">KEYWORD</span><span class="p">,</span> <span class="s1">'New Keyword'</span><span class="p">),</span>
-            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">SEPARATOR</span><span class="p">,</span> <span class="s1">'    '</span><span class="p">),</span>
-            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">ARGUMENT</span><span class="p">,</span> <span class="s1">'xxx'</span><span class="p">),</span>
-            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">EOL</span><span class="p">)</span>
-        <span class="p">])</span>
-        <span class="c1"># Add the keyword call to test as the second item.</span>
-        <span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">new_keyword</span><span class="p">)</span>
-        <span class="c1"># No need to call `generic_visit` because we are not</span>
-        <span class="c1"># modifying child nodes. The node itself must to be</span>
-        <span class="c1"># returned to avoid dropping it.</span>
-        <span class="k">return</span> <span class="n">node</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">visit_File</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
-        <span class="c1"># Create settings section with documentation. Needed header and body</span>
-        <span class="c1"># statements are created using `from_params` method. This is typically</span>
-        <span class="c1"># more convenient than creating statements based on tokens like above.</span>
-        <span class="n">settings</span> <span class="o">=</span> <span class="n">SettingSection</span><span class="p">(</span>
-            <span class="n">header</span><span class="o">=</span><span class="n">SectionHeader</span><span class="o">.</span><span class="n">from_params</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">SETTING_HEADER</span><span class="p">),</span>
-            <span class="n">body</span><span class="o">=</span><span class="p">[</span>
-                <span class="n">Documentation</span><span class="o">.</span><span class="n">from_params</span><span class="p">(</span><span class="s1">'This is a really</span><span class="se">\n</span><span class="s1">powerful API!'</span><span class="p">),</span>
-                <span class="n">EmptyLine</span><span class="o">.</span><span class="n">from_params</span><span class="p">()</span>
-            <span class="p">]</span>
-        <span class="p">)</span>
-        <span class="c1"># Add settings to the beginning of the file.</span>
-        <span class="n">node</span><span class="o">.</span><span class="n">sections</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">settings</span><span class="p">)</span>
-        <span class="c1"># Call `generic_visit` to visit also child nodes.</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generic_visit</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
-
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">)</span>
-<span class="n">TestModifier</span><span class="p">()</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-<span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'modified.robot'</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-8-1"> 1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-2"> 2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-3"> 3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-4"> 4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-5"> 5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-6"> 6</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-7"> 7</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-8"> 8</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-9"> 9</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-10">10</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-11">11</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-12">12</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-13">13</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-14">14</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-15">15</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-16">16</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-17">17</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-18">18</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-19">19</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-20">20</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-21">21</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-22">22</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-23">23</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-24">24</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-25">25</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-26">26</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-27">27</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-28">28</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-29">29</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-30">30</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-31">31</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-32">32</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-33">33</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-34">34</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-35">35</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-36">36</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-37">37</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-38">38</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-39">39</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-40">40</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-41">41</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-42">42</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-43">43</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-44">44</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-45">45</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-46">46</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-47">47</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-48">48</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-49">49</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-50">50</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-51">51</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-52">52</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-53">53</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-8-54">54</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-8-1"><a id="robot.api.parsing--example-8-1" name="robot.api.parsing--example-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="robot.api.parsing--line-8-2"><a id="robot.api.parsing--example-8-2" name="robot.api.parsing--example-8-2"></a>    <span class="n">get_model</span><span class="p">,</span> <span class="n">Documentation</span><span class="p">,</span> <span class="n">EmptyLine</span><span class="p">,</span> <span class="n">KeywordCall</span><span class="p">,</span>
+</span><span id="robot.api.parsing--line-8-3"><a id="robot.api.parsing--example-8-3" name="robot.api.parsing--example-8-3"></a>    <span class="n">ModelTransformer</span><span class="p">,</span> <span class="n">SettingSection</span><span class="p">,</span> <span class="n">SectionHeader</span><span class="p">,</span> <span class="n">Token</span>
+</span><span id="robot.api.parsing--line-8-4"><a id="robot.api.parsing--example-8-4" name="robot.api.parsing--example-8-4"></a><span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-5"><a id="robot.api.parsing--example-8-5" name="robot.api.parsing--example-8-5"></a>
+</span><span id="robot.api.parsing--line-8-6"><a id="robot.api.parsing--example-8-6" name="robot.api.parsing--example-8-6"></a>
+</span><span id="robot.api.parsing--line-8-7"><a id="robot.api.parsing--example-8-7" name="robot.api.parsing--example-8-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">TestModifier</span><span class="p">(</span><span class="n">ModelTransformer</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-8-8"><a id="robot.api.parsing--example-8-8" name="robot.api.parsing--example-8-8"></a>
+</span><span id="robot.api.parsing--line-8-9"><a id="robot.api.parsing--example-8-9" name="robot.api.parsing--example-8-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">visit_TestCase</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-8-10"><a id="robot.api.parsing--example-8-10" name="robot.api.parsing--example-8-10"></a>        <span class="c1"># The matched `TestCase` node is a block with `header` and</span>
+</span><span id="robot.api.parsing--line-8-11"><a id="robot.api.parsing--example-8-11" name="robot.api.parsing--example-8-11"></a>        <span class="c1"># `body` attributes. `header` is a statement with familiar</span>
+</span><span id="robot.api.parsing--line-8-12"><a id="robot.api.parsing--example-8-12" name="robot.api.parsing--example-8-12"></a>        <span class="c1"># `get_token` and `get_value` methods for getting certain</span>
+</span><span id="robot.api.parsing--line-8-13"><a id="robot.api.parsing--example-8-13" name="robot.api.parsing--example-8-13"></a>        <span class="c1"># tokens or their value.</span>
+</span><span id="robot.api.parsing--line-8-14"><a id="robot.api.parsing--example-8-14" name="robot.api.parsing--example-8-14"></a>        <span class="n">name</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">get_value</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">TESTCASE_NAME</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-15"><a id="robot.api.parsing--example-8-15" name="robot.api.parsing--example-8-15"></a>        <span class="c1"># Returning `None` drops the node altogether i.e. removes</span>
+</span><span id="robot.api.parsing--line-8-16"><a id="robot.api.parsing--example-8-16" name="robot.api.parsing--example-8-16"></a>        <span class="c1"># this test.</span>
+</span><span id="robot.api.parsing--line-8-17"><a id="robot.api.parsing--example-8-17" name="robot.api.parsing--example-8-17"></a>        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'Second example'</span><span class="p">:</span>
+</span><span id="robot.api.parsing--line-8-18"><a id="robot.api.parsing--example-8-18" name="robot.api.parsing--example-8-18"></a>            <span class="k">return</span> <span class="kc">None</span>
+</span><span id="robot.api.parsing--line-8-19"><a id="robot.api.parsing--example-8-19" name="robot.api.parsing--example-8-19"></a>        <span class="c1"># Construct new keyword call statement from tokens. See `visit_File`</span>
+</span><span id="robot.api.parsing--line-8-20"><a id="robot.api.parsing--example-8-20" name="robot.api.parsing--example-8-20"></a>        <span class="c1"># below for an example creating statements using `from_params`.</span>
+</span><span id="robot.api.parsing--line-8-21"><a id="robot.api.parsing--example-8-21" name="robot.api.parsing--example-8-21"></a>        <span class="n">new_keyword</span> <span class="o">=</span> <span class="n">KeywordCall</span><span class="p">([</span>
+</span><span id="robot.api.parsing--line-8-22"><a id="robot.api.parsing--example-8-22" name="robot.api.parsing--example-8-22"></a>            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">SEPARATOR</span><span class="p">,</span> <span class="s1">'    '</span><span class="p">),</span>
+</span><span id="robot.api.parsing--line-8-23"><a id="robot.api.parsing--example-8-23" name="robot.api.parsing--example-8-23"></a>            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">KEYWORD</span><span class="p">,</span> <span class="s1">'New Keyword'</span><span class="p">),</span>
+</span><span id="robot.api.parsing--line-8-24"><a id="robot.api.parsing--example-8-24" name="robot.api.parsing--example-8-24"></a>            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">SEPARATOR</span><span class="p">,</span> <span class="s1">'    '</span><span class="p">),</span>
+</span><span id="robot.api.parsing--line-8-25"><a id="robot.api.parsing--example-8-25" name="robot.api.parsing--example-8-25"></a>            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">ARGUMENT</span><span class="p">,</span> <span class="s1">'xxx'</span><span class="p">),</span>
+</span><span id="robot.api.parsing--line-8-26"><a id="robot.api.parsing--example-8-26" name="robot.api.parsing--example-8-26"></a>            <span class="n">Token</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">EOL</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-27"><a id="robot.api.parsing--example-8-27" name="robot.api.parsing--example-8-27"></a>        <span class="p">])</span>
+</span><span id="robot.api.parsing--line-8-28"><a id="robot.api.parsing--example-8-28" name="robot.api.parsing--example-8-28"></a>        <span class="c1"># Add the keyword call to test as the second item.</span>
+</span><span id="robot.api.parsing--line-8-29"><a id="robot.api.parsing--example-8-29" name="robot.api.parsing--example-8-29"></a>        <span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">new_keyword</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-30"><a id="robot.api.parsing--example-8-30" name="robot.api.parsing--example-8-30"></a>        <span class="c1"># No need to call `generic_visit` because we are not</span>
+</span><span id="robot.api.parsing--line-8-31"><a id="robot.api.parsing--example-8-31" name="robot.api.parsing--example-8-31"></a>        <span class="c1"># modifying child nodes. The node itself must to be</span>
+</span><span id="robot.api.parsing--line-8-32"><a id="robot.api.parsing--example-8-32" name="robot.api.parsing--example-8-32"></a>        <span class="c1"># returned to avoid dropping it.</span>
+</span><span id="robot.api.parsing--line-8-33"><a id="robot.api.parsing--example-8-33" name="robot.api.parsing--example-8-33"></a>        <span class="k">return</span> <span class="n">node</span>
+</span><span id="robot.api.parsing--line-8-34"><a id="robot.api.parsing--example-8-34" name="robot.api.parsing--example-8-34"></a>
+</span><span id="robot.api.parsing--line-8-35"><a id="robot.api.parsing--example-8-35" name="robot.api.parsing--example-8-35"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">visit_File</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span id="robot.api.parsing--line-8-36"><a id="robot.api.parsing--example-8-36" name="robot.api.parsing--example-8-36"></a>        <span class="c1"># Create settings section with documentation. Needed header and body</span>
+</span><span id="robot.api.parsing--line-8-37"><a id="robot.api.parsing--example-8-37" name="robot.api.parsing--example-8-37"></a>        <span class="c1"># statements are created using `from_params` method. This is typically</span>
+</span><span id="robot.api.parsing--line-8-38"><a id="robot.api.parsing--example-8-38" name="robot.api.parsing--example-8-38"></a>        <span class="c1"># more convenient than creating statements based on tokens like above.</span>
+</span><span id="robot.api.parsing--line-8-39"><a id="robot.api.parsing--example-8-39" name="robot.api.parsing--example-8-39"></a>        <span class="n">settings</span> <span class="o">=</span> <span class="n">SettingSection</span><span class="p">(</span>
+</span><span id="robot.api.parsing--line-8-40"><a id="robot.api.parsing--example-8-40" name="robot.api.parsing--example-8-40"></a>            <span class="n">header</span><span class="o">=</span><span class="n">SectionHeader</span><span class="o">.</span><span class="n">from_params</span><span class="p">(</span><span class="n">Token</span><span class="o">.</span><span class="n">SETTING_HEADER</span><span class="p">),</span>
+</span><span id="robot.api.parsing--line-8-41"><a id="robot.api.parsing--example-8-41" name="robot.api.parsing--example-8-41"></a>            <span class="n">body</span><span class="o">=</span><span class="p">[</span>
+</span><span id="robot.api.parsing--line-8-42"><a id="robot.api.parsing--example-8-42" name="robot.api.parsing--example-8-42"></a>                <span class="n">Documentation</span><span class="o">.</span><span class="n">from_params</span><span class="p">(</span><span class="s1">'This is a really</span><span class="se">\n</span><span class="s1">powerful API!'</span><span class="p">),</span>
+</span><span id="robot.api.parsing--line-8-43"><a id="robot.api.parsing--example-8-43" name="robot.api.parsing--example-8-43"></a>                <span class="n">EmptyLine</span><span class="o">.</span><span class="n">from_params</span><span class="p">()</span>
+</span><span id="robot.api.parsing--line-8-44"><a id="robot.api.parsing--example-8-44" name="robot.api.parsing--example-8-44"></a>            <span class="p">]</span>
+</span><span id="robot.api.parsing--line-8-45"><a id="robot.api.parsing--example-8-45" name="robot.api.parsing--example-8-45"></a>        <span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-46"><a id="robot.api.parsing--example-8-46" name="robot.api.parsing--example-8-46"></a>        <span class="c1"># Add settings to the beginning of the file.</span>
+</span><span id="robot.api.parsing--line-8-47"><a id="robot.api.parsing--example-8-47" name="robot.api.parsing--example-8-47"></a>        <span class="n">node</span><span class="o">.</span><span class="n">sections</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">settings</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-48"><a id="robot.api.parsing--example-8-48" name="robot.api.parsing--example-8-48"></a>        <span class="c1"># Call `generic_visit` to visit also child nodes.</span>
+</span><span id="robot.api.parsing--line-8-49"><a id="robot.api.parsing--example-8-49" name="robot.api.parsing--example-8-49"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generic_visit</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-50"><a id="robot.api.parsing--example-8-50" name="robot.api.parsing--example-8-50"></a>
+</span><span id="robot.api.parsing--line-8-51"><a id="robot.api.parsing--example-8-51" name="robot.api.parsing--example-8-51"></a>
+</span><span id="robot.api.parsing--line-8-52"><a id="robot.api.parsing--example-8-52" name="robot.api.parsing--example-8-52"></a><span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-53"><a id="robot.api.parsing--example-8-53" name="robot.api.parsing--example-8-53"></a><span class="n">TestModifier</span><span class="p">()</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-8-54"><a id="robot.api.parsing--example-8-54" name="robot.api.parsing--example-8-54"></a><span class="n">model</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'modified.robot'</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
 <h3 id="robot.api.parsing--executing-model">Executing model<a class="headerlink" href="#robot.api.parsing--executing-model" title="Permanent link">&para;</a></h3>
 <p>It is possible to convert a parsed and possibly modified model into an
-executable :class:<code>~robot.running.model.TestSuite</code> structure by using its
-:func:<code>~robot.running.model.TestSuite.from_model</code> class method. In this case
-the :func:<code>~.parser.parser.get_model</code> function should be given the <code>curdir</code>
-argument to get possible <code>${CURDIR}</code> variable resolved correctly.</p>
-<p>::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code> <span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestSuite</span>
- <span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span>
+executable <a class="autorefs autorefs-internal" title="            TestSuite" href="../../running/model/#robot.running.model.TestSuite">TestSuite</a> structure by using its
+<a class="autorefs autorefs-internal" title="            from_model
 
- <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">,</span> <span class="n">curdir</span><span class="o">=</span><span class="s1">'/home/robot/example'</span><span class="p">)</span>
- <span class="c1"># modify model as needed</span>
- <span class="n">suite</span> <span class="o">=</span> <span class="n">TestSuite</span><span class="o">.</span><span class="n">from_model</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
- <span class="n">suite</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-</code></pre></div></td></tr></table></div>
+
+  
+      classmethod
+  " href="../../running/model/#robot.running.model.TestSuite.from_model">from_model</a> class method. In this case
+the <a class="autorefs autorefs-internal" title="            get_model" href="../../parsing/parser/parser/#robot.parsing.parser.parser.get_model">get_model</a> function should be given the <code>curdir</code>
+argument to get possible <code>${CURDIR}</code> variable resolved correctly.</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.api.parsing--example-9-1">1</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-9-2">2</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-9-3">3</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-9-4">4</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-9-5">5</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-9-6">6</a></span>
+<span class="normal"><a href="#robot.api.parsing--example-9-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.api.parsing--line-9-1"><a id="robot.api.parsing--example-9-1" name="robot.api.parsing--example-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestSuite</span>
+</span><span id="robot.api.parsing--line-9-2"><a id="robot.api.parsing--example-9-2" name="robot.api.parsing--example-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api.parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span>
+</span><span id="robot.api.parsing--line-9-3"><a id="robot.api.parsing--example-9-3" name="robot.api.parsing--example-9-3"></a>
+</span><span id="robot.api.parsing--line-9-4"><a id="robot.api.parsing--example-9-4" name="robot.api.parsing--example-9-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s1">'example.robot'</span><span class="p">,</span> <span class="n">curdir</span><span class="o">=</span><span class="s1">'/home/robot/example'</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-9-5"><a id="robot.api.parsing--example-9-5" name="robot.api.parsing--example-9-5"></a><span class="c1"># modify model as needed</span>
+</span><span id="robot.api.parsing--line-9-6"><a id="robot.api.parsing--example-9-6" name="robot.api.parsing--example-9-6"></a><span class="n">suite</span> <span class="o">=</span> <span class="n">TestSuite</span><span class="o">.</span><span class="n">from_model</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</span><span id="robot.api.parsing--line-9-7"><a id="robot.api.parsing--example-9-7" name="robot.api.parsing--example-9-7"></a><span class="n">suite</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</span></code></pre></div></td></tr></table></div>
 <p>For more details about executing the created
-:class:<code>~robot.running.model.TestSuite</code> object, see the documentation
-of its :meth:<code>~robot.running.model.TestSuite.run</code> method. Notice also
+<a class="autorefs autorefs-internal" title="            TestSuite" href="../../running/model/#robot.running.model.TestSuite">TestSuite</a> object, see the documentation
+of its <a class="autorefs autorefs-internal" title="            run" href="../../running/model/#robot.running.model.TestSuite.run">run</a> method. Notice also
 that if you do not need to modify the parsed model, it is easier to
 get the executable suite by using the
-:func:<code>~robot.running.model.TestSuite.from_file_system</code> class method.</p>
+<a class="autorefs autorefs-internal" title="            from_file_system
+
+
+  
+      classmethod
+  " href="../../running/model/#robot.running.model.TestSuite.from_file_system">from_file_system</a> class method.</p>
 
 
 
@@ -11255,6 +11266,230 @@ get the executable suite by using the
 
 
 <div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

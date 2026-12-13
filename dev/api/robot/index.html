@@ -10324,6 +10324,30 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#robot.__all__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;__all__
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot.__version__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;__version__
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10359,6 +10383,16 @@
     
       <li>
         <a href="#robot.run_cli"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;run_cli</a>
+        
+      </li>
+    
+      <li>
+        <a href="#robot.__all__"><code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;__all__</a>
+        
+      </li>
+    
+      <li>
+        <a href="#robot.__version__"><code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;__version__</a>
         
       </li>
     
@@ -10432,6 +10466,14 @@ this package are for internal usage and may change without a prior notice.</p>
 
 
 
+
+
+
+
+
+
+
+
 <div class="doc doc-object doc-function">
 
 
@@ -10446,32 +10488,73 @@ this package are for internal usage and may change without a prior notice.</p>
     <div class="doc doc-contents ">
 
         <p>Command line execution entry point for post-processing outputs.</p>
-<p>:param arguments: Command line options and arguments as a list of strings.
-    Defaults to <code>sys.argv[1:]</code> if not given.
-:param exit: If <code>True</code>, call <code>sys.exit</code> with the return code denoting
-    execution status, otherwise just return the rc.</p>
-<p>Entry point used when post-processing outputs from the command line, but
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>arguments</code>
+            </td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Command line options and arguments as a list of strings.
+Defaults to <code>sys.argv[1:]</code> if not given.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>exit</code>
+            </td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>True</code>, call <code>sys.exit</code> with the return code denoting
+execution status, otherwise just return the rc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Entry point used when post-processing outputs from the command line, but
 can also be used by custom scripts. Especially useful if the script itself
 needs to accept same arguments as accepted by Rebot, because the script can
 just pass them forward directly along with the possible default values it
 sets itself.</p>
-<p>Example::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">rebot_cli</span>
-
-<span class="n">rebot_cli</span><span class="p">([</span><span class="s1">'--name'</span><span class="p">,</span> <span class="s1">'Example'</span><span class="p">,</span> <span class="s1">'--log'</span><span class="p">,</span> <span class="s1">'NONE'</span><span class="p">,</span> <span class="s1">'o1.xml'</span><span class="p">,</span> <span class="s1">'o2.xml'</span><span class="p">])</span>
-</code></pre></div></td></tr></table></div>
-<p>See also the :func:<code>rebot</code> function that allows setting options as keyword
+<p>Example:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot_cli--example-0-1">1</a></span>
+<span class="normal"><a href="#robot.rebot_cli--example-0-2">2</a></span>
+<span class="normal"><a href="#robot.rebot_cli--example-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.rebot_cli--line-0-1"><a id="robot.rebot_cli--example-0-1" name="robot.rebot_cli--example-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">rebot_cli</span>
+</span><span id="robot.rebot_cli--line-0-2"><a id="robot.rebot_cli--example-0-2" name="robot.rebot_cli--example-0-2"></a>
+</span><span id="robot.rebot_cli--line-0-3"><a id="robot.rebot_cli--example-0-3" name="robot.rebot_cli--example-0-3"></a><span class="n">rebot_cli</span><span class="p">([</span><span class="s1">'--name'</span><span class="p">,</span> <span class="s1">'Example'</span><span class="p">,</span> <span class="s1">'--log'</span><span class="p">,</span> <span class="s1">'NONE'</span><span class="p">,</span> <span class="s1">'o1.xml'</span><span class="p">,</span> <span class="s1">'o2.xml'</span><span class="p">])</span>
+</span></code></pre></div></td></tr></table></div>
+<p>See also the <a class="autorefs autorefs-internal" title="            rebot" href="rebot/#robot.rebot.rebot">rebot</a> function that allows setting options as keyword
 arguments like <code>name="Example"</code> and generally has a richer API for
 programmatic Rebot execution.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/robot/rebot.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot_cli--source--example-0-377">377</a></span>
-<span class="normal"><a href="#robot.rebot_cli--source--example-0-378">378</a></span>
-<span class="normal"><a href="#robot.rebot_cli--source--example-0-379">379</a></span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.rebot_cli--source--example-0-379">379</a></span>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-380">380</a></span>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-381">381</a></span>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-382">382</a></span>
@@ -10495,33 +10578,41 @@ programmatic Rebot execution.</p>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-400">400</a></span>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-401">401</a></span>
 <span class="normal"><a href="#robot.rebot_cli--source--example-0-402">402</a></span>
-<span class="normal"><a href="#robot.rebot_cli--source--example-0-403">403</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.rebot_cli--source--line-0-377"><a id="robot.rebot_cli--source--example-0-377" name="robot.rebot_cli--source--example-0-377"></a><span class="k">def</span><span class="w"> </span><span class="nf">rebot_cli</span><span class="p">(</span><span class="n">arguments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-</span><span id="robot.rebot_cli--source--line-0-378"><a id="robot.rebot_cli--source--example-0-378" name="robot.rebot_cli--source--example-0-378"></a><span class="w">    </span><span class="sd">"""Command line execution entry point for post-processing outputs.</span>
-</span><span id="robot.rebot_cli--source--line-0-379"><a id="robot.rebot_cli--source--example-0-379" name="robot.rebot_cli--source--example-0-379"></a>
-</span><span id="robot.rebot_cli--source--line-0-380"><a id="robot.rebot_cli--source--example-0-380" name="robot.rebot_cli--source--example-0-380"></a><span class="sd">    :param arguments: Command line options and arguments as a list of strings.</span>
-</span><span id="robot.rebot_cli--source--line-0-381"><a id="robot.rebot_cli--source--example-0-381" name="robot.rebot_cli--source--example-0-381"></a><span class="sd">        Defaults to ``sys.argv[1:]`` if not given.</span>
-</span><span id="robot.rebot_cli--source--line-0-382"><a id="robot.rebot_cli--source--example-0-382" name="robot.rebot_cli--source--example-0-382"></a><span class="sd">    :param exit: If ``True``, call ``sys.exit`` with the return code denoting</span>
-</span><span id="robot.rebot_cli--source--line-0-383"><a id="robot.rebot_cli--source--example-0-383" name="robot.rebot_cli--source--example-0-383"></a><span class="sd">        execution status, otherwise just return the rc.</span>
-</span><span id="robot.rebot_cli--source--line-0-384"><a id="robot.rebot_cli--source--example-0-384" name="robot.rebot_cli--source--example-0-384"></a>
-</span><span id="robot.rebot_cli--source--line-0-385"><a id="robot.rebot_cli--source--example-0-385" name="robot.rebot_cli--source--example-0-385"></a><span class="sd">    Entry point used when post-processing outputs from the command line, but</span>
-</span><span id="robot.rebot_cli--source--line-0-386"><a id="robot.rebot_cli--source--example-0-386" name="robot.rebot_cli--source--example-0-386"></a><span class="sd">    can also be used by custom scripts. Especially useful if the script itself</span>
-</span><span id="robot.rebot_cli--source--line-0-387"><a id="robot.rebot_cli--source--example-0-387" name="robot.rebot_cli--source--example-0-387"></a><span class="sd">    needs to accept same arguments as accepted by Rebot, because the script can</span>
-</span><span id="robot.rebot_cli--source--line-0-388"><a id="robot.rebot_cli--source--example-0-388" name="robot.rebot_cli--source--example-0-388"></a><span class="sd">    just pass them forward directly along with the possible default values it</span>
-</span><span id="robot.rebot_cli--source--line-0-389"><a id="robot.rebot_cli--source--example-0-389" name="robot.rebot_cli--source--example-0-389"></a><span class="sd">    sets itself.</span>
-</span><span id="robot.rebot_cli--source--line-0-390"><a id="robot.rebot_cli--source--example-0-390" name="robot.rebot_cli--source--example-0-390"></a>
-</span><span id="robot.rebot_cli--source--line-0-391"><a id="robot.rebot_cli--source--example-0-391" name="robot.rebot_cli--source--example-0-391"></a><span class="sd">    Example::</span>
-</span><span id="robot.rebot_cli--source--line-0-392"><a id="robot.rebot_cli--source--example-0-392" name="robot.rebot_cli--source--example-0-392"></a>
-</span><span id="robot.rebot_cli--source--line-0-393"><a id="robot.rebot_cli--source--example-0-393" name="robot.rebot_cli--source--example-0-393"></a><span class="sd">        from robot import rebot_cli</span>
-</span><span id="robot.rebot_cli--source--line-0-394"><a id="robot.rebot_cli--source--example-0-394" name="robot.rebot_cli--source--example-0-394"></a>
-</span><span id="robot.rebot_cli--source--line-0-395"><a id="robot.rebot_cli--source--example-0-395" name="robot.rebot_cli--source--example-0-395"></a><span class="sd">        rebot_cli(['--name', 'Example', '--log', 'NONE', 'o1.xml', 'o2.xml'])</span>
-</span><span id="robot.rebot_cli--source--line-0-396"><a id="robot.rebot_cli--source--example-0-396" name="robot.rebot_cli--source--example-0-396"></a>
-</span><span id="robot.rebot_cli--source--line-0-397"><a id="robot.rebot_cli--source--example-0-397" name="robot.rebot_cli--source--example-0-397"></a><span class="sd">    See also the :func:`rebot` function that allows setting options as keyword</span>
-</span><span id="robot.rebot_cli--source--line-0-398"><a id="robot.rebot_cli--source--example-0-398" name="robot.rebot_cli--source--example-0-398"></a><span class="sd">    arguments like ``name="Example"`` and generally has a richer API for</span>
-</span><span id="robot.rebot_cli--source--line-0-399"><a id="robot.rebot_cli--source--example-0-399" name="robot.rebot_cli--source--example-0-399"></a><span class="sd">    programmatic Rebot execution.</span>
-</span><span id="robot.rebot_cli--source--line-0-400"><a id="robot.rebot_cli--source--example-0-400" name="robot.rebot_cli--source--example-0-400"></a><span class="sd">    """</span>
-</span><span id="robot.rebot_cli--source--line-0-401"><a id="robot.rebot_cli--source--example-0-401" name="robot.rebot_cli--source--example-0-401"></a>    <span class="k">if</span> <span class="n">arguments</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="robot.rebot_cli--source--line-0-402"><a id="robot.rebot_cli--source--example-0-402" name="robot.rebot_cli--source--example-0-402"></a>        <span class="n">arguments</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
-</span><span id="robot.rebot_cli--source--line-0-403"><a id="robot.rebot_cli--source--example-0-403" name="robot.rebot_cli--source--example-0-403"></a>    <span class="k">return</span> <span class="n">Rebot</span><span class="p">()</span><span class="o">.</span><span class="n">execute_cli</span><span class="p">(</span><span class="n">arguments</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="n">exit</span><span class="p">)</span>
+<span class="normal"><a href="#robot.rebot_cli--source--example-0-403">403</a></span>
+<span class="normal"><a href="#robot.rebot_cli--source--example-0-404">404</a></span>
+<span class="normal"><a href="#robot.rebot_cli--source--example-0-405">405</a></span>
+<span class="normal"><a href="#robot.rebot_cli--source--example-0-406">406</a></span>
+<span class="normal"><a href="#robot.rebot_cli--source--example-0-407">407</a></span>
+<span class="normal"><a href="#robot.rebot_cli--source--example-0-408">408</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.rebot_cli--source--line-0-379"><a id="robot.rebot_cli--source--example-0-379" name="robot.rebot_cli--source--example-0-379"></a><span class="k">def</span><span class="w"> </span><span class="nf">rebot_cli</span><span class="p">(</span><span class="n">arguments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+</span><span id="robot.rebot_cli--source--line-0-380"><a id="robot.rebot_cli--source--example-0-380" name="robot.rebot_cli--source--example-0-380"></a><span class="w">    </span><span class="sd">"""Command line execution entry point for post-processing outputs.</span>
+</span><span id="robot.rebot_cli--source--line-0-381"><a id="robot.rebot_cli--source--example-0-381" name="robot.rebot_cli--source--example-0-381"></a>
+</span><span id="robot.rebot_cli--source--line-0-382"><a id="robot.rebot_cli--source--example-0-382" name="robot.rebot_cli--source--example-0-382"></a><span class="sd">    Args:</span>
+</span><span id="robot.rebot_cli--source--line-0-383"><a id="robot.rebot_cli--source--example-0-383" name="robot.rebot_cli--source--example-0-383"></a><span class="sd">        arguments: Command line options and arguments as a list of strings.</span>
+</span><span id="robot.rebot_cli--source--line-0-384"><a id="robot.rebot_cli--source--example-0-384" name="robot.rebot_cli--source--example-0-384"></a><span class="sd">            Defaults to `sys.argv[1:]` if not given.</span>
+</span><span id="robot.rebot_cli--source--line-0-385"><a id="robot.rebot_cli--source--example-0-385" name="robot.rebot_cli--source--example-0-385"></a><span class="sd">        exit: If `True`, call `sys.exit` with the return code denoting</span>
+</span><span id="robot.rebot_cli--source--line-0-386"><a id="robot.rebot_cli--source--example-0-386" name="robot.rebot_cli--source--example-0-386"></a><span class="sd">            execution status, otherwise just return the rc.</span>
+</span><span id="robot.rebot_cli--source--line-0-387"><a id="robot.rebot_cli--source--example-0-387" name="robot.rebot_cli--source--example-0-387"></a>
+</span><span id="robot.rebot_cli--source--line-0-388"><a id="robot.rebot_cli--source--example-0-388" name="robot.rebot_cli--source--example-0-388"></a><span class="sd">    Entry point used when post-processing outputs from the command line, but</span>
+</span><span id="robot.rebot_cli--source--line-0-389"><a id="robot.rebot_cli--source--example-0-389" name="robot.rebot_cli--source--example-0-389"></a><span class="sd">    can also be used by custom scripts. Especially useful if the script itself</span>
+</span><span id="robot.rebot_cli--source--line-0-390"><a id="robot.rebot_cli--source--example-0-390" name="robot.rebot_cli--source--example-0-390"></a><span class="sd">    needs to accept same arguments as accepted by Rebot, because the script can</span>
+</span><span id="robot.rebot_cli--source--line-0-391"><a id="robot.rebot_cli--source--example-0-391" name="robot.rebot_cli--source--example-0-391"></a><span class="sd">    just pass them forward directly along with the possible default values it</span>
+</span><span id="robot.rebot_cli--source--line-0-392"><a id="robot.rebot_cli--source--example-0-392" name="robot.rebot_cli--source--example-0-392"></a><span class="sd">    sets itself.</span>
+</span><span id="robot.rebot_cli--source--line-0-393"><a id="robot.rebot_cli--source--example-0-393" name="robot.rebot_cli--source--example-0-393"></a>
+</span><span id="robot.rebot_cli--source--line-0-394"><a id="robot.rebot_cli--source--example-0-394" name="robot.rebot_cli--source--example-0-394"></a><span class="sd">    Example:</span>
+</span><span id="robot.rebot_cli--source--line-0-395"><a id="robot.rebot_cli--source--example-0-395" name="robot.rebot_cli--source--example-0-395"></a>
+</span><span id="robot.rebot_cli--source--line-0-396"><a id="robot.rebot_cli--source--example-0-396" name="robot.rebot_cli--source--example-0-396"></a><span class="sd">    ```python</span>
+</span><span id="robot.rebot_cli--source--line-0-397"><a id="robot.rebot_cli--source--example-0-397" name="robot.rebot_cli--source--example-0-397"></a><span class="sd">    from robot import rebot_cli</span>
+</span><span id="robot.rebot_cli--source--line-0-398"><a id="robot.rebot_cli--source--example-0-398" name="robot.rebot_cli--source--example-0-398"></a>
+</span><span id="robot.rebot_cli--source--line-0-399"><a id="robot.rebot_cli--source--example-0-399" name="robot.rebot_cli--source--example-0-399"></a><span class="sd">    rebot_cli(['--name', 'Example', '--log', 'NONE', 'o1.xml', 'o2.xml'])</span>
+</span><span id="robot.rebot_cli--source--line-0-400"><a id="robot.rebot_cli--source--example-0-400" name="robot.rebot_cli--source--example-0-400"></a><span class="sd">    ```</span>
+</span><span id="robot.rebot_cli--source--line-0-401"><a id="robot.rebot_cli--source--example-0-401" name="robot.rebot_cli--source--example-0-401"></a>
+</span><span id="robot.rebot_cli--source--line-0-402"><a id="robot.rebot_cli--source--example-0-402" name="robot.rebot_cli--source--example-0-402"></a><span class="sd">    See also the [rebot][robot.rebot.rebot] function that allows setting options as keyword</span>
+</span><span id="robot.rebot_cli--source--line-0-403"><a id="robot.rebot_cli--source--example-0-403" name="robot.rebot_cli--source--example-0-403"></a><span class="sd">    arguments like `name="Example"` and generally has a richer API for</span>
+</span><span id="robot.rebot_cli--source--line-0-404"><a id="robot.rebot_cli--source--example-0-404" name="robot.rebot_cli--source--example-0-404"></a><span class="sd">    programmatic Rebot execution.</span>
+</span><span id="robot.rebot_cli--source--line-0-405"><a id="robot.rebot_cli--source--example-0-405" name="robot.rebot_cli--source--example-0-405"></a><span class="sd">    """</span>
+</span><span id="robot.rebot_cli--source--line-0-406"><a id="robot.rebot_cli--source--example-0-406" name="robot.rebot_cli--source--example-0-406"></a>    <span class="k">if</span> <span class="n">arguments</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="robot.rebot_cli--source--line-0-407"><a id="robot.rebot_cli--source--example-0-407" name="robot.rebot_cli--source--example-0-407"></a>        <span class="n">arguments</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+</span><span id="robot.rebot_cli--source--line-0-408"><a id="robot.rebot_cli--source--example-0-408" name="robot.rebot_cli--source--example-0-408"></a>    <span class="k">return</span> <span class="n">Rebot</span><span class="p">()</span><span class="o">.</span><span class="n">execute_cli</span><span class="p">(</span><span class="n">arguments</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="n">exit</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -10659,7 +10750,7 @@ programmatic test execution.</p>
 <span class="normal"><a href="#robot.run_cli--source--example-0-550">550</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.run_cli--source--line-0-519"><a id="robot.run_cli--source--example-0-519" name="robot.run_cli--source--example-0-519"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_cli</span><span class="p">(</span><span class="n">arguments</span><span class="p">:</span> <span class="s1">'list[str]|None'</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">exit</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 </span><span id="robot.run_cli--source--line-0-520"><a id="robot.run_cli--source--example-0-520" name="robot.run_cli--source--example-0-520"></a><span class="w">    </span><span class="sd">"""Command line execution entry point for running tests.</span>
 </span><span id="robot.run_cli--source--line-0-521"><a id="robot.run_cli--source--example-0-521" name="robot.run_cli--source--example-0-521"></a>
-</span><span id="robot.run_cli--source--line-0-522"><a id="robot.run_cli--source--example-0-522" name="robot.run_cli--source--example-0-522"></a><span class="sd">    Parameters:</span>
+</span><span id="robot.run_cli--source--line-0-522"><a id="robot.run_cli--source--example-0-522" name="robot.run_cli--source--example-0-522"></a><span class="sd">    Args:</span>
 </span><span id="robot.run_cli--source--line-0-523"><a id="robot.run_cli--source--example-0-523" name="robot.run_cli--source--example-0-523"></a><span class="sd">        arguments: Command line options and arguments as a list of strings.</span>
 </span><span id="robot.run_cli--source--line-0-524"><a id="robot.run_cli--source--example-0-524" name="robot.run_cli--source--example-0-524"></a><span class="sd">            Defaults to `sys.argv[1:]` if not given.</span>
 </span><span id="robot.run_cli--source--line-0-525"><a id="robot.run_cli--source--example-0-525" name="robot.run_cli--source--example-0-525"></a><span class="sd">        exit: If `True`, call `sys.exit` with the return code denoting</span>
@@ -10693,6 +10784,72 @@ programmatic test execution.</p>
     </div>
 
 </div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="robot.__all__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">__all__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#robot.__all__" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'rebot'</span><span class="p">,</span> <span class="s1">'rebot_cli'</span><span class="p">,</span> <span class="s1">'run'</span><span class="p">,</span> <span class="s1">'run_cli'</span><span class="p">]</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="robot.__version__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">__version__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#robot.__version__" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="n">__version__</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="            get_version (robot.version.get_version)" href="version/#robot.version.get_version">get_version</a></span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
 
 
 

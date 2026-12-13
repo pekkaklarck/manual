@@ -3,12 +3,12 @@
   "name": "BuiltIn",
   "doc": "An always available standard library with often needed keywords.\n\n`BuiltIn` is Robot Framework's standard library that provides a set\nof often needed generic keywords. It is imported automatically and\nthus always available. The provided keywords can be used, for example,\nfor verifications (e.g. [Should Be Equal], [Should Contain]),\nconversions (e.g. [Convert To Integer]) and for various other purposes\n(e.g. [Log], [Sleep], [Run Keyword If], [Set Global Variable]).\n\n### Table of contents\n\n%TOC%\n\n# Controlling failure messages\n\n## Overriding default error message\n\nVarious validation keywords accept `msg` and `values` arguments that\ncan be used to override keyword specific default failure messages.\n\n- If `msg` is given and `values` gets a true value (default),\n  the failure message is `<msg>: <default-message>`.\n- If `msg` is given and `values` gets a false value, the message\n  is simply `<msg>`.\n\nExamples:\n```robotframework\n*** Test Cases ***\nDefault error message\n    [Documentation]    Fails with \"x != y\".\n    Should Be Equal    x    y\n\nCustom error message\n    [Documentation]    Fails with \"Message: x != y\".\n    Should Be Equal    x    y    Message\n\nCustom error message without values\n    [Documentation]    Fails with \"Message\".\n    Should Be Equal    x    y    Message    values=False\n```\n\n## HTML messages\n\nIt is possible to use HTML formatting in failure messages by prefixing\nmessages with `*HTML*`. Notice that this is not limited to the BuiltIn\nlibrary, but works with any error message.\n\nExample:\n```robotframework\n*** Test Cases ***\nHTML message\n    Fail   *HTML* <b>Message</b>\n```\n\n# String and bytes normalization\n\nVarious validation keywords accept `ignore_case`, `strip_spaces` and\n`collapse_spaces` arguments that make it possible to normalize strings\nand bytes before comparison. They are all `False` by default, which means\nthat no normalization is done, but they can be individually enabled:\n\n- If `ignore_case` is given a true value, comparison is case-insensitive.\n-  If `strip_spaces` is given a value `LEADING` or `TRAILING`\n   (case-insensitive), leading or trailing spaces, respectively, are removed\n   before comparison. This includes all white space characters such as\n   newlines and tabs.\n- If `strip_spaces` is given any other true value, both leading and trailing\n  spaces are removed.\n- If `collapse_spaces` is given a true value, white space characters are\n  normalized to ASCII spaces and consecutive spaces are collapsed into\n  a single space.\n\nIf validated items are collections like lists or dictionaries, string and bytes\nnormalization is done recursively.\n\nSupport for bytes normalization and recursive normalization with collections\nare new in Robot Framework 7.4.\n\n# String representations\n\nSeveral keywords log values and report errors explicitly or implicitly.\nBy default, these messages use human-readable string representation, which\nmeans that strings like `Hello` and numbers like `42` are shown as-is.\nMost of the time this is the desired behavior, but there are some problems\nas well:\n\n- It is not possible to see difference between different objects that\n  have the same string representation like string `42` and integer `42`.\n  [Should Be Equal] and some other keywords add the type information to\n  the error message in these cases, though.\n\n- Non-printable characters such as the null byte are not visible.\n\n- Trailing whitespace is not visible.\n\n- Different newlines (`\\r\\n` on Windows, `\\n` elsewhere) cannot\n  be separated from each others.\n\n- There are several Unicode characters that are different but look the\n  same. One example is the Latin `a` (`\\u0061`) and the Cyrillic\n  `\u0430` (`\\u0430`). Error messages like `a != \u0430` are not very helpful.\n\n- Some Unicode characters can be represented using [different forms][NFC].\n  For example, `\u00e4` can be represented either as a single code point\n  `\\u00e4` or using two combined code points `\\u0061` and `\\u0308`.\n  Such forms are considered canonically equivalent, but strings\n  containing them are not considered equal when compared in Python. Error\n  messages like `\u00e4 != \u00e4` are not that helpful either.\n\n- Containers such as lists and dictionaries are formatted into a single\n  line making it hard to see individual items they contain.\n\nTo overcome the above problems, some keywords such as [Log] and\n[Should Be Equal] have an optional `formatter` argument that can be\nused to configure the string representation. The supported values are\n`str` (default), `repr`, and `ascii` that work similarly as\n[Python built-in functions](https://docs.python.org/library/functions.html)\nwith same names. More detailed semantics are explained below.\n\n## str\n\nUse the human-readable string representation. Equivalent to using\n[str()](https://docs.python.org/3/library/functions.html#func-str) in Python.\nThis is the default.\n\n## repr\n\nUse the machine-readable string representation. Similar to using\n[repr()](https://docs.python.org/3/library/functions.html#repr) in Python,\nwhich means that strings like `Hello` are logged like `'Hello'`, newlines\nand non-printable characters are escaped like `\\n` and `\\x00`, and so on.\nNon-ASCII characters are shown as-is like `\u00e4`.\n\nIn this mode bigger lists, dictionaries and other collections are\npretty-printed so that there is one item per row.\n\n## ascii\n\nSame as using [ascii()](https://docs.python.org/3/library/functions.html#ascii)\nin Python. Similar to using `repr` explained above, but with the following\ndifferences:\n\n- Non-ASCII characters are escaped like `\\xe4` instead of\n  showing them as-is like `\u00e4`. This makes it easier to see differences\n  between Unicode characters that are not equal but look the same.\n- Collections are not pretty-printed.\n\n# Evaluating expressions\n\nMany keywords, such as [Evaluate], [Run Keyword If] and [Should Be True],\naccept an expression that is evaluated in Python.\n\n## Evaluation namespace\n\nExpressions are evaluated using Python's\n[eval](https://docs.python.org/library/functions.html#eval) function so\nthat all Python built-ins like `len()` and `int()` are available.\nIn addition to that, all unrecognized variables are considered to be\nmodules that are automatically imported. It is possible to use all\navailable Python modules, including the standard modules and the installed\nthird party modules.\n\nExamples:\n```robotframework\n*** Test Cases ***\nEvaluating expressions\n    Should Be True    len('${result}') > 3\n    Run Keyword If    os.sep == '/'    Non-Windows Keyword\n    ${version} =      Evaluate    robot.__version__\n```\n\n[Evaluate] also allows configuring the execution namespace with a custom\nnamespace and with custom modules to be imported. The latter functionality\nis useful in special cases where the automatic module import does not work\nsuch as when using nested modules like `rootmod.submod` or list\ncomprehensions. See the documentation of the [Evaluate] keyword for mode\ndetails.\n\n## Variables in expressions\n\nWhen a variable is used in the expressing using the normal `${variable}`\nsyntax, its value is replaced before the expression is evaluated. This\nmeans that the value used in the expression will be the string\nrepresentation of the variable value, not the variable value itself.\nThis is not a problem with numbers and other objects that have a string\nrepresentation that can be evaluated directly, but with other objects\nthe behavior depends on the string representation. Most importantly,\nstrings must always be quoted, and if they can contain newlines, they must\nbe triple quoted.\n\nExamples:\n```robotframework\n*** Test Cases ***\nNormal variables\n    Should Be True    ${rc} < 10\n    Run Keyword If    '${status}' == 'PASS'        Log    Passed\n    Run Keyword If    'FAIL' in '''${output}'''    Log    Output contains FAIL\n```\n\nActual variables values are also available in the evaluation namespace.\nThey can be accessed using special variable syntax without the curly\nbraces like `$variable`. These variables should never be quoted.\n\nExamples:\n```robotframework\n*** Test Cases ***\nSpecial variable syntax\n    Should Be True    $rc < 10\n    Run Keyword If    $status == 'PASS'    Log    Passed\n    Run Keyword If    'FAIL' in $output    Log    Output contains FAIL\n    Should Be True    len($result) > 1 and $result[1] == 'OK'\n    Should Be True    $result is not None\n```\n\nUsing the `$variable` syntax slows down expression evaluation a little.\nThis should not typically matter, but should be taken into account if\ncomplex expressions are evaluated often and there are strict time constrains.\n\nNotice that instead of creating complicated expressions, it is often better\nto move the logic into a library. That eases maintenance and can also\nenhance execution speed.\n\n# Using variables with keywords creating or accessing variables\n\nThis library has special keywords [Set Global Variable], [Set Suite Variable],\n[Set Test Variable] and [Set Local Variable] for creating variables in\ndifferent scopes. These keywords take the variable name and its value as\narguments. The name can be given using the normal `${variable}` syntax or\nin escaped format either like `$variable` or `\\${variable}`. For example,\nthese are typically equivalent and create new suite level variable\n`${name}` with value `value`:\n\n```robotframework\n*** Test Cases ***\nNormal variable syntax\n    Set Suite Variable    ${name}     value\n\nEscaped by removing curly braces\n    Set Suite Variable    $name       value\n\nEscaped with backslash\n    Set Suite Variable    \\${name}    value\n```\n\nA problem with using the normal `${variable}` syntax is that these\nkeywords cannot easily know is the idea to create a variable with exactly\nthat name or does that variable actually contain the name of the variable\nto create. If the variable does not initially exist, it will always be\ncreated. If it exists and its value is a variable name either in the normal\nor in the escaped syntax, variable with *that* name is created instead.\nFor example, if `${name}` variable would exist and contain value\n`$example`, the earlier examples would have created different variables.\n\nBecause the behavior when using the normal `${variable}` syntax depends\non the possible existing value of the variable, it is highly recommended\nto use the escaped `$variable` or `\\${variable}` format instead.\n\nThis same problem occurs also with special keywords for accessing variables\n[Get Variable Value], [Variable Should Exist] and [Variable Should Not Exist].\n\nNotice that the [VAR syntax] introduced in Robot Framework 7.0 can be used\nto create local variables as well as variables in different scopes.\nIt thus unifies creating variables, and it also avoids all the problems\ndiscussed above. It is recommended to use that syntax instead of the\n`Set Global/Suite/Test/Local Variable` keywords whenever possible.\n\n# Pattern matching\n\nMany keywords accept arguments as either glob or regular expression patterns.\n\n## Glob patterns\n\nSome keywords, for example [Should Match], support so called\n[glob patterns](https://en.wikipedia.org/wiki/Glob_(programming) \"Wikipedia\")\nthat support the following wildcard characters and character sequences.\n\n|  Pattern   |                   Explanation                            |\n| ---------- | -------------------------------------------------------- |\n| `*`        | Matches any string, even an empty string.                |\n| `?`        | Matches any single character.                            |\n| `[chars]`  | Matches one character in the bracket.                    |\n| `[!chars]` | Matches one character not in the bracket.                |\n| `[a-z]`    | Matches one character from the range in the bracket.     |\n| `[!a-z]`   | Matches one character not from the range in the bracket. |\n\nUnlike with glob patterns normally, path separator characters `/` and\n`\\` and the newline character `\\n` are matched by the above wildcards.\n\n## Regular expressions\n\nSome keywords, for example [Should Match Regexp], support\n[regular expressions](https://en.wikipedia.org/wiki/Regular_expression \"Wikipedia\")\nthat are more powerful but also more complicated that glob patterns.\nThe regular expression support is implemented using Python's\n[re](https://docs.python.org/library/re.html) module and its documentation\nshould be consulted for more information about the syntax.\n\nBecause the backslash character (`\\`) is an escape character in\nRobot Framework test data, possible backslash characters in regular\nexpressions need to be escaped with another backslash like `\\\\d\\\\w+`.\nStrings that may contain special characters but should be handled\nas literal strings, can be escaped with the [Regexp Escape] keyword.\n\n# Multiline string comparison\n\n[Should Be Equal] and [Should Be Equal As Strings] report the failures using\n[unified diff format](https://en.wikipedia.org/wiki/Diff_utility#Unified_format\n\"Wikipedia\") if both strings have more than two lines.\n\nExample:\n```robotframework\n*** Test Cases ***\nMultiline diff\n    VAR    ${first}\n    ...    Not in second\n    ...    Same\n    ...    Differs\n    ...    Same\n    ...    separator=\\n\n    VAR    ${second}\n    ...    Same\n    ...    Differs2\n    ...    Same\n    ...    separator=\\n\n    Should Be Equal    ${first}    ${second}\n```\n\nResults in the following error message:\n\n```\nMultiline strings are different:\n--- first\n+++ second\n@@ -1,4 +1,3 @@\n-Not in second\nSame\n-Differs\n+Differs2\nSame\n```\n\n[DateTime]: https://robotframework.org/robotframework/latest/libraries/DateTime.html\n[search path]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#module-search-path\n[VAR syntax]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#var-syntax\n[IF/ELSE syntax]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#if-else-syntax\n[TRY/EXCEPT syntax]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#try-except-syntax\n[BREAK statement]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#loop-control-using-break-and-continue\n[CONTINUE statement]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#loop-control-using-break-and-continue\n[RETURN statement]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#using-return-statement\n[NFC]: https://en.wikipedia.org/wiki/Unicode_equivalence",
   "version": "7.5.1",
-  "generated": "2026-12-13T20:17:17+00:00",
+  "generated": "2026-12-13T20:18:32+00:00",
   "type": "LIBRARY",
   "scope": "GLOBAL",
   "docFormat": "MARKDOWN",
   "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-  "lineno": 4987,
+  "lineno": 4988,
   "tags": [],
   "inits": [],
   "keywords": [
@@ -89,7 +89,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4573
+      "lineno": 4574
     },
     {
       "name": "Catenate",
@@ -123,7 +123,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3938
+      "lineno": 3939
     },
     {
       "name": "Comment",
@@ -151,7 +151,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4167
+      "lineno": 4168
     },
     {
       "name": "Continue For Loop",
@@ -163,7 +163,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3663
+      "lineno": 3664
     },
     {
       "name": "Continue For Loop If",
@@ -191,7 +191,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3675
+      "lineno": 3676
     },
     {
       "name": "Convert To Binary",
@@ -822,7 +822,7 @@
     },
     {
       "name": "Convert To String",
-      "doc": "Converts the given item to a Unicode string.\n\nStrings are also [NFC normalized](https://en.wikipedia.org/wiki/Unicode_equivalence).\n\nUse `Encode String To Bytes` and `Decode Bytes To String` keywords\nin the String library if you need to convert between Unicode and byte\nstrings using different encodings. Use [Convert To Bytes] if you want\nto create byte strings.",
+      "doc": "Converts the given item to a Unicode string.\n\nStrings are also [NFC normalized][NFC].\n\nUse `Encode String To Bytes` and `Decode Bytes To String` keywords\nin the String library if you need to convert between Unicode and byte\nstrings using different encodings. Use [Convert To Bytes] if you want\nto create byte strings.",
       "shortdoc": "Converts the given item to a Unicode string.",
       "args": [
         {
@@ -1014,7 +1014,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4504
+      "lineno": 4505
     },
     {
       "name": "Exit For Loop",
@@ -1026,7 +1026,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3690
+      "lineno": 3691
     },
     {
       "name": "Exit For Loop If",
@@ -1054,7 +1054,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3702
+      "lineno": 3703
     },
     {
       "name": "Fail",
@@ -1204,7 +1204,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1870
+      "lineno": 1871
     },
     {
       "name": "Get Length",
@@ -1238,7 +1238,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2085
+      "lineno": 2086
     },
     {
       "name": "Get Library Instance",
@@ -1247,7 +1247,7 @@
       "args": [
         {
           "name": "name",
-          "doc": "The name of the library to get. If the library has been\ngiven a custom name using the \u00b4AS` syntax, this name must be\nthe custom name, not the original library name.",
+          "doc": "The name of the library to get. If the library has been\ngiven a custom name using the `AS` syntax, this name must be\nthe custom name, not the original library name.",
           "type": {
             "name": "Union",
             "typedoc": null,
@@ -1332,7 +1332,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4935
+      "lineno": 4936
     },
     {
       "name": "Get Time",
@@ -1440,7 +1440,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4415
+      "lineno": 4416
     },
     {
       "name": "Get Variable Value",
@@ -1489,7 +1489,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2241
+      "lineno": 2242
     },
     {
       "name": "Get Variables",
@@ -1523,7 +1523,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2203
+      "lineno": 2204
     },
     {
       "name": "Import Library",
@@ -1566,7 +1566,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4238
+      "lineno": 4239
     },
     {
       "name": "Import Resource",
@@ -1594,7 +1594,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4313
+      "lineno": 4314
     },
     {
       "name": "Import Variables",
@@ -1637,7 +1637,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4281
+      "lineno": 4282
     },
     {
       "name": "Keyword Should Exist",
@@ -1695,7 +1695,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4397
+      "lineno": 4398
     },
     {
       "name": "Length Should Be",
@@ -1768,7 +1768,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2138
+      "lineno": 2139
     },
     {
       "name": "Log",
@@ -1995,7 +1995,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3988
+      "lineno": 3989
     },
     {
       "name": "Log Many",
@@ -2023,7 +2023,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4081
+      "lineno": 4082
     },
     {
       "name": "Log To Console",
@@ -2126,7 +2126,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4116
+      "lineno": 4117
     },
     {
       "name": "Log Variables",
@@ -2204,7 +2204,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2272
+      "lineno": 2273
     },
     {
       "name": "No Operation",
@@ -2216,7 +2216,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3888
+      "lineno": 3889
     },
     {
       "name": "Pass Execution",
@@ -2259,7 +2259,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3808
+      "lineno": 3809
     },
     {
       "name": "Pass Execution If",
@@ -2317,7 +2317,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3869
+      "lineno": 3870
     },
     {
       "name": "Regexp Escape",
@@ -2411,7 +2411,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4614
+      "lineno": 4615
     },
     {
       "name": "Reload Library",
@@ -2439,7 +2439,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4221
+      "lineno": 4222
     },
     {
       "name": "Remove Tags",
@@ -2467,7 +2467,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4911
+      "lineno": 4912
     },
     {
       "name": "Repeat Keyword",
@@ -2556,7 +2556,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3228
+      "lineno": 3229
     },
     {
       "name": "Replace Variables",
@@ -2605,7 +2605,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2362
+      "lineno": 2363
     },
     {
       "name": "Reset Log Level",
@@ -2666,7 +2666,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4206
+      "lineno": 4207
     },
     {
       "name": "Return From Keyword",
@@ -2694,7 +2694,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3718
+      "lineno": 3719
     },
     {
       "name": "Return From Keyword If",
@@ -2737,7 +2737,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3735
+      "lineno": 3736
     },
     {
       "name": "Run Keyword",
@@ -2795,7 +2795,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2691
+      "lineno": 2692
     },
     {
       "name": "Run Keyword And Continue On Failure",
@@ -2853,7 +2853,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3094
+      "lineno": 3095
     },
     {
       "name": "Run Keyword And Expect Error",
@@ -2926,7 +2926,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3133
+      "lineno": 3134
     },
     {
       "name": "Run Keyword And Ignore Error",
@@ -3014,7 +3014,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2999
+      "lineno": 3000
     },
     {
       "name": "Run Keyword And Return",
@@ -3066,7 +3066,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3750
+      "lineno": 3751
     },
     {
       "name": "Run Keyword And Return If",
@@ -3133,7 +3133,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3788
+      "lineno": 3789
     },
     {
       "name": "Run Keyword And Return Status",
@@ -3191,7 +3191,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3068
+      "lineno": 3069
     },
     {
       "name": "Run Keyword And Warn On Failure",
@@ -3279,7 +3279,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3034
+      "lineno": 3035
     },
     {
       "name": "Run Keyword If",
@@ -3352,7 +3352,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2877
+      "lineno": 2878
     },
     {
       "name": "Run Keyword If All Tests Passed",
@@ -3410,7 +3410,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3585
+      "lineno": 3586
     },
     {
       "name": "Run Keyword If Any Tests Failed",
@@ -3468,7 +3468,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3608
+      "lineno": 3609
     },
     {
       "name": "Run Keyword If Test Failed",
@@ -3526,7 +3526,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3510
+      "lineno": 3511
     },
     {
       "name": "Run Keyword If Test Passed",
@@ -3584,7 +3584,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3533
+      "lineno": 3534
     },
     {
       "name": "Run Keyword If Timeout Occurred",
@@ -3642,7 +3642,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3556
+      "lineno": 3557
     },
     {
       "name": "Run Keyword Unless",
@@ -3715,7 +3715,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2976,
+      "lineno": 2977,
       "deprecated": true
     },
     {
@@ -3759,7 +3759,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2786
+      "lineno": 2787
     },
     {
       "name": "Set Global Variable",
@@ -3811,7 +3811,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2602
+      "lineno": 2603
     },
     {
       "name": "Set Library Search Order",
@@ -3860,7 +3860,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4341
+      "lineno": 4342
     },
     {
       "name": "Set Local Variable",
@@ -3912,7 +3912,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2427
+      "lineno": 2428
     },
     {
       "name": "Set Log Level",
@@ -4032,7 +4032,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4183
+      "lineno": 4184
     },
     {
       "name": "Set Suite Documentation",
@@ -4105,7 +4105,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4818
+      "lineno": 4819
     },
     {
       "name": "Set Suite Metadata",
@@ -4193,7 +4193,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4846
+      "lineno": 4847
     },
     {
       "name": "Set Suite Variable",
@@ -4245,7 +4245,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2523
+      "lineno": 2524
     },
     {
       "name": "Set Tags",
@@ -4273,7 +4273,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4884
+      "lineno": 4885
     },
     {
       "name": "Set Task Metadata",
@@ -4346,7 +4346,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4794
+      "lineno": 4795
     },
     {
       "name": "Set Task Variable",
@@ -4398,7 +4398,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2506
+      "lineno": 2507
     },
     {
       "name": "Set Test Documentation",
@@ -4456,7 +4456,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4718
+      "lineno": 4719
     },
     {
       "name": "Set Test Message",
@@ -4514,7 +4514,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4647
+      "lineno": 4648
     },
     {
       "name": "Set Test Metadata",
@@ -4587,7 +4587,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 4749
+      "lineno": 4750
     },
     {
       "name": "Set Test Variable",
@@ -4639,7 +4639,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2468
+      "lineno": 2469
     },
     {
       "name": "Set Variable",
@@ -4696,7 +4696,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2392
+      "lineno": 2393
     },
     {
       "name": "Set Variable If",
@@ -4754,7 +4754,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3446
+      "lineno": 3447
     },
     {
       "name": "Should Be Empty",
@@ -4812,11 +4812,11 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2155
+      "lineno": 2156
     },
     {
       "name": "Should Be Equal",
-      "doc": "Fails if the given objects are unequal.\n\nSee the [Controlling failure messages] section for information about\noverriding the default failure message with `msg` and `values`\narguments.\n\nThe [String representations] section explains how `formatter` can\nbe used for formatting values shown in failure messages.\n\nThe [String and bytes normalization] section explains how `ignore_case`,\n`strip_spaces` and `collapse_spaces` can be used for normalizing\nvalues before comparison.\n\nThe `type` and `types` arguments control optional type conversion:\n- If `type` is used, the argument `first` is validated to match that type.\n  In addition to that, the argument `second` is converted to that type\n  before comparing values for equality.\n- If `types` is used, both `first` and `second` are converted without\n  type validation.\n- Supported types are the same as supported by the [automatic argument\n  conversion][1] such as `int`, `bytes` and `list`. Also parameterized\n  types like `list[int]` and unions like `int | float` are supported.\n- When using `type`, a special value `AUTO` (case-insensitive) can be\n  used to convert the `second` to the same type that the `first` has.\n- Using both `type` and `types` at the same time is an error.\n\nIf explicit type information is not given and the first argument is bytes,\nthe second argument is automatically converted to bytes as well.\n\nExamples:\n```robotframework\n*** Test Cases ***\nShould be equal\n    Should Be Equal    ${x}    expected\n    Should Be Equal    ${x}    expected    Custom error message\n    Should Be Equal    ${x}    expected    Custom message    values=False\n    Should Be Equal    ${x}    expected    ignore_case=True    formatter=repr\n    Should Be Equal    ${x}    [1, 2]      type=list\n    Should Be Equal    ${x}    ${y}        types=int | float\n```\n\n`type` and `types` are new in Robot Framework 7.2. Automatic bytes\nconversion, bytes normalization support and recursive normalization\nwith collections are new in Robot Framework 7.4.\n\n[1]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#supported-conversions",
+      "doc": "Fails if the given objects are unequal.\n\nSee the [Controlling failure messages] section for information about\noverriding the default failure message with `msg` and `values`\narguments.\n\nThe [String representations] section explains how `formatter` can\nbe used for formatting values shown in failure messages.\n\nThe [String and bytes normalization] section explains how `ignore_case`,\n`strip_spaces` and `collapse_spaces` can be used for normalizing\nvalues before comparison.\n\nThe `type` and `types` arguments control optional type conversion:\n\n- If `type` is used, the argument `first` is validated to match that type.\n  In addition to that, the argument `second` is converted to that type\n  before comparing values for equality.\n- If `types` is used, both `first` and `second` are converted without\n  type validation.\n- Supported types are the same as supported by the [automatic argument\n  conversion][1] such as `int`, `bytes` and `list`. Also parameterized\n  types like `list[int]` and unions like `int | float` are supported.\n- When using `type`, a special value `AUTO` (case-insensitive) can be\n  used to convert the `second` to the same type that the `first` has.\n- Using both `type` and `types` at the same time is an error.\n\nIf explicit type information is not given and the first argument is bytes,\nthe second argument is automatically converted to bytes as well.\n\nExamples:\n```robotframework\n*** Test Cases ***\nShould be equal\n    Should Be Equal    ${x}    expected\n    Should Be Equal    ${x}    expected    Custom error message\n    Should Be Equal    ${x}    expected    Custom message    values=False\n    Should Be Equal    ${x}    expected    ignore_case=True    formatter=repr\n    Should Be Equal    ${x}    [1, 2]      type=list\n    Should Be Equal    ${x}    ${y}        types=int | float\n```\n\n`type` and `types` are new in Robot Framework 7.2. Automatic bytes\nconversion, bytes normalization support and recursive normalization\nwith collections are new in Robot Framework 7.4.\n\n[1]: https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#supported-conversions",
       "shortdoc": "Fails if the given objects are unequal.",
       "args": [
         {
@@ -5205,7 +5205,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1115
+      "lineno": 1116
     },
     {
       "name": "Should Be Equal As Numbers",
@@ -5308,11 +5308,11 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1188
+      "lineno": 1189
     },
     {
       "name": "Should Be Equal As Strings",
-      "doc": "Fails if objects are unequal after converting them to strings.\n\nSee the [Controlling failure messages] section for information about\noverriding the default failure message with `msg` and `values` arguments.\n\nThe [String and bytes normalization] section explains how `ignore_case`,\n`strip_spaces` and `collapse_spaces` can be used for normalizing\nvalues before comparison.\n\nStrings are always [NFC normalized](https://en.wikipedia.org/wiki/Unicode_equivalence).",
+      "doc": "Fails if objects are unequal after converting them to strings.\n\nSee the [Controlling failure messages] section for information about\noverriding the default failure message with `msg` and `values` arguments.\n\nThe [String and bytes normalization] section explains how `ignore_case`,\n`strip_spaces` and `collapse_spaces` can be used for normalizing\nvalues before comparison.\n\nStrings are always [NFC normalized][NFC].",
       "shortdoc": "Fails if objects are unequal after converting them to strings.",
       "args": [
         {
@@ -5508,7 +5508,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1287
+      "lineno": 1288
     },
     {
       "name": "Should Be True",
@@ -5729,7 +5729,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1592
+      "lineno": 1593
     },
     {
       "name": "Should Contain Any",
@@ -5892,7 +5892,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1655
+      "lineno": 1656
     },
     {
       "name": "Should Contain X Times",
@@ -6055,7 +6055,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1807
+      "lineno": 1808
     },
     {
       "name": "Should End With",
@@ -6248,7 +6248,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1478
+      "lineno": 1479
     },
     {
       "name": "Should Match",
@@ -6381,7 +6381,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1935
+      "lineno": 1936
     },
     {
       "name": "Should Match Regexp",
@@ -6580,7 +6580,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1971
+      "lineno": 1972
     },
     {
       "name": "Should Not Be Empty",
@@ -6638,7 +6638,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2168
+      "lineno": 2169
     },
     {
       "name": "Should Not Be Equal",
@@ -6801,7 +6801,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1028
+      "lineno": 1029
     },
     {
       "name": "Should Not Be Equal As Integers",
@@ -6919,7 +6919,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1085
+      "lineno": 1086
     },
     {
       "name": "Should Not Be Equal As Numbers",
@@ -7022,11 +7022,11 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1156
+      "lineno": 1157
     },
     {
       "name": "Should Not Be Equal As Strings",
-      "doc": "Fails if objects are equal after converting them to strings.\n\nSee the [Controlling failure messages] section for information about\noverriding the default failure message with `msg` and `values` arguments.\n\nThe [String and bytes normalization] section explains how `ignore_case`,\n`strip_spaces` and `collapse_spaces` can be used for normalizing\nvalues before comparison.\n\nStrings are always [NFC normalized](https://en.wikipedia.org/wiki/Unicode_equivalence).",
+      "doc": "Fails if objects are equal after converting them to strings.\n\nSee the [Controlling failure messages] section for information about\noverriding the default failure message with `msg` and `values` arguments.\n\nThe [String and bytes normalization] section explains how `ignore_case`,\n`strip_spaces` and `collapse_spaces` can be used for normalizing\nvalues before comparison.\n\nStrings are always [NFC normalized][NFC].",
       "shortdoc": "Fails if objects are equal after converting them to strings.",
       "args": [
         {
@@ -7185,7 +7185,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1244
+      "lineno": 1245
     },
     {
       "name": "Should Not Be True",
@@ -7406,7 +7406,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1528
+      "lineno": 1529
     },
     {
       "name": "Should Not Contain Any",
@@ -7569,7 +7569,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1731
+      "lineno": 1732
     },
     {
       "name": "Should Not End With",
@@ -7762,7 +7762,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1430
+      "lineno": 1431
     },
     {
       "name": "Should Not Match",
@@ -7895,7 +7895,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1901
+      "lineno": 1902
     },
     {
       "name": "Should Not Match Regexp",
@@ -8043,7 +8043,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2060
+      "lineno": 2061
     },
     {
       "name": "Should Not Start With",
@@ -8236,7 +8236,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1332
+      "lineno": 1333
     },
     {
       "name": "Should Start With",
@@ -8429,7 +8429,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 1380
+      "lineno": 1381
     },
     {
       "name": "Skip",
@@ -8457,7 +8457,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3638
+      "lineno": 3639
     },
     {
       "name": "Skip If",
@@ -8515,7 +8515,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3648
+      "lineno": 3649
     },
     {
       "name": "Sleep",
@@ -8573,7 +8573,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3894
+      "lineno": 3895
     },
     {
       "name": "Variable Should Exist",
@@ -8631,7 +8631,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2303
+      "lineno": 2304
     },
     {
       "name": "Variable Should Not Exist",
@@ -8689,7 +8689,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 2332
+      "lineno": 2333
     },
     {
       "name": "Wait Until Keyword Succeeds",
@@ -8808,7 +8808,7 @@
       "raises": {},
       "tags": [],
       "source": "/home/runner/work/manual/manual/src/robot/libraries/BuiltIn.py",
-      "lineno": 3324
+      "lineno": 3325
     }
   ],
   "typedocs": [

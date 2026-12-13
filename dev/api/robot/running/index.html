@@ -10381,124 +10381,131 @@
 <p>The public API of this module consists of the following objects:</p>
 <ul>
 <li>
-<p>:class:<code>~robot.running.model.TestSuite</code> for creating an executable
+<p><a class="autorefs autorefs-internal" title="            TestSuite" href="model/#robot.running.model.TestSuite">TestSuite</a> for creating an executable
   test suite structure programmatically.</p>
 </li>
 <li>
-<p>:class:<code>~robot.running.builder.builders.TestSuiteBuilder</code> for creating
+<p><a class="autorefs autorefs-internal" title="            TestSuiteBuilder" href="builder/builders/#robot.running.builder.builders.TestSuiteBuilder">TestSuiteBuilder</a> for creating
   executable test suites based on data on a file system.
   Instead of using this class directly, it is possible to use the
-  :meth:<code>TestSuite.from_file_system &lt;robot.running.model.TestSuite.from_file_system&gt;</code>
+  <a class="autorefs autorefs-internal" title="            from_file_system
+
+
+  
+      classmethod
+  " href="model/#robot.running.model.TestSuite.from_file_system">TestSuite.from_file_system</a>
   classmethod that uses it internally.</p>
 </li>
 <li>
-<p>Classes used by :class:<code>~robot.running.model.TestSuite</code>, such as
-  :class:<code>~robot.running.model.TestCase</code>, :class:<code>~robot.running.model.Keyword</code>
-  and :class:<code>~robot.running.model.If</code> that are defined in the
-  :mod:<code>robot.running.model</code> module. These classes are typically only needed
+<p>Classes used by <a class="autorefs autorefs-internal" title="            TestSuite" href="model/#robot.running.model.TestSuite">TestSuite</a>, such as
+  <a class="autorefs autorefs-internal" title="            TestCase" href="model/#robot.running.model.TestCase">TestCase</a>, <a class="autorefs autorefs-internal" title="            Keyword" href="model/#robot.running.model.Keyword">Keyword</a>
+  and <a class="autorefs autorefs-internal" title="            If" href="model/#robot.running.model.If">If</a> that are defined in the
+  <a class="autorefs autorefs-internal" title="            robot.running.model" href="model/#robot.running.model">robot.running.model</a> module. These classes are typically only needed
   in type hints.</p>
 </li>
 <li>
-<p>Keyword implementation related classes :class:<code>~robot.running.resourcemodel.UserKeyword</code>,
-  :class:<code>~robot.running.librarykeyword.LibraryKeyword</code>,
-  :class:<code>~robot.running.invalidkeyword.InvalidKeyword</code> and their common base class
-  :class:<code>~robot.running.keywordimplementation.KeywordImplementation</code>. Also these
+<p>Keyword implementation related classes <a class="autorefs autorefs-internal" title="            UserKeyword" href="resourcemodel/#robot.running.resourcemodel.UserKeyword">UserKeyword</a>,
+  <a class="autorefs autorefs-internal" title="            LibraryKeyword" href="librarykeyword/#robot.running.librarykeyword.LibraryKeyword">LibraryKeyword</a>,
+  <a class="autorefs autorefs-internal" title="            InvalidKeyword" href="invalidkeyword/#robot.running.invalidkeyword.InvalidKeyword">InvalidKeyword</a> and their common base class
+  <a class="autorefs autorefs-internal" title="            KeywordImplementation" href="keywordimplementation/#robot.running.keywordimplementation.KeywordImplementation">KeywordImplementation</a>. Also these
   classes are mainly needed in type hints.</p>
 </li>
 <li>
-<p>:class:<code>~robot.running.builder.settings.TestDefaults</code> that is part of the
-  <code>external parsing API</code>__ and also typically needed only in type hints.</p>
+<p><a class="autorefs autorefs-internal" title="            TestDefaults" href="builder/settings/#robot.running.builder.settings.TestDefaults">TestDefaults</a> that is part of the
+  <a href="http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#parser-interface">external parsing API</a>
+  and also typically needed only in type hints.</p>
 </li>
 </ul>
-<p>__ <a href="http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#parser-interface">http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#parser-interface</a></p>
-<p>:class:<code>~robot.running.model.TestSuite</code> and
-:class:<code>~robot.running.builder.builders.TestSuiteBuilder</code> can be imported also via
-the :mod:<code>robot.api</code> package.</p>
-<p>.. note:: Prior to Robot Framework 6.1, only some classes in
-          :mod:<code>robot.running.model</code> were exposed via :mod:<code>robot.running</code>.
-          Keyword implementation related classes are new in Robot Framework 7.0.</p>
+<p><a class="autorefs autorefs-internal" title="            TestSuite" href="model/#robot.running.model.TestSuite">TestSuite</a> and
+<a class="autorefs autorefs-internal" title="            TestSuiteBuilder" href="builder/builders/#robot.running.builder.builders.TestSuiteBuilder">TestSuiteBuilder</a> can be imported also via
+the <a class="autorefs autorefs-internal" title="            robot.api" href="../api/#robot.api">robot.api</a> package.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Prior to Robot Framework 6.1, only some classes in
+<a class="autorefs autorefs-internal" title="            robot.running.model" href="model/#robot.running.model">robot.running.model</a> were exposed via <a class="autorefs autorefs-internal" title="            robot.running" href="#robot.running">robot.running</a>.
+Keyword implementation related classes are new in Robot Framework 7.0.</p>
+</div>
 <h3 id="robot.running--examples">Examples<a class="headerlink" href="#robot.running--examples" title="Permanent link">&para;</a></h3>
 <p>First, let's assume we have the following test suite in file
-<code>activate_skynet.robot</code>::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="o">***</span> <span class="n">Settings</span> <span class="o">***</span>
-<span class="n">Library</span>    <span class="n">OperatingSystem</span>
-
-<span class="o">***</span> <span class="n">Test</span> <span class="n">Cases</span> <span class="o">***</span>
-<span class="n">Should</span> <span class="n">Activate</span> <span class="n">Skynet</span>
-    <span class="p">[</span><span class="n">Tags</span><span class="p">]</span>    <span class="n">smoke</span>
-    <span class="p">[</span><span class="n">Setup</span><span class="p">]</span>    <span class="n">Set</span> <span class="n">Environment</span> <span class="n">Variable</span>    <span class="n">SKYNET</span>    <span class="n">activated</span>
-    <span class="n">Environment</span> <span class="n">Variable</span> <span class="n">Should</span> <span class="n">Be</span> <span class="n">Set</span>    <span class="n">SKYNET</span>
-</code></pre></div></td></tr></table></div>
-<p>We can easily create an executable test suite based on the above file::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestSuite</span>
-
-<span class="n">suite</span> <span class="o">=</span> <span class="n">TestSuite</span><span class="o">.</span><span class="n">from_file_system</span><span class="p">(</span><span class="s1">'path/to/activate_skynet.robot'</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>That was easy. Let's next generate the same test suite from scratch::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestSuite</span>
-
-<span class="n">suite</span> <span class="o">=</span> <span class="n">TestSuite</span><span class="p">(</span><span class="s1">'Activate Skynet'</span><span class="p">)</span>
-<span class="n">suite</span><span class="o">.</span><span class="n">resource</span><span class="o">.</span><span class="n">imports</span><span class="o">.</span><span class="n">library</span><span class="p">(</span><span class="s1">'OperatingSystem'</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">suite</span><span class="o">.</span><span class="n">tests</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="s1">'Should Activate Skynet'</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s1">'smoke'</span><span class="p">])</span>
-<span class="n">test</span><span class="o">.</span><span class="n">setup</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Set Environment Variable'</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s1">'SKYNET'</span><span class="p">,</span> <span class="s1">'activated'</span><span class="p">])</span>
-<span class="n">test</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">create_keyword</span><span class="p">(</span><span class="s1">'Environment Variable Should Be Set'</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s1">'SKYNET'</span><span class="p">])</span>
-</code></pre></div></td></tr></table></div>
+<code>activate_skynet.robot</code>:</p>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.running--example-0-1">1</a></span>
+<span class="normal"><a href="#robot.running--example-0-2">2</a></span>
+<span class="normal"><a href="#robot.running--example-0-3">3</a></span>
+<span class="normal"><a href="#robot.running--example-0-4">4</a></span>
+<span class="normal"><a href="#robot.running--example-0-5">5</a></span>
+<span class="normal"><a href="#robot.running--example-0-6">6</a></span>
+<span class="normal"><a href="#robot.running--example-0-7">7</a></span>
+<span class="normal"><a href="#robot.running--example-0-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.running--line-0-1"><a id="robot.running--example-0-1" name="robot.running--example-0-1"></a><span class="gh">*** Settings ***</span>
+</span><span id="robot.running--line-0-2"><a id="robot.running--example-0-2" name="robot.running--example-0-2"></a><span class="kn">Library</span><span class="w">    </span><span class="nn">OperatingSystem</span>
+</span><span id="robot.running--line-0-3"><a id="robot.running--example-0-3" name="robot.running--example-0-3"></a>
+</span><span id="robot.running--line-0-4"><a id="robot.running--example-0-4" name="robot.running--example-0-4"></a><span class="gh">*** Test Cases ***</span>
+</span><span id="robot.running--line-0-5"><a id="robot.running--example-0-5" name="robot.running--example-0-5"></a><span class="gu">Should Activate Skynet</span>
+</span><span id="robot.running--line-0-6"><a id="robot.running--example-0-6" name="robot.running--example-0-6"></a><span class="w">    </span><span class="p">[</span><span class="kn">Tags</span><span class="p">]</span><span class="w">    </span><span class="nt">smoke</span>
+</span><span id="robot.running--line-0-7"><a id="robot.running--example-0-7" name="robot.running--example-0-7"></a><span class="w">    </span><span class="p">[</span><span class="kn">Setup</span><span class="p">]</span><span class="w">    </span><span class="nf">Set Environment Variable</span><span class="w">    </span><span class="s">SKYNET</span><span class="w">    </span><span class="s">activated</span>
+</span><span id="robot.running--line-0-8"><a id="robot.running--example-0-8" name="robot.running--example-0-8"></a><span class="w">    </span><span class="nf">Environment Variable Should Be Set</span><span class="w">    </span><span class="s">SKYNET</span>
+</span></code></pre></div></td></tr></table></div>
+<p>We can easily create an executable test suite based on the above file:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.running--example-1-1">1</a></span>
+<span class="normal"><a href="#robot.running--example-1-2">2</a></span>
+<span class="normal"><a href="#robot.running--example-1-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.running--line-1-1"><a id="robot.running--example-1-1" name="robot.running--example-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestSuite</span>
+</span><span id="robot.running--line-1-2"><a id="robot.running--example-1-2" name="robot.running--example-1-2"></a>
+</span><span id="robot.running--line-1-3"><a id="robot.running--example-1-3" name="robot.running--example-1-3"></a><span class="n">suite</span> <span class="o">=</span> <span class="n">TestSuite</span><span class="o">.</span><span class="n">from_file_system</span><span class="p">(</span><span class="s1">'path/to/activate_skynet.robot'</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<p>That was easy. Let's next generate the same test suite from scratch:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.running--example-2-1">1</a></span>
+<span class="normal"><a href="#robot.running--example-2-2">2</a></span>
+<span class="normal"><a href="#robot.running--example-2-3">3</a></span>
+<span class="normal"><a href="#robot.running--example-2-4">4</a></span>
+<span class="normal"><a href="#robot.running--example-2-5">5</a></span>
+<span class="normal"><a href="#robot.running--example-2-6">6</a></span>
+<span class="normal"><a href="#robot.running--example-2-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.running--line-2-1"><a id="robot.running--example-2-1" name="robot.running--example-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestSuite</span>
+</span><span id="robot.running--line-2-2"><a id="robot.running--example-2-2" name="robot.running--example-2-2"></a>
+</span><span id="robot.running--line-2-3"><a id="robot.running--example-2-3" name="robot.running--example-2-3"></a><span class="n">suite</span> <span class="o">=</span> <span class="n">TestSuite</span><span class="p">(</span><span class="s1">'Activate Skynet'</span><span class="p">)</span>
+</span><span id="robot.running--line-2-4"><a id="robot.running--example-2-4" name="robot.running--example-2-4"></a><span class="n">suite</span><span class="o">.</span><span class="n">resource</span><span class="o">.</span><span class="n">imports</span><span class="o">.</span><span class="n">library</span><span class="p">(</span><span class="s1">'OperatingSystem'</span><span class="p">)</span>
+</span><span id="robot.running--line-2-5"><a id="robot.running--example-2-5" name="robot.running--example-2-5"></a><span class="n">test</span> <span class="o">=</span> <span class="n">suite</span><span class="o">.</span><span class="n">tests</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="s1">'Should Activate Skynet'</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s1">'smoke'</span><span class="p">])</span>
+</span><span id="robot.running--line-2-6"><a id="robot.running--example-2-6" name="robot.running--example-2-6"></a><span class="n">test</span><span class="o">.</span><span class="n">setup</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Set Environment Variable'</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s1">'SKYNET'</span><span class="p">,</span> <span class="s1">'activated'</span><span class="p">])</span>
+</span><span id="robot.running--line-2-7"><a id="robot.running--example-2-7" name="robot.running--example-2-7"></a><span class="n">test</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">create_keyword</span><span class="p">(</span><span class="s1">'Environment Variable Should Be Set'</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s1">'SKYNET'</span><span class="p">])</span>
+</span></code></pre></div></td></tr></table></div>
 <p>Not that complicated either, especially considering the flexibility. Notice
 that the suite created based on the file could also be edited further using
 the same API.</p>
-<p>Now that we have a test suite ready, let's :meth:<code>execute it
-&lt;robot.running.model.TestSuite.run&gt;</code> and verify that the returned
-:class:<code>~robot.result.executionresult.Result</code> object contains correct
-information::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">suite</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">output</span><span class="o">=</span><span class="s1">'skynet.xml'</span><span class="p">)</span>
-
-<span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">return_code</span> <span class="o">==</span> <span class="mi">0</span>
-<span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">suite</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'Activate Skynet'</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">suite</span><span class="o">.</span><span class="n">tests</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="k">assert</span> <span class="n">test</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'Should Activate Skynet'</span>
-<span class="k">assert</span> <span class="n">test</span><span class="o">.</span><span class="n">passed</span>
-<span class="n">stats</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">suite</span><span class="o">.</span><span class="n">statistics</span>
-<span class="k">assert</span> <span class="n">stats</span><span class="o">.</span><span class="n">total</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">stats</span><span class="o">.</span><span class="n">passed</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">stats</span><span class="o">.</span><span class="n">failed</span> <span class="o">==</span> <span class="mi">0</span>
-</code></pre></div></td></tr></table></div>
+<p>Now that we have a test suite ready, let's <a class="autorefs autorefs-internal" title="            run" href="model/#robot.running.model.TestSuite.run">execute it</a> and verify that the returned
+<a class="autorefs autorefs-internal" title="            Result" href="../result/executionresult/#robot.result.executionresult.Result">Result</a> object contains correct
+information:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.running--example-3-1">1</a></span>
+<span class="normal"><a href="#robot.running--example-3-2">2</a></span>
+<span class="normal"><a href="#robot.running--example-3-3">3</a></span>
+<span class="normal"><a href="#robot.running--example-3-4">4</a></span>
+<span class="normal"><a href="#robot.running--example-3-5">5</a></span>
+<span class="normal"><a href="#robot.running--example-3-6">6</a></span>
+<span class="normal"><a href="#robot.running--example-3-7">7</a></span>
+<span class="normal"><a href="#robot.running--example-3-8">8</a></span>
+<span class="normal"><a href="#robot.running--example-3-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.running--line-3-1"><a id="robot.running--example-3-1" name="robot.running--example-3-1"></a><span class="n">result</span> <span class="o">=</span> <span class="n">suite</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">output</span><span class="o">=</span><span class="s1">'skynet.xml'</span><span class="p">)</span>
+</span><span id="robot.running--line-3-2"><a id="robot.running--example-3-2" name="robot.running--example-3-2"></a>
+</span><span id="robot.running--line-3-3"><a id="robot.running--example-3-3" name="robot.running--example-3-3"></a><span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">return_code</span> <span class="o">==</span> <span class="mi">0</span>
+</span><span id="robot.running--line-3-4"><a id="robot.running--example-3-4" name="robot.running--example-3-4"></a><span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">suite</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'Activate Skynet'</span>
+</span><span id="robot.running--line-3-5"><a id="robot.running--example-3-5" name="robot.running--example-3-5"></a><span class="n">test</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">suite</span><span class="o">.</span><span class="n">tests</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="robot.running--line-3-6"><a id="robot.running--example-3-6" name="robot.running--example-3-6"></a><span class="k">assert</span> <span class="n">test</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'Should Activate Skynet'</span>
+</span><span id="robot.running--line-3-7"><a id="robot.running--example-3-7" name="robot.running--example-3-7"></a><span class="k">assert</span> <span class="n">test</span><span class="o">.</span><span class="n">passed</span>
+</span><span id="robot.running--line-3-8"><a id="robot.running--example-3-8" name="robot.running--example-3-8"></a><span class="n">stats</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">suite</span><span class="o">.</span><span class="n">statistics</span>
+</span><span id="robot.running--line-3-9"><a id="robot.running--example-3-9" name="robot.running--example-3-9"></a><span class="k">assert</span> <span class="n">stats</span><span class="o">.</span><span class="n">total</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">stats</span><span class="o">.</span><span class="n">passed</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">stats</span><span class="o">.</span><span class="n">failed</span> <span class="o">==</span> <span class="mi">0</span>
+</span></code></pre></div></td></tr></table></div>
 <p>Running the suite generates a normal output XML file, unless it is disabled
 by using <code>output=None</code>. Generating log, report, and xUnit files based on
 the results is possible using the
-:class:<code>~robot.reporting.resultwriter.ResultWriter</code> class::</p>
-<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResultWriter</span>
-
-<span class="c1"># Report and xUnit files can be generated based on the result object.</span>
-<span class="n">ResultWriter</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="n">write_results</span><span class="p">(</span><span class="n">report</span><span class="o">=</span><span class="s1">'skynet.html'</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="c1"># Generating log files requires processing the earlier generated output XML.</span>
-<span class="n">ResultWriter</span><span class="p">(</span><span class="s1">'skynet.xml'</span><span class="p">)</span><span class="o">.</span><span class="n">write_results</span><span class="p">()</span>
-</code></pre></div></td></tr></table></div>
+<a class="autorefs autorefs-internal" title="            ResultWriter" href="../reporting/resultwriter/#robot.reporting.resultwriter.ResultWriter">ResultWriter</a> class:</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.running--example-4-1">1</a></span>
+<span class="normal"><a href="#robot.running--example-4-2">2</a></span>
+<span class="normal"><a href="#robot.running--example-4-3">3</a></span>
+<span class="normal"><a href="#robot.running--example-4-4">4</a></span>
+<span class="normal"><a href="#robot.running--example-4-5">5</a></span>
+<span class="normal"><a href="#robot.running--example-4-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.running--line-4-1"><a id="robot.running--example-4-1" name="robot.running--example-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResultWriter</span>
+</span><span id="robot.running--line-4-2"><a id="robot.running--example-4-2" name="robot.running--example-4-2"></a>
+</span><span id="robot.running--line-4-3"><a id="robot.running--example-4-3" name="robot.running--example-4-3"></a><span class="c1"># Report and xUnit files can be generated based on the result object.</span>
+</span><span id="robot.running--line-4-4"><a id="robot.running--example-4-4" name="robot.running--example-4-4"></a><span class="n">ResultWriter</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="n">write_results</span><span class="p">(</span><span class="n">report</span><span class="o">=</span><span class="s1">'skynet.html'</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="robot.running--line-4-5"><a id="robot.running--example-4-5" name="robot.running--example-4-5"></a><span class="c1"># Generating log files requires processing the earlier generated output XML.</span>
+</span><span id="robot.running--line-4-6"><a id="robot.running--example-4-6" name="robot.running--example-4-6"></a><span class="n">ResultWriter</span><span class="p">(</span><span class="s1">'skynet.xml'</span><span class="p">)</span><span class="o">.</span><span class="n">write_results</span><span class="p">()</span>
+</span></code></pre></div></td></tr></table></div>
 
 
 
@@ -10510,6 +10517,130 @@ the results is possible using the
 
 
 <div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

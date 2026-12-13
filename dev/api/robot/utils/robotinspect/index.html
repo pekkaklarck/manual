@@ -9167,6 +9167,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code> robotinspect
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -9183,6 +9201,39 @@
   
 
       </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.robotinspect.is_init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_init
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -10306,6 +10357,26 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#robot.utils.robotinspect.is_init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_init
+      
+    </span>
+  </a>
+  
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -10324,6 +10395,23 @@
 
   
 
+
+  
+  <details class="rf-page-toc">
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      
+  <ul>
+    
+      <li>
+        <a href="#robot.utils.robotinspect.is_init"><code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_init</a>
+        
+      </li>
+    
+  </ul>
+
+    </nav>
+  </details>
 
   
                   
@@ -10361,6 +10449,54 @@
 
 <div class="doc doc-children">
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="robot.utils.robotinspect.is_init" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">is_init</span>
+
+
+<a href="#robot.utils.robotinspect.is_init" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="line-0-1"><a id="example-0-1" name="example-0-1" href="#example-0-1"></a><span class="nf">is_init</span><span class="p">(</span><span class="n">method</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/robot/utils/robotinspect.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.utils.robotinspect.is_init--source--example-0-21">21</a></span>
+<span class="normal"><a href="#robot.utils.robotinspect.is_init--source--example-0-22">22</a></span>
+<span class="normal"><a href="#robot.utils.robotinspect.is_init--source--example-0-23">23</a></span>
+<span class="normal"><a href="#robot.utils.robotinspect.is_init--source--example-0-24">24</a></span>
+<span class="normal"><a href="#robot.utils.robotinspect.is_init--source--example-0-25">25</a></span>
+<span class="normal"><a href="#robot.utils.robotinspect.is_init--source--example-0-26">26</a></span>
+<span class="normal"><a href="#robot.utils.robotinspect.is_init--source--example-0-27">27</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.utils.robotinspect.is_init--source--line-0-21"><a id="robot.utils.robotinspect.is_init--source--example-0-21" name="robot.utils.robotinspect.is_init--source--example-0-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_init</span><span class="p">(</span><span class="n">method</span><span class="p">):</span>
+</span><span id="robot.utils.robotinspect.is_init--source--line-0-22"><a id="robot.utils.robotinspect.is_init--source--example-0-22" name="robot.utils.robotinspect.is_init--source--example-0-22"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">method</span><span class="p">:</span>
+</span><span id="robot.utils.robotinspect.is_init--source--line-0-23"><a id="robot.utils.robotinspect.is_init--source--example-0-23" name="robot.utils.robotinspect.is_init--source--example-0-23"></a>        <span class="k">return</span> <span class="kc">False</span>
+</span><span id="robot.utils.robotinspect.is_init--source--line-0-24"><a id="robot.utils.robotinspect.is_init--source--example-0-24" name="robot.utils.robotinspect.is_init--source--example-0-24"></a>    <span class="c1"># https://foss.heptapod.net/pypy/pypy/-/issues/2462</span>
+</span><span id="robot.utils.robotinspect.is_init--source--line-0-25"><a id="robot.utils.robotinspect.is_init--source--example-0-25" name="robot.utils.robotinspect.is_init--source--example-0-25"></a>    <span class="k">if</span> <span class="n">PYPY</span><span class="p">:</span>
+</span><span id="robot.utils.robotinspect.is_init--source--line-0-26"><a id="robot.utils.robotinspect.is_init--source--example-0-26" name="robot.utils.robotinspect.is_init--source--example-0-26"></a>        <span class="k">return</span> <span class="n">method</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__init__</span>
+</span><span id="robot.utils.robotinspect.is_init--source--line-0-27"><a id="robot.utils.robotinspect.is_init--source--example-0-27" name="robot.utils.robotinspect.is_init--source--example-0-27"></a>    <span class="k">return</span> <span class="n">inspect</span><span class="o">.</span><span class="n">isfunction</span><span class="p">(</span><span class="n">method</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
 
 
 

@@ -10378,21 +10378,94 @@
     <div class="doc doc-contents first">
 
         <p>Implements parsing execution results from XML output files.</p>
-<p>The main public API of this package consists of the :func:<code>~.ExecutionResult</code>
-factory method, that returns :class:<code>~.Result</code> objects, and of the
-:class:<code>~.ResultVisitor</code> abstract class, that eases further processing
+<p>The main public API of this package consists of the <a class="autorefs autorefs-internal" title="            ExecutionResult" href="resultbuilder/#robot.result.resultbuilder.ExecutionResult">ExecutionResult</a>
+factory method, that returns <a class="autorefs autorefs-internal" title="            Result" href="executionresult/#robot.result.executionresult.Result">Result</a> objects, and of the
+<a class="autorefs autorefs-internal" title="            ResultVisitor" href="visitor/#robot.result.visitor.ResultVisitor">ResultVisitor</a> abstract class, that eases further processing
 the results. It is recommended to import these public entry-points via the
-:mod:<code>robot.api</code> package like in the example below.</p>
-<p>The model objects defined in the :mod:<code>robot.result.model</code> module are also
-part of the public API. They are used inside the :class:<code>~.Result</code> object,
+<a class="autorefs autorefs-internal" title="            robot.api" href="../api/#robot.api">robot.api</a> package like in the example below.</p>
+<p>The model objects defined in the <a class="autorefs autorefs-internal" title="            robot.result.model" href="model/#robot.result.model">robot.result.model</a> module are also
+part of the public API. They are used inside the <a class="autorefs autorefs-internal" title="            Result" href="executionresult/#robot.result.executionresult.Result">Result</a> object,
 and they can also be inspected and modified as part of the normal test
-execution by using <code>pre-Rebot modifiers</code>__ and <code>listeners</code>__. These model
-objects are not exposed via :mod:<code>robot.api</code>, but they can be imported
-from :mod:<code>robot.result</code> if needed.</p>
+execution by using <a href="http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#programmatic-modification-of-results">pre-Rebot modifiers</a> and <a href="http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#listener-interface">listeners</a>. These model
+objects are not exposed via <a class="autorefs autorefs-internal" title="            robot.api" href="../api/#robot.api">robot.api</a>, but they can be imported
+from <a class="autorefs autorefs-internal" title="            robot.result" href="#robot.result">robot.result</a> if needed.</p>
 <h3 id="robot.result--example">Example<a class="headerlink" href="#robot.result--example" title="Permanent link">&para;</a></h3>
-<p>.. literalinclude:: /../../doc/api/code_examples/check_test_times.py</p>
-<p>__ <a href="http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#programmatic-modification-of-results">http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#programmatic-modification-of-results</a>
-__ <a href="http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#listener-interface">http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#listener-interface</a></p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.result--example-0-1"> 1</a></span>
+<span class="normal"><a href="#robot.result--example-0-2"> 2</a></span>
+<span class="normal"><a href="#robot.result--example-0-3"> 3</a></span>
+<span class="normal"><a href="#robot.result--example-0-4"> 4</a></span>
+<span class="normal"><a href="#robot.result--example-0-5"> 5</a></span>
+<span class="normal"><a href="#robot.result--example-0-6"> 6</a></span>
+<span class="normal"><a href="#robot.result--example-0-7"> 7</a></span>
+<span class="normal"><a href="#robot.result--example-0-8"> 8</a></span>
+<span class="normal"><a href="#robot.result--example-0-9"> 9</a></span>
+<span class="normal"><a href="#robot.result--example-0-10">10</a></span>
+<span class="normal"><a href="#robot.result--example-0-11">11</a></span>
+<span class="normal"><a href="#robot.result--example-0-12">12</a></span>
+<span class="normal"><a href="#robot.result--example-0-13">13</a></span>
+<span class="normal"><a href="#robot.result--example-0-14">14</a></span>
+<span class="normal"><a href="#robot.result--example-0-15">15</a></span>
+<span class="normal"><a href="#robot.result--example-0-16">16</a></span>
+<span class="normal"><a href="#robot.result--example-0-17">17</a></span>
+<span class="normal"><a href="#robot.result--example-0-18">18</a></span>
+<span class="normal"><a href="#robot.result--example-0-19">19</a></span>
+<span class="normal"><a href="#robot.result--example-0-20">20</a></span>
+<span class="normal"><a href="#robot.result--example-0-21">21</a></span>
+<span class="normal"><a href="#robot.result--example-0-22">22</a></span>
+<span class="normal"><a href="#robot.result--example-0-23">23</a></span>
+<span class="normal"><a href="#robot.result--example-0-24">24</a></span>
+<span class="normal"><a href="#robot.result--example-0-25">25</a></span>
+<span class="normal"><a href="#robot.result--example-0-26">26</a></span>
+<span class="normal"><a href="#robot.result--example-0-27">27</a></span>
+<span class="normal"><a href="#robot.result--example-0-28">28</a></span>
+<span class="normal"><a href="#robot.result--example-0-29">29</a></span>
+<span class="normal"><a href="#robot.result--example-0-30">30</a></span>
+<span class="normal"><a href="#robot.result--example-0-31">31</a></span>
+<span class="normal"><a href="#robot.result--example-0-32">32</a></span>
+<span class="normal"><a href="#robot.result--example-0-33">33</a></span>
+<span class="normal"><a href="#robot.result--example-0-34">34</a></span>
+<span class="normal"><a href="#robot.result--example-0-35">35</a></span>
+<span class="normal"><a href="#robot.result--example-0-36">36</a></span>
+<span class="normal"><a href="#robot.result--example-0-37">37</a></span>
+<span class="normal"><a href="#robot.result--example-0-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.result--line-0-1"><a id="robot.result--example-0-1" name="robot.result--example-0-1"></a><span class="ch">#!/usr/bin/env python</span>
+</span><span id="robot.result--line-0-2"><a id="robot.result--example-0-2" name="robot.result--example-0-2"></a>
+</span><span id="robot.result--line-0-3"><a id="robot.result--example-0-3" name="robot.result--example-0-3"></a><span class="sd">"""Usage: check_test_times.py seconds inpath [outpath]</span>
+</span><span id="robot.result--line-0-4"><a id="robot.result--example-0-4" name="robot.result--example-0-4"></a>
+</span><span id="robot.result--line-0-5"><a id="robot.result--example-0-5" name="robot.result--example-0-5"></a><span class="sd">Reads test execution result from an output XML file and checks that no test</span>
+</span><span id="robot.result--line-0-6"><a id="robot.result--example-0-6" name="robot.result--example-0-6"></a><span class="sd">took longer than given amount of seconds to execute.</span>
+</span><span id="robot.result--line-0-7"><a id="robot.result--example-0-7" name="robot.result--example-0-7"></a>
+</span><span id="robot.result--line-0-8"><a id="robot.result--example-0-8" name="robot.result--example-0-8"></a><span class="sd">Optional `outpath` specifies where to write processed results. If not given,</span>
+</span><span id="robot.result--line-0-9"><a id="robot.result--example-0-9" name="robot.result--example-0-9"></a><span class="sd">results are written over the original file.</span>
+</span><span id="robot.result--line-0-10"><a id="robot.result--example-0-10" name="robot.result--example-0-10"></a><span class="sd">"""</span>
+</span><span id="robot.result--line-0-11"><a id="robot.result--example-0-11" name="robot.result--example-0-11"></a>
+</span><span id="robot.result--line-0-12"><a id="robot.result--example-0-12" name="robot.result--example-0-12"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span id="robot.result--line-0-13"><a id="robot.result--example-0-13" name="robot.result--example-0-13"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionResult</span><span class="p">,</span> <span class="n">ResultVisitor</span>
+</span><span id="robot.result--line-0-14"><a id="robot.result--example-0-14" name="robot.result--example-0-14"></a><span class="kn">from</span><span class="w"> </span><span class="nn">robot.result.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
+</span><span id="robot.result--line-0-15"><a id="robot.result--example-0-15" name="robot.result--example-0-15"></a>
+</span><span id="robot.result--line-0-16"><a id="robot.result--example-0-16" name="robot.result--example-0-16"></a>
+</span><span id="robot.result--line-0-17"><a id="robot.result--example-0-17" name="robot.result--example-0-17"></a><span class="k">class</span><span class="w"> </span><span class="nc">ExecutionTimeChecker</span><span class="p">(</span><span class="n">ResultVisitor</span><span class="p">):</span>
+</span><span id="robot.result--line-0-18"><a id="robot.result--example-0-18" name="robot.result--example-0-18"></a>
+</span><span id="robot.result--line-0-19"><a id="robot.result--example-0-19" name="robot.result--example-0-19"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+</span><span id="robot.result--line-0-20"><a id="robot.result--example-0-20" name="robot.result--example-0-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">max_milliseconds</span> <span class="o">=</span> <span class="n">max_seconds</span> <span class="o">*</span> <span class="mi">1000</span>
+</span><span id="robot.result--line-0-21"><a id="robot.result--example-0-21" name="robot.result--example-0-21"></a>
+</span><span id="robot.result--line-0-22"><a id="robot.result--example-0-22" name="robot.result--example-0-22"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">visit_test</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">test</span><span class="p">:</span> <span class="n">TestCase</span><span class="p">):</span>
+</span><span id="robot.result--line-0-23"><a id="robot.result--example-0-23" name="robot.result--example-0-23"></a>        <span class="k">if</span> <span class="n">test</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s1">'PASS'</span> <span class="ow">and</span> <span class="n">test</span><span class="o">.</span><span class="n">elapsedtime</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_milliseconds</span><span class="p">:</span>
+</span><span id="robot.result--line-0-24"><a id="robot.result--example-0-24" name="robot.result--example-0-24"></a>            <span class="n">test</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s1">'FAIL'</span>
+</span><span id="robot.result--line-0-25"><a id="robot.result--example-0-25" name="robot.result--example-0-25"></a>            <span class="n">test</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="s1">'Test execution took too long.'</span>
+</span><span id="robot.result--line-0-26"><a id="robot.result--example-0-26" name="robot.result--example-0-26"></a>
+</span><span id="robot.result--line-0-27"><a id="robot.result--example-0-27" name="robot.result--example-0-27"></a>
+</span><span id="robot.result--line-0-28"><a id="robot.result--example-0-28" name="robot.result--example-0-28"></a><span class="k">def</span><span class="w"> </span><span class="nf">check_tests</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="n">inpath</span><span class="p">,</span> <span class="n">outpath</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="robot.result--line-0-29"><a id="robot.result--example-0-29" name="robot.result--example-0-29"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">ExecutionResult</span><span class="p">(</span><span class="n">inpath</span><span class="p">)</span>
+</span><span id="robot.result--line-0-30"><a id="robot.result--example-0-30" name="robot.result--example-0-30"></a>    <span class="n">result</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">ExecutionTimeChecker</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">seconds</span><span class="p">)))</span>
+</span><span id="robot.result--line-0-31"><a id="robot.result--example-0-31" name="robot.result--example-0-31"></a>    <span class="n">result</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">outpath</span><span class="p">)</span>
+</span><span id="robot.result--line-0-32"><a id="robot.result--example-0-32" name="robot.result--example-0-32"></a>
+</span><span id="robot.result--line-0-33"><a id="robot.result--example-0-33" name="robot.result--example-0-33"></a>
+</span><span id="robot.result--line-0-34"><a id="robot.result--example-0-34" name="robot.result--example-0-34"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+</span><span id="robot.result--line-0-35"><a id="robot.result--example-0-35" name="robot.result--example-0-35"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="robot.result--line-0-36"><a id="robot.result--example-0-36" name="robot.result--example-0-36"></a>        <span class="n">check_tests</span><span class="p">(</span><span class="o">*</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+</span><span id="robot.result--line-0-37"><a id="robot.result--example-0-37" name="robot.result--example-0-37"></a>    <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+</span><span id="robot.result--line-0-38"><a id="robot.result--example-0-38" name="robot.result--example-0-38"></a>        <span class="nb">print</span><span class="p">(</span><span class="vm">__doc__</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
 
 
 
@@ -10404,6 +10477,74 @@ __ <a href="http://robotframework.org/robotframework/latest/RobotFrameworkUserGu
 
 
 <div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

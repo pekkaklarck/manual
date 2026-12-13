@@ -21,6 +21,18 @@ html {
   }
 }
 
+/* API pages have wider sidebars for the object names (navigation.css):
+   14.5rem and, where the window has room, 18.2rem. */
+body:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-grid {
+  max-width: calc(1000px + 29rem);
+}
+
+@media screen and (min-width: 102em) {
+  body:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-grid {
+    max-width: calc(1000px + 35.1rem);
+  }
+}
+
 .md-content__inner {
   /* Limit line length to make longer paragraphs easier to follow. */
   max-width: 1000px;
@@ -196,8 +208,10 @@ html {
   box-shadow: inset 2px 0 0 0 rgb(var(--rf-accent-indicator));
 }
 
-/* Monospace and a quiet tint distinguish inline code without link-like color. */
-.md-typeset code:not(pre code) {
+/* Monospace and a quiet tint distinguish inline code without link-like color.
+   Not mkdocstrings' type badges (`mod`, `class`, `meth`, ...), which keep
+   their own colours in the content as in the sidebars. */
+.md-typeset code:not(pre code, .doc-symbol) {
   font-family: var(--rf-ff-code);
   background: rgb(var(--rf-500) / 0.08);
   border-radius: var(--rf-r-sm);
@@ -458,6 +472,43 @@ html {
    one is an action, not part of the description, so it stays upright. */
 .md-typeset figcaption a {
   font-style: normal;
+}
+
+/* ============================================================================
+   API REFERENCE — mkdocstrings markup.
+   ========================================================================== */
+/* Module, class and function names are code: the code font, not OCR-A, and
+   without the tracking made for OCR-A. The heading keeps its size and colour. */
+.md-typeset .doc-heading .doc-object-name {
+  font-family: var(--rf-ff-code);
+  letter-spacing: normal;
+}
+
+/* A class's docstring and members are indented under its heading, with a
+   hairline, so that a long class's end is visible, as in the earlier Sphinx
+   docs. Module contents are not indented. */
+.md-typeset .doc-class > .doc-contents {
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid rgb(var(--rf-700) / 0.18);
+}
+
+/* The signature and docstring of a function or attribute are indented under
+   its heading too, but without a hairline: one per class is enough. A class's
+   signature lines up with its contents. */
+.md-typeset .doc-object:not(.doc-module, .doc-class) > .doc-contents {
+  padding-inline-start: 1rem;
+}
+
+.md-typeset .doc-object:not(.doc-module) > .doc-signature {
+  margin-inline-start: 1rem;
+}
+
+/* Cross-references to modules, classes, functions and types read as code, as
+   inline code does. Not those to a heading in a docstring (`<object>--<slug>`,
+   e.g. a library's "Example" section), nor those in code or containing it. */
+.md-typeset a.autorefs:not(code a, [href*="--"], :has(code)) {
+  font-family: var(--rf-ff-code);
+  font-size: 0.87em;
 }
 
 /* ============================================================================
