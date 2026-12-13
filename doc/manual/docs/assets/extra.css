@@ -243,6 +243,8 @@ html {
 /* Rendered log excerpts use the User Guide's monospace layout and severity cues. */
 .md-typeset .md-typeset__scrollwrap:has(> .md-typeset__table > table.messages) {
   margin-inline: 0;
+  color: var(--rf-log-fg);
+  background: var(--rf-log-bg);
 }
 
 .md-typeset .md-typeset__table:has(> table.messages) {
@@ -254,6 +256,8 @@ html {
 .md-typeset table.messages {
   border-collapse: collapse;
   font-family: var(--rf-ff-code);
+  /* The size of code blocks (Material's `pre`). */
+  font-size: 0.85em;
 }
 
 .md-typeset table.messages td {
@@ -272,12 +276,32 @@ html {
   text-align: center;
 }
 
-.md-typeset table.messages td.warn {
-  color: var(--rf-log-warning-color);
+/* The level as a label, as in the log: small sans-serif capitals on a tinted
+   pill, WARN and ERROR in bold. */
+.md-typeset table.messages .label {
+  padding: 2px 5px;
+  font-family: var(--rf-ff-body);
+  font-size: 0.75em;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: var(--rf-log-label-fg);
+  background-color: var(--rf-log-label-bg);
+  border-radius: 3px;
 }
 
-.md-typeset table.messages td.error {
-  color: var(--rf-log-error-color);
+.md-typeset table.messages .label:is(.warn, .error) {
+  font-weight: bold;
+}
+
+.md-typeset table.messages .label.warn {
+  color: var(--rf-log-warn-fg);
+  background-color: var(--rf-log-warn-bg);
+}
+
+.md-typeset table.messages .label.error {
+  letter-spacing: 0;
+  color: var(--rf-log-error-fg);
+  background-color: var(--rf-log-error-bg);
 }
 
 /* Rendered documentation examples preserve whitespace and scroll locally. */
