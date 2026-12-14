@@ -1,0 +1,758 @@
+/* Material header, sidebars and drawer. See doc/manual/README.md for
+   stylesheet order, layout breakpoints and theme upgrade checks. */
+/* ============================================================================
+   HEADER — always dark, matching robotframework.org. The component palette
+   in theme.css supplies the background, foreground and navigation accent.
+   ========================================================================== */
+.md-header {
+  border-bottom: 1px solid rgb(var(--rf-700) / 0.18);
+  box-shadow: none;
+}
+
+/* Give the header and its tabs the full viewport width. */
+.md-header .md-grid {
+  max-width: none;
+}
+
+/* Material re-adds a shadow once the page scrolls. */
+.md-header--shadow {
+  box-shadow: none;
+  transition: none;
+}
+
+/* Header layouts. With enough room the header has two rows: the brand and
+   controls, then the section tabs. Narrow or short windows, such as phones,
+   get one row: "Robot Framework – <chapter>"; a second row would take too
+   much of a phone's screen. Wide windows always show the tabs, because the
+   lifted sidebar lists only the current section.
+
+     A  tabs row     (min-width: 50em) and (min-height: 30em), (min-width: 76.25em)
+     C  single row   (max-width: 49.9375em),
+                     (max-width: 76.1875em) and (max-height: 29.9375em)
+
+   Anchor jumps clear the header plus Material's heading gap (1.2rem, 0.6rem
+   below 60em) so the jumped-to heading crosses the TOC threshold. */
+.md-header--lifted ~ .md-container .md-typeset :target {
+  --md-scroll-margin: 6rem;
+}
+
+@media screen and (max-width: 59.9375em) {
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: 5.4rem;
+  }
+}
+
+/* The page TOC follows the header's height; Material lifts it only from
+   76.25em. The primary sidebar is a drawer below that. */
+@media screen and (min-width: 60em) {
+  .md-header--lifted ~ .md-container .md-sidebar--secondary {
+    top: 4.8rem;
+  }
+}
+
+@media screen and (max-width: 76.1875em) and (max-height: 29.9375em) {
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: 3.6rem;
+  }
+
+  .md-header--lifted ~ .md-container .md-sidebar--secondary {
+    top: 2.4rem;
+  }
+}
+
+@media screen and (max-width: 49.9375em),
+       screen and (max-width: 59.9375em) and (max-height: 29.9375em) {
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: 3rem;
+  }
+}
+
+/* The header logo link turns a quarter on hover/focus when motion is allowed.
+   The drawer's logo is not a link and stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  .md-header [data-md-component="logo"] svg {
+    transition: transform 0.3s ease;
+  }
+
+  .md-header [data-md-component="logo"]:hover svg,
+  .md-header [data-md-component="logo"]:focus-visible svg {
+    transform: rotate(90deg);
+  }
+}
+
+.md-header .md-header__title {
+  margin-inline-start: 0;
+}
+
+.md-header__title {
+  min-width: 0;
+  font-family: var(--rf-ff-display);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+/* The brand and chapter stay visible without Material's title animation;
+   .md-header__topic is reserved for version-menu insertion. */
+.rf-header-page-title {
+  display: flex;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* The logo leads to robotframework.org, the brand to the Manual's home. */
+.rf-header-brand {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.rf-header-brand-mark {
+  font-size: 0.75em;
+  vertical-align: 0.3em;
+}
+
+/* "Beta" after the brand while `extra.beta` is set. Phones in portrait leave
+   it to the announcement bar (see below). Drawn in the header's text colour,
+   so it needs no colour token. */
+.rf-header-beta {
+  flex-shrink: 0;
+  align-self: center;
+  margin-inline-start: 0.5em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 0.2rem;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.rf-header-brand:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rf-header-brand:hover {
+    color: var(--md-accent-fg-color);
+  }
+}
+
+/* The chapter is shown where the tabs are not. */
+.rf-header-chapter {
+  display: none;
+  min-width: 0;
+}
+
+.rf-header-chapter-separator {
+  margin-inline: 0.4em;
+}
+
+/* Keep Material's native version menu outside the animated page title.
+   Its dropdown must paint above the section tabs. */
+.rf-header-version {
+  position: relative;
+  flex-shrink: 0;
+  line-height: 2.4rem;
+  z-index: 4;
+}
+
+.rf-header-version .md-version__current {
+  margin-inline: 0.4rem;
+  font-family: var(--rf-ff-nav);
+}
+
+/* Match the syllabus's right-aligned menu and keep it within narrow screens.
+   It opens below the button, not over it, with the border and corners of the
+   code blocks: the theme has no shadows to set it off the page. */
+.rf-header-version .md-version__list {
+  inset-inline: auto 0;
+  top: 100%;
+  margin: 0;
+  border: 1px solid rgb(var(--rf-700) / 0.25);
+  border-radius: var(--rf-r-md);
+}
+
+/* The selector stays marked while its menu is open. */
+.rf-header-version .md-version {
+  border-radius: var(--rf-r-sm);
+}
+
+.rf-header-version .md-version:is(:focus-within, :hover) {
+  background-color: rgb(var(--rf-header-accent) / 0.25);
+}
+
+/* The current version, marked like the current page in the navigation. */
+.rf-header-version .md-version__link[aria-current] {
+  color: rgb(var(--rf-accent-text));
+  background-color: rgb(var(--rf-500) / 0.1);
+  box-shadow: inset 2px 0 0 rgb(var(--rf-accent-text));
+}
+
+/* Twice Material's height for the many releases, within the window. */
+.rf-header-version .md-version:focus-within .md-version__list,
+.rf-header-version .md-version:hover .md-version__list {
+  max-height: min(20rem, calc(100vh - 3.6rem));
+}
+
+.rf-header-version .md-version__current:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.rf-header-version .md-version__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header__button[data-rf-nav-control="__drawer"] {
+    display: none;
+  }
+}
+
+/* Tabs row (A). Material shows tabs only from 76.25em. */
+@media screen and (min-width: 50em) and (min-height: 30em),
+       screen and (min-width: 76.25em) {
+  .md-tabs {
+    display: block;
+  }
+}
+
+/* Single row (C): "Robot Framework – <chapter>". */
+@media screen and (max-width: 49.9375em),
+       screen and (max-width: 76.1875em) and (max-height: 29.9375em) {
+  .rf-header-brand-mark,
+  .rf-header-brand-manual {
+    display: none;
+  }
+
+  .rf-header-chapter {
+    display: flex;
+  }
+
+  /* The home page has no chapter: "Robot Framework Manual". */
+  .rf-header-page-title:has(.rf-header-chapter:empty) .rf-header-brand-manual {
+    display: inline;
+  }
+}
+
+/* Phones in portrait have room for "Robot Framework" only, slightly smaller:
+   not for the chapter, which the drawer shows, nor for the print button or
+   the beta badge, which the announcement bar replaces. */
+@media screen and (max-width: 35.9375em) {
+  .md-header .rf-header-print,
+  .rf-header-beta,
+  .rf-header-chapter,
+  .rf-header-page-title:has(.rf-header-chapter:empty) .rf-header-brand-manual {
+    display: none;
+  }
+
+  .rf-header-brand {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.7rem;
+  }
+}
+
+/* Enhanced buttons use data attributes in place of Material's label `for`. */
+.md-nav--primary .md-nav__link[data-rf-nav-control="__toc"] .md-nav__icon::after {
+  mask-image: var(--md-toc-icon);
+}
+
+@media screen and (min-width: 60em) {
+  .md-header__button[data-rf-nav-control="__search"],
+  .md-nav--primary .md-nav__link[data-rf-nav-control="__toc"],
+  .md-nav--primary .md-nav__link[data-rf-nav-control="__toc"] ~ .md-nav {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 59.9375em) {
+  .md-nav--primary .md-nav__link[data-rf-nav-control="__toc"],
+  .md-nav--primary .md-nav__link[data-rf-nav-control="__toc"] ~ .md-nav {
+    display: flex;
+  }
+
+  .md-nav--primary .md-nav__link[data-rf-nav-control="__toc"] + .md-nav__link {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 76.1875em) {
+  .md-header__button.md-logo {
+    display: block;
+  }
+
+  .md-header__title {
+    /* Retain Material's 0.9rem title size; truncate long page names. */
+    min-width: 0;
+  }
+
+  /* Keep the version number compact; aliases remain visible in the menu. */
+  .rf-header-version .md-version__current .md-version__alias {
+    display: none;
+  }
+}
+
+.md-tabs {
+  background: transparent;
+}
+
+.md-tabs__link {
+  position: relative;
+  align-items: center;
+  font-family: var(--rf-ff-nav);
+  font-size: 0.75rem;
+  height: 100%;
+  opacity: 1;
+  margin-top: 0;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--md-accent-fg-color);
+}
+
+/* Keep the section marker near its label, with room to distinguish it from
+   the thin underlines used by prose links. */
+.md-tabs__item--active .md-tabs__link::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.45rem;
+  height: 3px;
+  background: currentColor;
+  content: "";
+}
+
+/* Native controls retain the alignment of the labels they replace. */
+[data-rf-nav-control] {
+  text-align: inherit;
+}
+
+.md-tabs__link:focus-visible,
+.md-nav :is(a, label):focus-visible,
+[data-rf-nav-control]:focus-visible,
+.md-search__options > button[type="reset"]:focus-visible,
+.md-search-result__link:focus-visible,
+.md-search-result__more > summary:focus-visible,
+.rf-nav-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .md-tabs__link:hover {
+    color: var(--md-accent-fg-color);
+  }
+
+  .md-nav--primary .md-nav__link:hover {
+    background-color: rgb(var(--rf-500) / 0.06);
+  }
+}
+
+/* Search shares the dark header; Material supplies the expanded panel colors. */
+.md-search__form {
+  background: var(--md-primary-fg-color);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--rf-r-sm);
+  box-shadow: none;
+}
+
+.md-search__input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* Material collapses search with dimensions and opacity. Also hide closed
+   controls/results from keyboard navigation and the accessibility tree. */
+.md-search__output {
+  visibility: hidden;
+}
+
+#__search:checked ~ .md-header .md-search__output {
+  visibility: visible;
+}
+
+@media screen and (max-width: 59.9375em) {
+  .md-search {
+    visibility: hidden;
+  }
+
+  #__search:checked ~ .md-header .md-search {
+    visibility: visible;
+  }
+}
+
+.md-search__form .md-search__options {
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+}
+
+.md-search__options > button[type="reset"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 100%;
+  color: inherit;
+}
+
+/* Keep clear available at the right edge of the collapsed desktop search bar. */
+.md-search__input:valid ~ .md-search__options > button[type="reset"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Advertise the "s" shortcut in the closed search bar, as v0.4 did. It gives
+   way to the clear control once the field has text. The empty alternative
+   text keeps it out of the accessibility tree; the label names the field. */
+[data-md-toggle="search"]:not(:checked) ~ .md-header .md-search__form:not(:has(.md-search__input:valid))::after {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.3rem;
+  padding: 0 0.35rem;
+  font-family: var(--rf-ff-nav);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--md-primary-bg-color--light);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--rf-r-sm);
+  transform: translateY(-50%);
+  pointer-events: none;
+  content: "s" / "";
+}
+
+/* ============================================================================
+   SIDEBARS — left nav and right TOC, active item in the accent.
+   ========================================================================== */
+/* Where the window leaves room beside a full 1000px article, the page TOC
+   widens so fewer of its entries wrap. Material keeps the sidebar's contents
+   at 11.5rem with a right padding, which has to follow. */
+@media screen and (min-width: 102em) {
+  .md-sidebar--secondary {
+    width: 16rem;
+  }
+
+  [dir="ltr"] .md-sidebar--secondary .md-sidebar__inner {
+    padding-right: calc(100% - 15.4rem);
+  }
+
+  [dir="rtl"] .md-sidebar--secondary .md-sidebar__inner {
+    padding-left: calc(100% - 15.4rem);
+  }
+}
+
+/* API reference: an object name is one word, so it doesn't wrap after its type
+   badge but is cut off like any other long entry. The sidebars are wider, so
+   that the names fit: the navigation's module names everywhere, the page TOC's
+   keyword names where the window has room (measured on all API pages: 14.5rem
+   and 18.2rem). Headings from docstrings in the page TOC still wrap. An API
+   page, the start page included, is one whose current navigation section
+   lists objects. */
+.md-sidebar .md-nav__link:has(.doc-symbol) .md-ellipsis {
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--primary {
+    width: 14.5rem;
+  }
+
+  [dir="ltr"] .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--primary .md-sidebar__inner {
+    padding-right: calc(100% - 13.9rem);
+  }
+
+  [dir="rtl"] .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--primary .md-sidebar__inner {
+    padding-left: calc(100% - 13.9rem);
+  }
+}
+
+@media screen and (min-width: 102em) {
+  .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--secondary {
+    width: 18.2rem;
+  }
+
+  [dir="ltr"] .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--secondary .md-sidebar__inner {
+    padding-right: calc(100% - 17.6rem);
+  }
+
+  [dir="rtl"] .md-main:has(.md-nav--primary .md-nav__item--active .doc-symbol) .md-sidebar--secondary .md-sidebar__inner {
+    padding-left: calc(100% - 17.6rem);
+  }
+}
+
+.md-sidebar .md-nav {
+  font-size: 0.7rem;                /* 14px at Material's 20px root */
+  line-height: 1.45;
+}
+
+.md-nav--primary .md-nav__link {
+  /* Use Material's mobile menu size consistently across viewports. */
+  font-size: 0.8rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--rf-r-sm);
+}
+
+/* Indent a section's pages under its title in the desktop sidebar. Material
+   pulls lifted and section lists back by 0.6rem, which puts the pages flush
+   with the title; dropping that keeps its 0.6rem item padding as the indent.
+   The drawer shows one level per pane and needs no indent. */
+@media screen and (min-width: 76.25em) {
+  [dir] .md-nav--lifted > .md-nav__list > .md-nav__item > .md-nav:not(.md-nav--secondary),
+  [dir] .md-nav--primary .md-nav__item--section > .md-nav {
+    margin-inline: 0;
+  }
+}
+
+/* Index links share one padded row with their section's expand control. */
+.md-nav--primary .md-nav__container > .md-nav__link {
+  padding: 0;
+}
+
+.md-nav__title {
+  font-family: var(--rf-ff-display);
+  letter-spacing: -0.05em;
+  color: rgb(var(--rf-text));
+}
+
+/* Match Material's header logo size, retaining the button's surrounding padding. */
+.md-nav--primary .md-nav__title .md-logo svg {
+  height: 1.2rem;
+}
+
+.md-nav__link {
+  color: rgb(var(--rf-text) / 0.8);
+}
+
+/* Navigation links inherit their section's weight. */
+.md-nav a {
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.md-nav__title[data-rf-nav-control],
+.md-nav__list > .md-nav__item > [data-rf-nav-control] {
+  width: 100%;
+}
+
+/* Section labels retain Material's bold weight in the display font. */
+.md-nav--primary .md-nav__item--section > .md-nav__container > .md-nav__link,
+.md-nav--primary .md-nav__item--section > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link {
+  font-family: var(--rf-ff-display);
+  letter-spacing: -0.04em;
+}
+
+/* Material uses its accent for hovered/focused navigation links and controls. */
+.md-nav {
+  --md-accent-fg-color: rgb(var(--rf-accent-text));
+}
+
+/* Follow Material's current-page state, including its sticky top-level link. */
+.md-nav__link--active {
+  color: rgb(var(--rf-accent-text));
+}
+
+/* Select the page row, including section overview pages and the mobile TOC
+   opener. Embedded TOC headings have their own, quieter marker below. */
+.md-nav--primary .md-nav__item > .md-nav__link--active:not(.md-nav--secondary *),
+.md-nav--primary .md-nav__item > .md-nav__container:has(> a.md-nav__link--active) {
+  background-color: rgb(var(--rf-500) / 0.1);
+  box-shadow: inset 2px 0 0 rgb(var(--rf-accent-text));
+}
+
+/* A section index is one row, with a separate expansion control. */
+.md-nav--primary .md-nav__container:has(> a.md-nav__link--active) > .md-nav__link {
+  background: transparent;
+}
+
+/* Disclosure icons remain discoverable on touch screens. */
+.md-nav--primary .md-nav__link .md-nav__icon {
+  opacity: 1;
+}
+
+.rf-nav-close {
+  display: none;
+}
+
+/* Mobile drawer controls and separators. */
+@media screen and (max-width: 76.1875em) {
+  /* Material uses this color for row borders and the line above each list. */
+  .md-nav--primary {
+    --md-default-fg-color--lightest: rgb(var(--rf-700) / 0.18);
+  }
+
+  /* Let drawer titles wrap beneath the back control instead of truncating. */
+  .md-nav--primary .md-nav__title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+
+  /* Bottom-align submenu titles within Material's header height; grow for
+     titles that need more space. The back arrow remains positioned above. */
+  .md-nav--primary .md-nav .md-nav__title {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: auto;
+    min-height: 5.6rem;
+  }
+
+  .rf-nav-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0.1rem;
+    right: 0.1rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1.4rem;
+    color: #e6e6e6; /* The close control sits over the always-dark brand row. */
+    z-index: 1;
+  }
+
+  /* Keep overview links and submenu controls separate. Put padding on the
+     controls so the drawer arrows have a 44px target, not just an icon.
+     Material continues to handle opening and closing each drawer pane. */
+  .md-nav--primary .md-nav__container {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .md-nav--primary .md-nav__container > :is(label, button).md-nav__link {
+    justify-content: center;
+    min-width: 2.2rem;
+  }
+
+  /* Links, overview controls and the current-page TOC opener share 44px rows. */
+  .md-nav--primary .md-nav__container > .md-nav__link,
+  .md-nav--primary .md-nav__link:is([for="__toc"], [data-rf-nav-control="__toc"]),
+  .md-nav--primary a.md-nav__link {
+    align-items: center;
+    min-height: 2.2rem;
+  }
+
+  .md-nav--primary .md-nav__container > .md-nav__link {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .md-nav--primary :is(label, button).md-nav__link:is(:hover, :focus-visible) {
+    background: var(--md-accent-fg-color--transparent);
+  }
+
+  /* A compact brand row beside the close control. */
+  .md-nav--primary > .md-nav__title[for="__drawer"] {
+    display: flex;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 400;
+    height: auto;
+    min-height: 2.4rem;
+    padding: 0 2.4rem 0 0.2rem;
+  }
+
+  .md-nav--primary > .md-nav__title[for="__drawer"] .md-logo {
+    position: static;
+    flex-shrink: 0;
+  }
+}
+
+/* Material draws the sidebar scrollbar track and a vertical rule via
+   box-shadow on `.md-nav__list`; the rule is on the ramp now. */
+.md-nav--secondary .md-nav__list {
+  border-inline-start: 1px solid rgb(var(--rf-700) / 0.18);
+}
+
+.md-nav--secondary .md-nav__link {
+  margin-inline-start: -1px;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid transparent;
+}
+
+.md-nav--secondary .md-nav__link--active {
+  border-inline-start-color: rgb(var(--rf-accent-text));
+  font-weight: 600;
+}
+
+/* The banners above the header (beta notice, outdated version) are slim
+   lines of the same height, using the full width like the header. */
+.md-banner .md-banner__inner.md-grid {
+  max-width: none;
+  margin-block: 0.15rem;
+  font-size: 0.75rem;
+}
+
+.md-banner .md-banner__button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* Outdated-version banner (overrides/main.html): one slim line, the whole
+   line a link to the latest release, with a close button for the session. */
+[data-md-component="outdated"].rf-outdated--hidden {
+  display: none;
+}
+
+.rf-outdated {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* Outranks the prose link underline and hover colour (extra.css). */
+.md-typeset a.rf-outdated[href],
+.md-typeset a.rf-outdated[href]:is(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+/* A line between it and the announcement bar on the same surface. */
+.md-banner--warning {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);    /* No height, unlike a border. */
+}
+
+.rf-outdated__mark {
+  display: inline-flex;
+  color: var(--rf-warning);
+}
+
+.rf-outdated__mark svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: currentColor;
+}
+
+.rf-outdated__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--rf-warning);
+}
+
+.md-typeset .rf-outdated__link {
+  color: var(--md-typeset-a-color);
+  font-weight: 600;
+}
+
+.rf-outdated:is(:hover, :focus-visible) .rf-outdated__link {
+  text-decoration: underline;
+}
+
+.rf-outdated__close {
+  margin-inline-start: 0.4rem;
+}
+
+@media screen and (max-width: 35.9375em) {
+  .rf-outdated__more {
+    display: none;
+  }
+}
