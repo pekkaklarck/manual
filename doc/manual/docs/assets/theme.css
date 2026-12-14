@@ -174,11 +174,18 @@
   --md-accent-fg-color: rgb(92 214 207);
 }
 
-/* The announcement bar (beta notice) sits on the footer's fixed dark surface
-   in both schemes; its links take the footer's link colour. Not the yellow
-   outdated-version warning, which keeps Material's colours. */
-.md-banner:not(.md-banner--warning) {
+/* The announcement bar (beta notice) and the outdated-version banner sit on
+   the footer's fixed dark surface in both schemes; their links take the
+   footer's link colour. */
+.md-banner {
   --md-typeset-a-color: rgb(92 214 207);
+}
+
+/* The outdated-version banner shares that surface; amber marks it. */
+.md-banner--warning {
+  --rf-warning: rgb(255 183 77);
+  color: var(--md-footer-fg-color);
+  background-color: var(--md-footer-bg-color);
 }
 
 /* The native version dropdown follows the page scheme, including link contrast. */
