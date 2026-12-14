@@ -272,6 +272,14 @@
         button.setAttribute('aria-description', label);
         button.removeAttribute('aria-label');
       }
+      // Mark the current version in the menu. Material names it by its title
+      // first in both the button and the links, before an alias.
+      const title = button.firstChild?.textContent.trim();
+      for (const link of versionHost.querySelectorAll('.md-version__link')) {
+        if (link.firstChild?.textContent.trim() === title) {
+          link.setAttribute('aria-current', 'true');
+        }
+      }
       observer.disconnect();
     }
     observer.observe(versionHost, { childList: true, subtree: true });
