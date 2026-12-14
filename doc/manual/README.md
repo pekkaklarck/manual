@@ -228,6 +228,28 @@ To check a change, build and read `site/llms.txt`, `site/llms-full.txt` and a
 few pages' `index.md`: code fences with their language, callouts, tables and
 links.
 
+## Link previews
+
+Chat and social sites show a title, a description and an image when a page is
+linked. Material's `social` plugin renders the image, a card per page, and adds
+the Open Graph and Twitter tags, with the layout
+[`social/manual.yml`](social/manual.yml): the Manual's black header colours
+and accent, OCR-A for the name and title, IBM Plex Sans for the description.
+The hook [`social_cards.py`](social_cards.py) copies these fonts to the
+plugin's cache (`.cache/plugin/social/fonts/`), so nothing is downloaded, and
+sets `extra.docs_version` to the version mike deploys. The cards and titles
+show it after the site name ("Variables - Robot Framework Manual 7.6"), on
+every version, as a release is not built again once it is no longer the
+latest. mike's `canonical_version: latest` points `site_url` to the latest
+version; the hook points `og:url` and the image URLs of each version to that
+version, so a preview shows what was linked.
+
+Each page has a `description` in its front matter, one sentence on what it
+covers; it is the preview's description and the page's `<meta
+name="description">`. The generated pages get theirs from their scripts
+(`install/generate.py`, `api/generate.py`, `libraries/generate.py`). A new page
+needs one as well, or it falls back to `site_description`.
+
 ## Rendered log examples
 
 HTML log tables in `execution/basics.md` and `extend/libraries.md` need both

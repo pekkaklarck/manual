@@ -1,0 +1,96 @@
+# Social card and link preview tags of the Manual's pages, a layout of
+# Material's `social` plugin (derived from its `default` layout). The cards
+# follow the Manual's header: black, with the source site's accent, OCR-A for
+# the name and the title, IBM Plex Sans for the description. social_cards.py
+# provides the fonts and `config.extra.docs_version`.
+
+definitions:
+
+  # The site name with the version deployed by mike, except on the pages of
+  # releases before the Manual (`chapters: false`), which are copied to other
+  # releases' folders.
+  - &site_name >-
+    {{ config.site_name }}{% if config.extra.docs_version and page.meta.chapters is not sameas false %} {{ config.extra.docs_version }}{% endif %}
+
+  - &page_title >-
+    {{ page.meta.get("title", page.title) }}
+
+  - &page_title_with_site_name >-
+    {% if not page.is_homepage %}{{ page.meta.get("title", page.title) }} - {% endif %}{{ config.site_name }}{% if config.extra.docs_version and page.meta.chapters is not sameas false %} {{ config.extra.docs_version }}{% endif %}
+
+  - &page_description >-
+    {{ page.meta.get("description", config.site_description) | x }}
+
+  - &logo_icon >-
+    {{ config.theme.icon.logo | x }}
+
+tags:
+
+  # Open Graph
+  og:type: website
+  og:title: *page_title_with_site_name
+  og:description: *page_description
+  og:image: "{{ image.url }}"
+  og:image:type: "{{ image.type }}"
+  og:image:width: "{{ image.width }}"
+  og:image:height: "{{ image.height }}"
+  og:url: "{{ page.canonical_url }}"
+
+  # Twitter
+  twitter:card: summary_large_image
+  twitter:title: *page_title_with_site_name
+  twitter:description: *page_description
+  twitter:image: "{{ image.url }}"
+
+size: { width: 1200, height: 630 }
+layers:
+
+  - background:
+      color: "#000000"
+
+  # Accent line along the bottom edge.
+  - size: { width: 1200, height: 12 }
+    offset: { x: 0, y: 618 }
+    background:
+      color: "#5cd6cf"
+
+  - size: { width: 144, height: 144 }
+    offset: { x: 992, y: 64 }
+    icon:
+      value: *logo_icon
+      color: "#5cd6cf"
+
+  - size: { width: 880, height: 44 }
+    offset: { x: 64, y: 64 }
+    typography:
+      content: *site_name
+      color: "#5cd6cf"
+      font:
+        family: OCR-A
+        style: Regular
+
+  - size: { width: 880, height: 240 }
+    offset: { x: 64, y: 160 }
+    typography:
+      content: *page_title
+      align: start
+      color: "#e6e6e6"
+      line:
+        amount: 3
+        height: 1.25
+      font:
+        family: OCR-A
+        style: Regular
+
+  - size: { width: 1072, height: 144 }
+    offset: { x: 64, y: 430 }
+    typography:
+      content: *page_description
+      align: start
+      color: "#b3b3b3"
+      line:
+        amount: 3
+        height: 1.5
+      font:
+        family: IBM Plex Sans
+        style: Regular
