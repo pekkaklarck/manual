@@ -17,7 +17,7 @@ Page-level cleanup of the HTML is in `preprocess.py`, the code fence fix in
 """
 
 import os
-from fnmatch import fnmatch
+from fnmatch import fnmatchcase
 from urllib.parse import urljoin
 
 from mkdocs.plugins import event_priority
@@ -38,7 +38,7 @@ def on_config(config):
     for entry in config.nav:
         for title, value in entry.items():
             pages = [page for page in _pages(value)
-                     if not any(fnmatch(page, pattern) for pattern in excluded)]
+                     if not any(fnmatchcase(page, pattern) for pattern in excluded)]
             if pages:
                 sections[title] = pages
     plugin = config.plugins["llmstxt"]
