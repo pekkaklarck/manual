@@ -22,10 +22,24 @@ root = Path(__file__).parent.parent.parent.parent.parent
 nav = mkdocs_gen_files.Nav()
 
 
+def is_package(directory: Path, src: Path) -> bool:
+    """Return `True` if `directory` and all its parents up to `src` are packages.
+
+    Skips scripts outside the package, such as `robot/htmldata/testdata/`.
+    """
+    while directory != src:
+        if not (directory / "__init__.py").exists():
+            return False
+        directory = directory.parent
+    return True
+
+
 def generate_api_docs(root: Path):
     """Generates page references and navigation entries."""
     src = root / "src"
     for path in sorted(src.rglob("*.py")):
+        if not is_package(path.parent, src):
+            continue
         module = path.relative_to(src).with_suffix("").parts
         doc_path = path.relative_to(src).with_suffix(".md")
         full_doc_path = "api" / doc_path
