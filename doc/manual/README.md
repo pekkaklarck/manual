@@ -15,6 +15,19 @@ The build also copies the installation page from `INSTALL.md`, generates
 standard library documentation with Libdoc, and generates the API reference
 and its navigation from `src/robot`.
 
+Each standard library gets three files from
+[`docs/libraries/generate.py`](docs/libraries/generate.py): the standalone
+Libdoc page `libraries/BuiltIn.html`, the spec file `libraries/BuiltIn.json`
+and the page `libraries/BuiltIn/`, which shows the Libdoc page in a frame below
+the Manual's header ([`overrides/library.html`](overrides/library.html)). The
+frame keeps its fragment in the URL (`libraries/BuiltIn/#Log`), follows the
+colour scheme and opens links to another library's Libdoc page on that
+library's page. Libdoc pages take up to about 1580px: the navigation stays
+beside the frame only where the window has room for both, and is shown over
+the frame by the menu button elsewhere. The pages are listed under "Standard
+libraries" in `nav`; a library added to the script needs an entry there too.
+They are not printed and not in `llms.txt` (`print-site` `exclude`).
+
 The standard library docstrings are written for Libdoc, which renders a
 library as one document. Their links to keywords, to sections of the library
 introduction and to reference link definitions in the library docstring don't
@@ -139,7 +152,8 @@ the window has room for it beside the full 1000px article.
 [mkdocs-print-site-plugin](https://timvink.github.io/mkdocs-print-site-plugin/)
 renders all manual pages into one page at `print_page/`, except the Python API.
 The Libraries chapter is included; the Libdoc keyword references it links to
-are separate pages and are not printed. Readers print it or save it as a PDF
+are separate pages, and the library pages showing them are excluded: neither
+is printed. Readers print it or save it as a PDF
 from the browser; the printer icon in the header (`partials/header.html`)
 links to it. The plugin must stay the last one in `properdocs.yml`.
 
