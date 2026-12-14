@@ -1,0 +1,35 @@
+/* The Manual's colours for the Libdoc pages shown in its frames
+   (overrides/library.html), which load this file after theme.css and get the
+   Manual's colour scheme as `data-md-color-scheme` on their root. Not a
+   stylesheet of the Manual's own pages.
+
+   Libdoc (from Robot Framework 4.0 on) and the old User Guides (from 4.1.2 on)
+   take their colours from these variables. `:root:root` outranks their
+   `:root`, `[data-theme=dark]` and `prefers-color-scheme` rules. Names used
+   by only one of them are harmless in the other. */
+:root:root {
+  /* Ground, text and links of the Manual's pages. */
+  --background-color: var(--md-default-bg-color);
+  --text-color: var(--md-default-fg-color);
+  --link-color: var(--md-typeset-a-color);
+  --more-hover-color: var(--md-typeset-a-color);
+  --less-important-text-color: var(--md-default-fg-color--light);
+  --muted-text-color: var(--md-default-fg-color--light);
+  --arg-kind-color: var(--md-default-fg-color--light);
+
+  /* Tinted surfaces: inline code, code blocks, the sidebar's tints. */
+  --light-background-color: rgb(var(--rf-100));
+  --code-background-color: rgb(var(--rf-100));
+  --code-bg: rgb(var(--rf-100));
+  --code-bg-hll: rgb(var(--rf-500) / 0.15);
+
+  /* Lines and hover tints like the code blocks and navigation. */
+  --border-color: rgb(var(--rf-700) / 0.25);
+  --hover-tint: rgb(var(--rf-500) / 0.06);
+  --robot-highlight: rgb(var(--rf-500));
+}
+
+/* User Guides set their dark code blocks' ground without a variable. */
+:root:root .highlight {
+  background: var(--code-bg);
+}
