@@ -24,9 +24,9 @@ frame keeps its fragment in the URL (`libraries/BuiltIn/#Log`), follows the
 colour scheme and opens links to another library's Libdoc page on that
 library's page. Libdoc pages take up to about 1580px: the navigation stays
 beside the frame only where the window has room for both, and is shown over
-the frame by the menu button elsewhere. The pages are listed under "Standard
-libraries" in `nav`; a library added to the script needs an entry there too.
-They are not printed and not in `llms.txt` (`print-site` `exclude`).
+the frame by the menu button elsewhere. The pages follow the overview page
+under "Libraries" in `nav`; a library added to the script needs an entry there
+too. They are not printed and not in `llms.txt` (`print-site` `exclude`).
 
 The standard library docstrings are written for Libdoc, which renders a
 library as one document. Their links to keywords, to sections of the library
@@ -49,7 +49,7 @@ also rejects unknown `data-rf-standalone` kinds. Run
 ## Beta release
 
 While `extra.beta` is set in `properdocs.yml`, every page gets `<meta
-name="robots" content="noindex">` and the header shows a "Beta" badge after the
+name="robots" content="noindex">` and the header shows an "Alpha" badge after the
 brand, except on phones in portrait (`overrides/main.html`,
 `overrides/partials/header.html`). An announcement bar links to
 `extra.beta.feedback` and `extra.beta.user_guide`; readers can dismiss it

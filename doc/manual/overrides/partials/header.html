@@ -1,7 +1,7 @@
 {# Based on Material for MkDocs: partials/header.html.
    Layout changes: place the drawer toggle before the logo, replace the
    site-name/page-title pair with a brand link to the Manual's home page and
-   the current chapter (with a "Beta" badge while `extra.beta` is set), give the version selector its own host after the title,
+   the current chapter (with an "Alpha" badge while `extra.beta` is set), give the version selector its own host after the title,
    and add a link to the print page before the palette toggle.
    The sticky tabs stay where upstream puts them, as a second header row.
    Keep other upstream markup unchanged; presentation belongs in navigation.css,
@@ -30,7 +30,7 @@
       <div class="md-header__ellipsis">
         <div class="rf-header-page-title" data-md-component="header-topic">
           <a href="{{ nav.homepage.url | url }}" class="rf-header-brand">Robot Framework<span class="rf-header-brand-mark">®</span><span class="rf-header-brand-manual"> Manual</span></a>
-          {%- if config.extra.beta %}<span class="rf-header-beta">Beta</span>{% endif %}
+          {%- if config.extra.beta %}<span class="rf-header-beta">Alpha</span>{% endif %}
           {#- Empty on the home page, where the brand already names it. #}
           <span class="rf-header-chapter">
             {%- if page and not page.is_homepage %}
