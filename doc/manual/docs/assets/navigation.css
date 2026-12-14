@@ -167,6 +167,12 @@
   inset-inline: auto 0;
 }
 
+/* Twice Material's height for the many releases, within the window. */
+.rf-header-version .md-version:focus-within .md-version__list,
+.rf-header-version .md-version:hover .md-version__list {
+  max-height: min(20rem, calc(100vh - 3.6rem));
+}
+
 .rf-header-version .md-version__current:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
