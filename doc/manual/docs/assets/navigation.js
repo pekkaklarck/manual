@@ -5,10 +5,14 @@
  */
 (() => {
   const drawerLayout = matchMedia('(max-width: 76.1875em)');
+  // Library pages show the navigation over their frame on wide windows too,
+  // where the frame leaves no room beside it (overrides/library.html).
+  const libraryDrawer = () => document.body.classList.contains('rf-library-drawer');
+  const isDrawerLayout = () => drawerLayout.matches || libraryDrawer();
   const searchLayout = matchMedia('(min-width: 60em)');
   const inertStates = new Map();
   const focusable = 'a[href], button, input, select, textarea, summary, [tabindex]';
-  let drawer, navigation, menu, pane, content;
+  let drawer, navigation, menu, pane, content, path;
   let wasOpen = false;
 
   function focusableControls(container) {
@@ -81,12 +85,14 @@
   function sync() {
     restoreInertStates();
     if (!navigation) return;
-    const open = drawerLayout.matches && drawer.checked;
+    const open = isDrawerLayout() && drawer.checked;
     const previousPane = pane;
     syncControlSemantics();
     updateSearchClearButton();
-    if (drawerLayout.matches) {
-      pane = syncPane(navigation);
+    if (isDrawerLayout()) {
+      // Over a library page's frame the navigation keeps its wide layout,
+      // with sections open in place: all of it is one pane.
+      pane = drawerLayout.matches ? syncPane(navigation) : navigation;
       setInert(navigation, !open);
       setInert(navigation.closest('.md-sidebar--primary'), !open);
       if (open) isolateDrawer();
@@ -100,7 +106,7 @@
       // The pane is still sliding into view. Scrolling to its focus target can
       // shift Material's overflow-hidden wrapper and leave the drawer blank.
       (opener || focusableControls(pane)[0])?.focus({ preventScroll: true });
-    } else if (wasOpen && !open && drawerLayout.matches) {
+    } else if (wasOpen && !open && isDrawerLayout()) {
       menu.focus();
     }
     wasOpen = open;
@@ -189,7 +195,8 @@
     try {
       target = document.getElementById(decodeURIComponent(hash.slice(1)));
     } catch { /* Malformed fragments fall back to the page heading. */ }
-    target ||= content.querySelector('h1') || content;
+    target ||= content?.querySelector('h1') || content;
+    if (!target) return;
     if (!target.hasAttribute('tabindex') && target.tabIndex < 0) target.tabIndex = -1;
     target.focus({ preventScroll: true });
   }
@@ -246,9 +253,11 @@
     drawer = document.getElementById('__drawer');
     navigation = document.querySelector('.md-nav--primary');
     if (!drawer || !navigation) return;
-    const article = document.querySelector('.md-content__inner');
-    const pageChanged = content && content !== article;
-    content = article;
+    // Library pages have no article, only their frame in the content.
+    content = document.querySelector('.md-content__inner') ||
+      document.querySelector('[data-md-component="content"]');
+    const pageChanged = path !== undefined && path !== location.pathname;
+    path = location.pathname;
     navigation.id = 'rf-navigation';
     markCurrentLocation();
     addCloseButton();
@@ -288,7 +297,7 @@
 
   document.addEventListener('keydown', event => {
     if (!navigation) return;
-    const drawerOpen = drawerLayout.matches && drawer.checked;
+    const drawerOpen = isDrawerLayout() && drawer.checked;
     if (drawerOpen && event.key === 'Escape') {
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -376,6 +385,13 @@
     }
   });
   drawerLayout.addEventListener('change', sync);
+  let libraryDrawerState = libraryDrawer();
+  new MutationObserver(() => {
+    if (libraryDrawer() !== libraryDrawerState) {
+      libraryDrawerState = libraryDrawer();
+      sync();
+    }
+  }).observe(document.body, { attributeFilter: ['class'] });
   // Material moves the TOC out of the drawer before the desktop breakpoint.
   searchLayout.addEventListener('change', sync);
   // Material replaces the sidebar on instant page loads, but keeps the header.

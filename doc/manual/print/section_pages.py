@@ -33,8 +33,14 @@ _CHAPTER_CONTENTS = "rf-chapter-contents"
 _PAGE_START = re.compile(r'<section class="print-page" id="([^"]+)"[^>]*>')
 
 
-def _chapter_contents(section, number):
-    pages = [child for child in section.children if child.is_page]
+def _chapter_contents(section, number, printed=None):
+    """The chapter's printed pages, else the headings of the section page.
+
+    `printed` holds the ids of the printed pages; pages left out of the print
+    page (`exclude`) are not listed. `None` lists all pages.
+    """
+    pages = [child for child in section.children
+             if child.is_page and (printed is None or id(child) in printed)]
     if pages:
         items = "".join(
             _item(f"{number}.{i}", page.title, get_relative_url(page.url, section.url), _second_level_headings(page))
@@ -89,7 +95,7 @@ def _render_items_with_contents(self, items, heading_styles, level=0, prefix="")
 def _page_html_with_contents(self, page, page_key):
     page_html = _original_page_html(self, page, page_key)
     if _is_section_page(self, page):
-        page_html += _chapter_contents(page, self.rf_section_numbers[id(page)])
+        page_html += _chapter_contents(page, self.rf_section_numbers[id(page)], self.printed_pages)
     return page_html
 
 
