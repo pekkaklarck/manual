@@ -110,6 +110,23 @@
   vertical-align: 0.3em;
 }
 
+/* "Beta" after the brand while `extra.beta` is set. Phones in portrait leave
+   it to the announcement bar (see below). Drawn in the header's text colour,
+   so it needs no colour token. */
+.rf-header-beta {
+  flex-shrink: 0;
+  align-self: center;
+  margin-inline-start: 0.5em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 0.2rem;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
 .rf-header-brand:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
@@ -193,9 +210,11 @@
 }
 
 /* Phones in portrait have room for "Robot Framework" only, slightly smaller:
-   not for the chapter, which the drawer shows, nor for the print button. */
+   not for the chapter, which the drawer shows, nor for the print button or
+   the beta badge, which the announcement bar replaces. */
 @media screen and (max-width: 35.9375em) {
   .md-header .rf-header-print,
+  .rf-header-beta,
   .rf-header-chapter,
   .rf-header-page-title:has(.rf-header-chapter:empty) .rf-header-brand-manual {
     display: none;
