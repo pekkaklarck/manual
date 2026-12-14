@@ -1,3 +1,7 @@
+---
+description: "Configuring Robot Framework execution: selecting files and tests, setting metadata and variables, dry run, random order, console output, and listeners."
+---
+
 # Configuring execution
 
 This section explains different command line options that can be used

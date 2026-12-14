@@ -1,3 +1,7 @@
+---
+description: "The parser interface lets Robot Framework read custom data formats or override its own parser."
+---
+
 # Parser interface
 
 Robot Framework supports external parsers that can handle custom data formats or

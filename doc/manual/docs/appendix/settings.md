@@ -1,3 +1,7 @@
+---
+description: "All settings available in the Robot Framework Settings section, in tests and tasks, and in user keywords."
+---
+
 
 <a id="settings"></a>
 # Available settings

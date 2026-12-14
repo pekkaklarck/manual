@@ -1,4 +1,5 @@
 ---
+description: "The languages Robot Framework supports for section headers, settings, BDD prefixes, and true and false strings, with their translations."
 toc_depth: 2
 ---
 

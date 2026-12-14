@@ -1,3 +1,7 @@
+---
+description: "Libdoc generates documentation for Robot Framework libraries and resource files: HTML and Markdown for people, XML and JSON spec files for tools."
+---
+
 <a id="libdoc"></a>
 # Library documentation tool (Libdoc)
 

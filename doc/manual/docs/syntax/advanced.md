@@ -1,3 +1,7 @@
+---
+description: "Advanced Robot Framework features: handling keywords with the same names, timeouts, and parallel execution of keywords."
+---
+
 # Advanced features
 
 ## Handling keywords with same names

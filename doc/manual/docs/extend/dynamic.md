@@ -1,3 +1,7 @@
+---
+description: "The dynamic library API lets Robot Framework libraries decide at run time which keywords they have and how those keywords are run."
+---
+
 <a id="dynamic-library"></a>
 # Dynamic library API
 

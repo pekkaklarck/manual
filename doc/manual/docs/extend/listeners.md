@@ -1,3 +1,7 @@
+---
+description: "The listener interface notifies about Robot Framework execution events and lets listeners inspect and modify data and results during execution."
+---
+
 
 <a id="listener"></a>
 

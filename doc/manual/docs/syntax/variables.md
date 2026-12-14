@@ -1,3 +1,7 @@
+---
+description: "Robot Framework variables: using and creating scalar, list and dictionary variables, built-in variables, priorities and scopes, and advanced features."
+---
+
 
 <a id="variable"></a>
 # Variables

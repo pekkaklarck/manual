@@ -1,3 +1,7 @@
+---
+description: "Variable files create Robot Framework variables with Python, including values other than strings and variables created dynamically."
+---
+
 
 # Variable files
 

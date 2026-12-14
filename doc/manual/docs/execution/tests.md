@@ -1,3 +1,7 @@
+---
+description: "How Robot Framework executes test suites and tests, determines their status, continues on failure, and stops execution gracefully."
+---
+
 # Test execution
 
 This section describes how the test suite structure created from the parsed

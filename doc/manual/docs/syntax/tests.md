@@ -1,3 +1,7 @@
+---
+description: "How to create test cases in Robot Framework: test case syntax, arguments, tags, setups and teardowns, templates, and BDD style."
+---
+
 <a id="creating-tests"></a>
 
 <a id="test-case"></a>

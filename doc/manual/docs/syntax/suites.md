@@ -1,3 +1,7 @@
+---
+description: "How Robot Framework test cases are organized into suites: suite files, suite directories, initialization files, and suite metadata."
+---
+
 
 <a id="test-suite"></a>
 # Creating test suites

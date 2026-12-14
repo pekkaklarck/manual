@@ -1,3 +1,7 @@
+---
+description: "How to create tasks for robotic process automation (RPA) with Robot Framework, and how they differ from test cases."
+---
+
 <a id="rpa"></a>
 # Creating tasks
 

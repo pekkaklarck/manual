@@ -1,3 +1,7 @@
+---
+description: "Terms used in Robot Framework and in this manual, with short definitions and links to the explanations."
+---
+
 # Glossary
 
 ## A

@@ -1,3 +1,7 @@
+---
+description: "The files Robot Framework creates when tests or tasks run: output files, logs and reports, xUnit files and debug files, and how to configure them."
+---
+
 # Execution artifacts
 
 Robot Framework creates execution artifacts when tests or tasks run. These include machine-readable output files, HTML logs and reports, xUnit result files, and debug files. This section explains each file type and how to configure its location and contents.

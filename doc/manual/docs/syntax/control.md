@@ -1,3 +1,7 @@
+---
+description: "Control structures in Robot Framework: IF/ELSE, FOR and WHILE loops, BREAK and CONTINUE, TRY/EXCEPT error handling, and GROUP."
+---
+
 # Control structures
 
 This section describes various structures that can be used to control the test

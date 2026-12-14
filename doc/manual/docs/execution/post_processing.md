@@ -1,3 +1,7 @@
+---
+description: "How the Rebot tool post-processes Robot Framework output files: creating reports and logs, and combining and merging results."
+---
+
 <a id="rebot"></a>
 
 <a id="post-process-outputs"></a>
