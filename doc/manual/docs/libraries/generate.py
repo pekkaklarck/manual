@@ -1,5 +1,10 @@
 """Generate standard library documentation.
 
+Each library gets its Libdoc page (`libraries/BuiltIn.html`), its spec file
+(`libraries/BuiltIn.json`) and a page of the Manual (`libraries/BuiltIn.md`,
+at `libraries/BuiltIn/`) that shows the Libdoc page below the Manual's header
+(`overrides/library.html`). The pages are in the `nav` of properdocs.yml.
+
 A library whose documentation cannot be generated is reported as a warning and
 left out. The build checks hook turns that warning into a failed build, so a
 deployment never lacks a library or publishes the wrong one.
@@ -44,6 +49,21 @@ def generate(name):
         for temp in html_temp, json_temp:
             with mkdocs_gen_files.open(f"libraries/{temp.name}", "w") as file:
                 file.write(temp.read_text(encoding="UTF-8"))
+    with mkdocs_gen_files.open(f"libraries/{name}.md", "w") as file:
+        file.write(PAGE.format(name=name))
+
+
+PAGE = """\
+---
+title: {name}
+template: library.html
+hide:
+  - toc
+  - footer
+---
+
+[{name} library documentation]({name}.html)
+"""
 
 
 for name in [
