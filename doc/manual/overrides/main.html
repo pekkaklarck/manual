@@ -43,9 +43,31 @@
   {{ super() }}
 {% endblock %}
 
+{#- One line in the announcement bar's dark colours, with a warning mark:
+    the whole line leads to the latest release, and the close button hides
+    it for the session, per version (`rf-outdated` in sessionStorage). The
+    short text keeps it to one line on phones. Styles in navigation.css. #}
 {% block outdated %}
-  You are not viewing documentation of the latest release.
-  <a href="{{ '../' ~ base_url }}">
-    <strong>Click here to open it.</strong>
+  <button class="md-banner__button md-icon rf-outdated__close" type="button"
+          aria-label="Hide for this session" title="Hide for this session">
+    {% include ".icons/material/close.svg" %}
+  </button>
+  <a class="rf-outdated" href="{{ '../' ~ base_url }}">
+    <span class="rf-outdated__mark" aria-hidden="true">{% include ".icons/material/alert-outline.svg" %}</span>
+    <span class="rf-outdated__text">Not the latest release<span class="rf-outdated__more"> of the Manual</span>.</span>
+    <strong class="rf-outdated__link">Go to latest &rarr;</strong>
   </a>
+  <script>
+    (() => {
+      const outdated = document.querySelector('[data-md-component="outdated"]');
+      const key = `rf-outdated:${new URL("{{ base_url }}", location).pathname}`;
+      if (sessionStorage.getItem(key)) {
+        outdated.classList.add("rf-outdated--hidden");
+      }
+      outdated.querySelector(".rf-outdated__close").addEventListener("click", () => {
+        sessionStorage.setItem(key, "1");
+        outdated.classList.add("rf-outdated--hidden");
+      });
+    })();
+  </script>
 {% endblock %}

@@ -680,3 +680,79 @@
   border-inline-start-color: rgb(var(--rf-accent-text));
   font-weight: 600;
 }
+
+/* The banners above the header (beta notice, outdated version) are slim
+   lines of the same height, using the full width like the header. */
+.md-banner .md-banner__inner.md-grid {
+  max-width: none;
+  margin-block: 0.15rem;
+  font-size: 0.75rem;
+}
+
+.md-banner .md-banner__button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* Outdated-version banner (overrides/main.html): one slim line, the whole
+   line a link to the latest release, with a close button for the session. */
+[data-md-component="outdated"].rf-outdated--hidden {
+  display: none;
+}
+
+.rf-outdated {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* Outranks the prose link underline and hover colour (extra.css). */
+.md-typeset a.rf-outdated[href],
+.md-typeset a.rf-outdated[href]:is(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+/* A line between it and the announcement bar on the same surface. */
+.md-banner--warning {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);    /* No height, unlike a border. */
+}
+
+.rf-outdated__mark {
+  display: inline-flex;
+  color: var(--rf-warning);
+}
+
+.rf-outdated__mark svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: currentColor;
+}
+
+.rf-outdated__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--rf-warning);
+}
+
+.md-typeset .rf-outdated__link {
+  color: var(--md-typeset-a-color);
+  font-weight: 600;
+}
+
+.rf-outdated:is(:hover, :focus-visible) .rf-outdated__link {
+  text-decoration: underline;
+}
+
+.rf-outdated__close {
+  margin-inline-start: 0.4rem;
+}
+
+@media screen and (max-width: 35.9375em) {
+  .rf-outdated__more {
+    display: none;
+  }
+}
