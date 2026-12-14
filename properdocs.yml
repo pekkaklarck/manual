@@ -231,7 +231,19 @@ plugins:
       toc_title: Contents
       exclude:
         - api/*
-        - libraries/[A-Z]*.md    # Libdoc pages in a frame (docs/libraries/generate.py).
+        # Libdoc pages in a frame (docs/libraries/generate.py), one per library
+        # in `nav`. Named one by one: `exclude` ignores case on Windows, where
+        # a pattern like `libraries/[A-Z]*.md` also matches `libraries/index.md`.
+        - libraries/BuiltIn.md
+        - libraries/Collections.md
+        - libraries/DateTime.md
+        - libraries/Dialogs.md
+        - libraries/OperatingSystem.md
+        - libraries/Process.md
+        - libraries/Screenshot.md
+        - libraries/String.md
+        - libraries/Telnet.md
+        - libraries/XML.md
 
 extra:
   homepage: https://robotframework.org/

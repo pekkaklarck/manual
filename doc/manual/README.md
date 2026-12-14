@@ -27,7 +27,8 @@ robotframework.org URLs, which open in the window. Libdoc pages take up to
 about 1580px: the navigation stays beside the frame only where the window has
 room for both, and is shown over the frame by the menu button elsewhere. The pages follow the overview page
 under "Libraries" in `nav`; a library added to the script needs an entry there
-too. They are not printed and not in `llms.txt` (`print-site` `exclude`).
+and in the `print-site` `exclude`, which names each page. They are not printed
+and not in `llms.txt`.
 
 The standard library docstrings are written for Libdoc, which renders a
 library as one document. Their links to keywords, to sections of the library
