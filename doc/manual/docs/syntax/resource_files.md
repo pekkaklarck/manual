@@ -1,3 +1,7 @@
+---
+description: "Resource files share user keywords and variables between Robot Framework suite files, initialization files, and other resource files."
+---
+
 
 
 <a id="Resourcefiles"></a>

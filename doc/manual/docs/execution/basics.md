@@ -1,3 +1,7 @@
+---
+description: "How to start Robot Framework from the command line: options and argument files, test results and return codes, start-up scripts, and debugging."
+---
+
 # Basic usage
 
 Robot Framework test cases are executed from the command line, and the

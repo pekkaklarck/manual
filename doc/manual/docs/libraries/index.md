@@ -1,3 +1,7 @@
+---
+description: "Robot Framework's standard libraries, with their keyword documentation and spec files, and where to find external libraries."
+---
+
 # Libraries
 
 Robot Framework cannot do anything without libraries. Some generally useful libraries

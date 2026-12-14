@@ -1,3 +1,7 @@
+---
+description: "The reference manual of Robot Framework, the open source automation framework for test automation and robotic process automation (RPA)."
+---
+
 # Robot Framework Manual
 
 Robot Framework is an open source automation framework for software testing, robotic process automation (RPA), and other automation tasks. Its readable syntax supports keyword-driven and data-driven approaches, as well as behavior-driven development (BDD). You can extend Robot Framework with libraries and use tools to support your automation.

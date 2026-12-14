@@ -1,3 +1,7 @@
+---
+description: "Robot Framework's time format, used by keywords, timeouts and other settings: time as numbers, time strings, and timer strings."
+---
+
 # Time format
 
 Robot Framework has its own time format that is both flexible to use and easy

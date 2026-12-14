@@ -1,3 +1,7 @@
+---
+description: "How Robot Framework standard library keywords interpret Boolean arguments given as strings."
+---
+
 # Boolean arguments
 
 Many keywords in Robot Framework [standard libraries](../syntax/libraries.md#using-standard-libraries) accept arguments that

@@ -1,3 +1,7 @@
+---
+description: "How documentation in Robot Framework is formatted: whitespace handling, Robot Framework's own documentation format, and Markdown."
+---
+
 
 <a id="html-formatting"></a>
 # Documentation formatting

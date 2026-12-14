@@ -1,3 +1,7 @@
+---
+description: "File extensions, media types and other registrations associated with Robot Framework."
+---
+
 # Registrations
 
 This appendix lists file extensions, media types, and so on, that are

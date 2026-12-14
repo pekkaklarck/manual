@@ -1,3 +1,7 @@
+---
+description: "The overall syntax of Robot Framework data: files and directories, sections, supported file formats, parsing rules, localization, and style."
+---
+
 
 <a id="general-parsing-rules"></a>
 # Test data syntax

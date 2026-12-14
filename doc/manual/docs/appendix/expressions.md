@@ -1,3 +1,7 @@
+---
+description: "How Robot Framework evaluates Python expressions, for example in IF and WHILE conditions, and how variables are used in them."
+---
+
 # Evaluating expressions
 
 This appendix explains how expressions are evaluated using Python in different

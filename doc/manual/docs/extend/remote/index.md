@@ -1,3 +1,7 @@
+---
+description: "The remote library interface runs Robot Framework libraries on other machines or in other languages than Python, over XML-RPC."
+---
+
 # Remote library interface
 
 The remote library interface provides means for having test libraries

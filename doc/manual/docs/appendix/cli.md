@@ -1,3 +1,7 @@
+---
+description: "All Robot Framework command line options for executing tests and tasks and for post-processing outputs, and the environment variables that affect them."
+---
+
 # Command line options
 
 This appendix lists the command line options for

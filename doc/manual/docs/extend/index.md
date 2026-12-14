@@ -1,3 +1,7 @@
+---
+description: "How to extend Robot Framework: creating test libraries, the dynamic and remote library APIs, Libdoc, listeners, and custom parsers."
+---
+
 
 <a id="extending-robot-framework"></a>
 # Extend
