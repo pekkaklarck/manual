@@ -102,6 +102,7 @@ theme:
       tip: octicons/light-bulb-16
   custom_dir: doc/manual/overrides
   features:
+    - announce.dismiss
     - content.action.edit
     - content.code.annotate
     - content.code.copy
@@ -219,6 +220,12 @@ plugins:
 
 extra:
   homepage: https://robotframework.org/
+  # Beta release: keeps search engines out (noindex), marks the header with
+  # "Beta" and shows an announcement bar with a feedback link. Remove the
+  # whole `beta` entry for the first stable release.
+  beta:
+    feedback: https://github.com/robotframework/robotframework-manual/issues
+    user_guide: https://robotframework.org/robotframework/
   # Share the palette choice and linked content tabs across versions: Material
   # stores them per this path, by default the version's root (/manual/dev/).
   # Not "/", which is shared with other sites on the same github.io origin.

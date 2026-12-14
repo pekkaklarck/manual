@@ -2,11 +2,28 @@
 
 {% block extrahead %}
   {{ super() }}
+  {#- The beta is not indexed, see `extra.beta` in properdocs.yml. -#}
+  {%- if config.extra.beta %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   {#- The page footer of a printout shows the version (print.css, @page). -#}
   <style>:root { --rf-robot-version: "{{ config.extra.robot_version }}"; }</style>
   {#- The Markdown version of the page for LLMs, see doc/manual/llms/llmstxt.py. -#}
   {%- if page and page.file and page.file.src_uri in config.extra.llms_pages %}
   <link rel="alternate" type="text/markdown" href="{{ (page.file.dest_uri[:-5] ~ '.md') | url }}" title="{{ page.title | striptags }} (Markdown)">
+  {%- endif %}
+{% endblock %}
+
+{#- Material renders the bar only when this block has content; printouts hide it. #}
+{% block announce %}
+  {%- if config.extra.beta %}
+  This is a beta of the new Robot Framework Manual.
+  {%- if config.extra.beta.feedback %}
+  <a href="{{ config.extra.beta.feedback }}">Report problems and suggestions</a>.
+  {%- endif %}
+  {%- if config.extra.beta.user_guide %}
+  The <a href="{{ config.extra.beta.user_guide }}">current User Guide</a> is still available.
+  {%- endif %}
   {%- endif %}
 {% endblock %}
 
