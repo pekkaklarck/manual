@@ -3,6 +3,9 @@
 # follow the Manual's header: black, with the source site's accent, OCR-A for
 # the name and the title, IBM Plex Sans for the description. social_cards.py
 # provides the fonts and `config.extra.docs_version`.
+#
+# Everything is centred in the middle 630 x 630 square (x 285-915), within a
+# margin: Slack and other sites crop previews to that square.
 
 definitions:
 
@@ -11,9 +14,6 @@ definitions:
   # releases' folders.
   - &site_name >-
     {{ config.site_name }}{% if config.extra.docs_version and page.meta.chapters is not sameas false %} {{ config.extra.docs_version }}{% endif %}
-
-  - &page_title >-
-    {{ page.meta.get("title", page.title) }}
 
   - &page_title_with_site_name >-
     {% if not page.is_homepage %}{{ page.meta.get("title", page.title) }} - {% endif %}{{ config.site_name }}{% if config.extra.docs_version and page.meta.chapters is not sameas false %} {{ config.extra.docs_version }}{% endif %}
@@ -54,43 +54,106 @@ layers:
     background:
       color: "#5cd6cf"
 
-  - size: { width: 144, height: 144 }
-    offset: { x: 992, y: 64 }
+  - size: { width: 112, height: 112 }
+    offset: { x: 544, y: 40 }
     icon:
       value: *logo_icon
       color: "#5cd6cf"
 
-  - size: { width: 880, height: 44 }
-    offset: { x: 64, y: 64 }
+  - size: { width: 550, height: 30 }
+    offset: { x: 325, y: 176 }
     typography:
       content: *site_name
+      align: center
       color: "#5cd6cf"
       font:
         family: OCR-A
         style: Regular
 
-  - size: { width: 880, height: 240 }
-    offset: { x: 64, y: 160 }
+  # The package of a dotted name (API reference), above its last part.
+  - size: { width: 550, height: 24 }
+    offset: { x: 325, y: 232 }
     typography:
-      content: *page_title
-      align: start
+      content: >-
+        {% set title = page.meta.get("title", page.title) %}{% if " " not in title and "." in title %}{{ title.rsplit(".", 1)[0] }}.{% endif %}
+      align: center
+      overflow: shrink
+      color: "#b3b3b3"
+      font:
+        family: OCR-A
+        style: Regular
+
+  # The title, in one of these layers: OCR-A is monospaced, and a word is not
+  # broken, so the longest word sets the size (13 characters fit at full size).
+  - size: { width: 550, height: 140 }
+    offset: { x: 325, y: 272 }
+    typography:
+      content: >-
+        {% set title = page.meta.get("title", page.title) %}{% if " " not in title and "." in title %}{% set title = title.rsplit(".", 1)[1] %}{% endif %}{% set n = title.split() | map("length") | max %}{% if n > 0 and n <= 13 %}{{ title }}{% endif %}
+      align: center
+      overflow: shrink
       color: "#e6e6e6"
       line:
-        amount: 3
+        amount: 2
         height: 1.25
       font:
         family: OCR-A
         style: Regular
 
-  - size: { width: 1072, height: 144 }
-    offset: { x: 64, y: 430 }
+  - size: { width: 550, height: 96 }
+    offset: { x: 325, y: 294 }
+    typography:
+      content: >-
+        {% set title = page.meta.get("title", page.title) %}{% if " " not in title and "." in title %}{% set title = title.rsplit(".", 1)[1] %}{% endif %}{% set n = title.split() | map("length") | max %}{% if n > 13 and n <= 19 %}{{ title }}{% endif %}
+      align: center
+      overflow: shrink
+      color: "#e6e6e6"
+      line:
+        amount: 2
+        height: 1.25
+      font:
+        family: OCR-A
+        style: Regular
+
+  - size: { width: 550, height: 68 }
+    offset: { x: 325, y: 308 }
+    typography:
+      content: >-
+        {% set title = page.meta.get("title", page.title) %}{% if " " not in title and "." in title %}{% set title = title.rsplit(".", 1)[1] %}{% endif %}{% set n = title.split() | map("length") | max %}{% if n > 19 and n <= 27 %}{{ title }}{% endif %}
+      align: center
+      overflow: shrink
+      color: "#e6e6e6"
+      line:
+        amount: 2
+        height: 1.25
+      font:
+        family: OCR-A
+        style: Regular
+
+  - size: { width: 550, height: 46 }
+    offset: { x: 325, y: 319 }
+    typography:
+      content: >-
+        {% set title = page.meta.get("title", page.title) %}{% if " " not in title and "." in title %}{% set title = title.rsplit(".", 1)[1] %}{% endif %}{% set n = title.split() | map("length") | max %}{% if n > 27 %}{{ title }}{% endif %}
+      align: center
+      overflow: shrink
+      color: "#e6e6e6"
+      line:
+        amount: 2
+        height: 1.25
+      font:
+        family: OCR-A
+        style: Regular
+
+  - size: { width: 550, height: 156 }
+    offset: { x: 325, y: 430 }
     typography:
       content: *page_description
-      align: start
+      align: center top
       color: "#b3b3b3"
       line:
-        amount: 3
-        height: 1.5
+        amount: 4
+        height: 1.4
       font:
         family: IBM Plex Sans
         style: Regular

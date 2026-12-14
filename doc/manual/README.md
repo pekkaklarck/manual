@@ -234,7 +234,10 @@ Chat and social sites show a title, a description and an image when a page is
 linked. Material's `social` plugin renders the image, a card per page, and adds
 the Open Graph and Twitter tags, with the layout
 [`social/manual.yml`](social/manual.yml): the Manual's black header colours
-and accent, OCR-A for the name and title, IBM Plex Sans for the description.
+and accent, OCR-A for the name and title, IBM Plex Sans for the description. Logo, name,
+title and description are centred in the middle square of the card, which
+Slack and other sites crop previews to. API module names show their package
+small above the module.
 The hook [`social_cards.py`](social_cards.py) copies these fonts to the
 plugin's cache (`.cache/plugin/social/fonts/`), so nothing is downloaded, and
 sets `extra.docs_version` to the version mike deploys. The cards and titles
