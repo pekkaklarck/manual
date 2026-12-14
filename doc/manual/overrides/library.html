@@ -66,7 +66,7 @@
         gets its `data-theme` from the script. #}
     <div style="position: fixed; inset: 0; z-index: 1">
       <iframe id="rf-library" title="{{ page.title | e }}"
-              style="display: block; width: 100%; height: 100%; border: 0; background-color: Canvas"></iframe>
+              style="display: block; width: 100%; height: 100%; border: 0; background-color: Canvas; visibility: hidden"></iframe>
     </div>
   </div>
   <script>
@@ -148,12 +148,41 @@
         }
       };
       // Libdoc pages take their theme from `data-theme`, set from
-      // `prefers-color-scheme` when they load. Set it from the Manual's palette.
-      const theme = () => {
-        const root = frameLocation() && frame.contentDocument?.documentElement;
-        if (active() && root?.hasAttribute("data-theme")) {
-          root.setAttribute("data-theme", document.body.dataset.mdColorScheme === "slate" ? "dark" : "light");
+      // `prefers-color-scheme` when they load: set it from the Manual's palette.
+      // Libdoc's colours are variables (from Robot Framework 4.0 on), which
+      // assets/frame-colors.css maps to the Manual's, defined by its
+      // theme.css: both are loaded into the frame, whose root gets the
+      // Manual's scheme as `data-md-color-scheme`. The promise resolves once
+      // the stylesheets have loaded.
+      const stylesheet = (doc, id, href) => new Promise(resolve => {
+        if (doc.getElementById(id)) {
+          resolve();
+          return;
         }
+        const link = doc.createElement("link");
+        link.id = id;
+        link.rel = "stylesheet";
+        link.href = href;
+        link.onload = link.onerror = () => resolve();
+        doc.head.append(link);
+      });
+      const theme = () => {
+        const doc = frameLocation() && frame.contentDocument;
+        const root = doc?.documentElement;
+        if (!active() || !root?.hasAttribute("data-theme")) {
+          return Promise.resolve();
+        }
+        const scheme = document.body.dataset.mdColorScheme;
+        root.setAttribute("data-theme", scheme === "slate" ? "dark" : "light");
+        root.dataset.mdColorScheme = scheme;
+        const themeCss = document.querySelector('link[rel="stylesheet"][href*="assets/theme.css"]')?.href;
+        if (!themeCss) {
+          return Promise.resolve();
+        }
+        return Promise.all([
+          stylesheet(doc, "rf-theme", themeCss),
+          stylesheet(doc, "rf-frame-colors", new URL("frame-colors.css", themeCss).href),
+        ]);
       };
       const palette = new MutationObserver(theme);
       observers.push(palette);
@@ -180,11 +209,24 @@
           link.target = "_top";
         }
       };
+      // The frame is shown once its document has loaded and has the Manual's
+      // colours, and hidden while it loads another one: no flash of a blank or
+      // differently coloured page in between. A slow page shows after 3 s.
+      const show = () => {
+        frame.style.visibility = "visible";
+      };
+      let slow = setTimeout(show, 3000);
       frame.addEventListener("load", () => {
+        clearTimeout(slow);
         if (!active() || !frameLocation()) {
+          show();    // A page of another origin, or this page has been left.
           return;
         }
-        theme();
+        frame.contentWindow.addEventListener("pagehide", () => {
+          frame.style.visibility = "hidden";
+          slow = setTimeout(show, 3000);
+        });
+        theme().then(() => requestAnimationFrame(show));
         const doc = frame.contentDocument;
         doc.addEventListener("click", route, true);
         doc.addEventListener("auxclick", route, true);

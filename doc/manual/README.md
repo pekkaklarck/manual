@@ -21,11 +21,15 @@ Libdoc page `libraries/BuiltIn.html`, the spec file `libraries/BuiltIn.json`
 and the page `libraries/BuiltIn/`, which shows the Libdoc page in a frame below
 the Manual's header ([`overrides/library.html`](overrides/library.html)). The
 frame keeps its fragment in the URL (`libraries/BuiltIn/#Log`), follows the
-colour scheme and opens relative links to another library's Libdoc page on
-that library's page. Libdoc writes links to other libraries as absolute
-robotframework.org URLs, which open in the window. Libdoc pages take up to
-about 1580px: the navigation stays beside the frame only where the window has
-room for both, and is shown over the frame by the menu button elsewhere. The pages follow the overview page
+colour scheme and opens relative links to another library's Libdoc page on that
+library's page. Libdoc writes links to other libraries as absolute
+robotframework.org URLs, which open in the window. The frame loads `theme.css`
+and [`assets/frame-colors.css`](docs/assets/frame-colors.css), which maps
+Libdoc's colour variables to the Manual's, and gets the Manual's scheme as
+`data-md-color-scheme`; it is shown once they apply, without a flash of
+Libdoc's own colours. Libdoc pages take up to about 1580px: the navigation
+stays beside the frame only where the window has room for both, and is shown
+over the frame by the menu button elsewhere. The pages follow the overview page
 under "Libraries" in `nav`; a library added to the script needs an entry there
 and in the `print-site` `exclude`, which names each page. They are not printed
 and not in `llms.txt`.
