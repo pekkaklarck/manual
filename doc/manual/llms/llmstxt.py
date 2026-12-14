@@ -43,6 +43,11 @@ def on_config(config):
                 sections[title] = pages
     plugin = config.plugins["llmstxt"]
     plugin.config.sections = sections
+    # The plugin opens `preprocess` relative to the working directory; make it
+    # relative to properdocs.yml like the other paths there.
+    if plugin.config.preprocess and not os.path.isabs(plugin.config.preprocess):
+        config_dir = os.path.dirname(config.config_file_path)
+        plugin.config.preprocess = os.path.join(config_dir, plugin.config.preprocess)
     version = os.environ.get("MIKE_DOCS_VERSION")
     plugin.config.base_url = urljoin(config.site_url, f"{version}/") if version else config.site_url
     # For the `<link rel="alternate" type="text/markdown">` in `overrides/main.html`.
