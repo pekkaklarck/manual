@@ -17,7 +17,7 @@ hooks:
   - doc/manual/llms/llmstxt.py    # llms.txt: sections from nav, versioned base URL.
   - doc/manual/llms/code_fences.py    # llms.txt: longer fences for code containing fences.
   - doc/manual/site_scope.py    # extra.scope from the path of site_url.
-  - doc/manual/social_cards.py    # Link previews: card fonts, version, version's URLs.
+  - doc/manual/social_cards.py    # Link previews: card fonts, version's URLs.
 watch:
   - INSTALL.md
   - src/robot/
@@ -156,7 +156,7 @@ theme:
 
 plugins:
   - search
-  # Link previews; social_cards.py sets up the layout's fonts and version.
+  # Link previews; social_cards.py sets up the layout's fonts.
   - social:
       cards_layout_dir: doc/manual/social
       cards_layout: manual

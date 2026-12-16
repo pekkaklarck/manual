@@ -2,21 +2,18 @@
 # Material's `social` plugin (derived from its `default` layout). The cards
 # follow the Manual's header: black, with the accent --rf-500, OCR-A for
 # the name and the title, IBM Plex Sans for the description. social_cards.py
-# provides the fonts and `config.extra.docs_version`.
+# provides the fonts.
 #
 # Everything is centred in the middle 630 x 630 square (x 285-915), within a
 # margin: Slack and other sites crop previews to that square.
 
 definitions:
 
-  # The site name with the version deployed by mike, except on the pages of
-  # releases before the Manual (`chapters: false`), which are copied to other
-  # releases' folders.
   - &site_name >-
-    {{ config.site_name }}{% if config.extra.docs_version and page.meta.chapters is not sameas false %} {{ config.extra.docs_version }}{% endif %}
+    {{ config.site_name }}
 
   - &page_title_with_site_name >-
-    {% if not page.is_homepage %}{{ page.meta.get("title", page.title) }} - {% endif %}{{ config.site_name }}{% if config.extra.docs_version and page.meta.chapters is not sameas false %} {{ config.extra.docs_version }}{% endif %}
+    {% if not page.is_homepage %}{{ page.meta.get("title", page.title) }} - {% endif %}{{ config.site_name }}
 
   - &page_description >-
     {{ page.meta.get("description", config.site_description) | x }}
