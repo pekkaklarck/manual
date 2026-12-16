@@ -818,7 +818,7 @@ a line `Language: <value>` (case-insensitive) before any of the section
 headers. The value after the colon is interpreted the same way as with
 the `--language`{.option} option:
 
-```text
+```robotframework
 Language: Finnish
 
 *** Asetukset ***
