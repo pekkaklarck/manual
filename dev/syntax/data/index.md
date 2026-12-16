@@ -581,7 +581,7 @@ For backwards compatibility reasons, and to support partial translations, Englis
 
 It is also possible to enable languages directly in data files by having a line `Language: <value>` (case-insensitive) before any of the section headers. The value after the colon is interpreted the same way as with the `--language` option:
 
-```text
+```robotframework
 Language: Finnish
 
 *** Asetukset ***
