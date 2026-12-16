@@ -245,13 +245,10 @@ title and description are centred in the middle square of the card, which
 Slack and other sites crop previews to. API module names show their package
 small above the module.
 The hook [`social_cards.py`](social_cards.py) copies these fonts to the
-plugin's cache (`.cache/plugin/social/fonts/`), so nothing is downloaded, and
-sets `extra.docs_version` to the version mike deploys. The cards and titles
-show it after the site name ("Variables - Robot Framework Manual 7.6"), on
-every version, as a release is not built again once it is no longer the
-latest. mike's `canonical_version: latest` points `site_url` to the latest
-version; the hook points `og:url` and the image URLs of each version to that
-version, so a preview shows what was linked.
+plugin's cache (`.cache/plugin/social/fonts/`), so nothing is downloaded.
+mike's `canonical_version: latest` points `site_url` to the latest version;
+the hook points `og:url` and the image URLs of
+each version to that version, so a preview links to what was shared.
 
 Each page has a `description` in its front matter, one sentence on what it
 covers; it is the preview's description and the page's `<meta
