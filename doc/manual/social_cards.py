@@ -14,6 +14,7 @@ hook prepares it for the layout `social/manual.yml`:
 - mike's `canonical_version: latest` makes `site_url` point to the latest
   version, which suits the canonical link. A preview shows the version that
   was linked: its `og:url` and image URLs point to that version.
+- The plugin writes all tags with `property`, but Twitter cards use `name`.
 """
 
 import os
@@ -27,7 +28,7 @@ FONTS = {
     "IBM Plex Sans": "ibm-plex-sans-var.woff2",    # Variable font; Regular by default.
 }
 _site_url = None
-_preview_url = re.compile(r'(<meta property="(?:og|twitter):(?:url|image)" content=")([^"]*)(")')
+_preview_url = re.compile(r'(<meta (?:property="og|name="twitter):(?:url|image)" content=")([^"]*)(")')
 
 
 @event_priority(100)    # Before `mike` adds the version to `site_url`.
@@ -55,6 +56,7 @@ def on_config(config):
 
 @event_priority(-100)    # After the `social` plugin has added the tags.
 def on_post_page(output, page, config):
+    output = output.replace('<meta property="twitter:', '<meta name="twitter:')
     version = config.extra.get("docs_version")
     if not version or not _site_url or not config.site_url:
         return output
